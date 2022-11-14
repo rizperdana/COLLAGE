@@ -355,12 +355,17 @@ export async function renderDashboard(root, ctx) {
   progressIcon.append(createIcon('book', 20));
   progressHead.append(progressIcon);
   progressCard.append(progressHead);
-  progressCard.append(el('p', { className: 'supporting', text: `${completedCount} dari ${totalLessons} materi selesai` }));
-  const bar = el('div', { className: 'bar', attrs: { role: 'progressbar', 'aria-label': 'Materi selesai', 'aria-valuemin': '0', 'aria-valuemax': String(totalLessons), 'aria-valuenow': String(completedCount) } });
-  const barFill = el('i');
-  barFill.style.width = `${pct}%`;
-  bar.append(barFill);
-  progressCard.append(bar);
+  const ringRow = el('div', { className: 'ring-row' });
+  const ring = el('div', { className: 'ring', attrs: { role: 'progressbar', 'aria-label': 'Materi selesai', 'aria-valuemin': '0', 'aria-valuemax': String(totalLessons), 'aria-valuenow': String(completedCount) } });
+  ring.style.setProperty('--p', String(pct));
+  ring.append(el('b', { text: `${pct}%` }));
+  const ringMeta = el('div', { className: 'ring-meta' });
+  ringMeta.append(
+    el('b', { text: `${completedCount} / ${totalLessons}` }),
+    el('span', { className: 'muted supporting', text: completedCount === 0 ? 'Belum ada materi selesai' : 'Materi selesai' })
+  );
+  ringRow.append(ring, ringMeta);
+  progressCard.append(ringRow);
   const catalogBtn = el('a', { className: 'btn btn-secondary', attrs: { href: '#/exams' } });
   catalogBtn.append(createIcon('layers', 18), el('span', { text: 'Buka katalog materi' }));
   progressCard.append(catalogBtn);

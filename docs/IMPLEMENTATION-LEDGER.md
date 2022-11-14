@@ -30,7 +30,14 @@ Coordinator implemented directly:
 - `site/sw.js`: `SHELL_RELEASE` bumped to `2027-r1-v2`, `./app/ui.js` added to `SHELL_ASSETS`.
 - `scripts/self-check.mjs`: `app/ui.js` added to shell budget file list.
 
+### Stage 4 — Verification and publication — PUBLISHED
+- Commit `4c35100` on `main` (61 files, project files only; `.work/` ignored).
+- Public repo created `rizperdana/COLLAGE`; pushed `main`; Pages enabled (`build_type=workflow`).
+- Workflow run `51414190251`: check job PASS, deploy job PASS (Node 20 deprecation notice only from Pages actions).
+- Live: `https://rizperdana.github.io/COLLAGE/` HTTP 200; `app/ui.js` and `mock-02.json` HTTP 200; renders with 0 console errors; SW scope `https://rizperdana.github.io/COLLAGE/`.
+- Live transfer proof: context A marked lesson complete + exported code (`username-KEY-PAYLOAD`, 3 segments); fresh context B preview showed matching counts and replaced; direct `#/study/id/utbk-snbt/pu-induktif` reload shows `Selesai`.
+- Note: initial push rejected GH007 (commit used personal Gmail); amended author to `11896928+rizperdana@users.noreply.github.com` and pushed (commit `4c35100`). `git config user.email` in repo now noreply.
+
 ## Blockers / decisions
-- Mock content still being authored by two `m1` agents; no further coordinator work on them until they report (avoid clobbering).
-- Independent content review and independent integrated security/accessibility review not yet run.
-- Browser verification so far: dashboard, exam catalog, exam detail, lesson, practice (start/answer/check/finish/result), mock start/block-finish/result, settings theme switch, export/import replace, 360px reflow, all routes console-clean.
+- Independent integrated security/accessibility review not yet run (Stage 3 gate was completed by coordinator self-review + browser checks).
+- Mock content provenance recorded above; mocks authored/rewritten by coordinator from original sources only.

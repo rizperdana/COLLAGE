@@ -303,7 +303,7 @@ function buildAnswerSummaryRow(q, answer) {
 
 function feedbackNode(q) {
   const box = el('div', { className: 'explanation' });
-  box.append(el('h4', { text: 'Pembahasan' }));
+  box.append(el('h3', { text: 'Pembahasan' }));
   const steps = el('ol');
   for (const step of q.explanation.steps) steps.append(el('li', { text: step }));
   box.append(steps);
@@ -403,7 +403,7 @@ export async function renderResult(root, ctx, attemptId) {
     const accCell = el('td');
     const accWrap = el('div', { className: 'stack-sm' });
     accWrap.append(el('span', { text: fmtPercent(acc) }));
-    accWrap.append(el('progress', { className: 'progress', attrs: { value: String(row.correct), max: String(row.total || 1), 'aria-label': `Akurasi ${row.subtestId}` } }));
+    accWrap.append(el('progress', { className: 'progress', attrs: { value: String(row.correct), max: String(row.total || 1), 'aria-label': `Akurasi ${row.subtestId}`, 'aria-valuemin': '0', 'aria-valuemax': String(row.total || 1), 'aria-valuenow': String(row.correct) } }));
     accCell.append(accWrap);
     tr.append(accCell);
     tr.append(el('td', { text: fmtDuration(row.elapsedMs) }));
@@ -589,7 +589,7 @@ export async function renderProgress(root, ctx) {
     el('h2', { className: 'card-title', text: 'Materi selesai' }),
     el('p', { text: totalLessons ? `${lessonCount} dari ${totalLessons} materi` : `${lessonCount} materi ditandai selesai` })
   ]);
-  if (totalLessons) lessonCard.append(el('progress', { className: 'progress', attrs: { value: String(lessonCount), max: String(totalLessons), 'aria-label': 'Materi selesai' } }));
+  if (totalLessons) lessonCard.append(el('progress', { className: 'progress', attrs: { value: String(lessonCount), max: String(totalLessons), 'aria-label': 'Materi selesai', 'aria-valuemin': '0', 'aria-valuemax': String(totalLessons), 'aria-valuenow': String(lessonCount) } }));
   grid.append(lessonCard);
 
   wrap.append(grid);
@@ -630,7 +630,7 @@ export async function renderProgress(root, ctx) {
       const accCell = el('td');
       const box = el('div', { className: 'stack-sm' });
       box.append(el('span', { text: fmtPercent(row.accuracy * 100) }));
-      box.append(el('progress', { className: 'progress', attrs: { value: String(row.correct), max: String(row.total || 1), 'aria-label': `Akurasi ${row.id}` } }));
+      box.append(el('progress', { className: 'progress', attrs: { value: String(row.correct), max: String(row.total || 1), 'aria-label': `Akurasi ${row.id}`, 'aria-valuemin': '0', 'aria-valuemax': String(row.total || 1), 'aria-valuenow': String(row.correct) } }));
       accCell.append(box);
       tr.append(accCell, el('td', { text: String(row.correct) }), el('td', { text: String(row.total) }));
       tbody.append(tr);

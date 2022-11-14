@@ -1,0 +1,874 @@
+{
+  "id": "drill-lbe",
+  "examKey": "id/utbk-snbt",
+  "contentVersion": "2027-r1",
+  "questions": [
+    {
+      "id": "id/utbk-snbt/2027-r1/drill-lbe-main-idea-01",
+      "examKey": "id/utbk-snbt",
+      "contentVersion": "2027-r1",
+      "subtestId": "lbe",
+      "blockId": "lbe",
+      "lessonId": "lbe-main-idea",
+      "difficulty": "easy",
+      "type": "single",
+      "prompt": "What is the main idea of the passage?",
+      "source": {
+        "kind": "original",
+        "references": [
+          {
+            "title": "Materi UTBK-SNBT — acuan latihan 2026",
+            "url": "https://ambis.id/blog/materi-utbk-snbt"
+          },
+          {
+            "title": "Informasi SNPMB 2027",
+            "url": "https://files.snpmb.id/web2027/Informasi%20SNPMB%202027.pdf"
+          },
+          {
+            "title": "Sipers Peluncuran SNPMB Tahun 2027",
+            "url": "https://files.snpmb.id/web2027/Sipers%20Peluncuran%20SNPMB%20Tahun%202027.pdf"
+          }
+        ]
+      },
+      "passage": "The article opens with a description of recent changes. It then reports that the changes were approved by the city council. The final paragraph offers a short opinion from a resident.",
+      "options": [
+        {
+          "id": "a",
+          "text": "The article describes the final paragraph only."
+        },
+        {
+          "id": "b",
+          "text": "The changes were rejected by the city council."
+        },
+        {
+          "id": "c",
+          "text": "The description of recent changes is the opinion of the writer."
+        },
+        {
+          "id": "d",
+          "text": "The city council approved recent changes."
+        },
+        {
+          "id": "e",
+          "text": "A resident opposes the changes."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": {
+        "steps": [
+          "Langkah 1: teks melaporkan perubahan yang disetujui dewan kota.",
+          "Langkah 2: kesimpulan utama mengenai persetujuan itu."
+        ],
+        "conclusion": "Ide utama: perubahan terbaru disetujui dewan kota.",
+        "commonTrap": "Menganggap penutup opini sebagai ide utama."
+      }
+    },
+    {
+      "id": "id/utbk-snbt/2027-r1/drill-lbe-main-idea-02",
+      "examKey": "id/utbk-snbt",
+      "contentVersion": "2027-r1",
+      "subtestId": "lbe",
+      "blockId": "lbe",
+      "lessonId": "lbe-main-idea",
+      "difficulty": "medium",
+      "type": "single",
+      "prompt": "Which sentence best states the main idea?",
+      "source": {
+        "kind": "original",
+        "references": [
+          {
+            "title": "Materi UTBK-SNBT — acuan latihan 2026",
+            "url": "https://ambis.id/blog/materi-utbk-snbt"
+          },
+          {
+            "title": "Informasi SNPMB 2027",
+            "url": "https://files.snpmb.id/web2027/Informasi%20SNPMB%202027.pdf"
+          },
+          {
+            "title": "Sipers Peluncuran SNPMB Tahun 2027",
+            "url": "https://files.snpmb.id/web2027/Sipers%20Peluncuran%20SNPMB%20Tahun%202027.pdf"
+          }
+        ]
+      },
+      "passage": "The article opens with a description of recent changes. It then reports that the changes were approved by the city council. The final paragraph offers a short opinion from a resident.",
+      "options": [
+        {
+          "id": "a",
+          "text": "The final paragraph offers a short opinion."
+        },
+        {
+          "id": "b",
+          "text": "A resident offers a short opinion."
+        },
+        {
+          "id": "c",
+          "text": "The article reports that the changes were approved by the city council."
+        },
+        {
+          "id": "d",
+          "text": "The article opens with a description of recent changes."
+        },
+        {
+          "id": "e",
+          "text": "The article describes recent changes."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": {
+        "steps": [
+          "Langkah 1: teks melaporkan persetujuan perubahan oleh dewan kota.",
+          "Langkah 2: kalimat b menjawab pertanyaan main idea."
+        ],
+        "conclusion": "Ide utama: perubahan terbaru disetujui dewan kota.",
+        "commonTrap": "Memilih kalimat yang menceritakan isi tanpa menyatakan ide utama."
+      }
+    },
+    {
+      "id": "id/utbk-snbt/2027-r1/drill-lbe-main-idea-03",
+      "examKey": "id/utbk-snbt",
+      "contentVersion": "2027-r1",
+      "subtestId": "lbe",
+      "blockId": "lbe",
+      "lessonId": "lbe-main-idea",
+      "difficulty": "medium",
+      "type": "complex",
+      "prompt": "Dua pernyataan tentang isi teks. Tentukan benar atau salah masing-masing.",
+      "source": {
+        "kind": "original",
+        "references": [
+          {
+            "title": "Materi UTBK-SNBT — acuan latihan 2026",
+            "url": "https://ambis.id/blog/materi-utbk-snbt"
+          },
+          {
+            "title": "Informasi SNPMB 2027",
+            "url": "https://files.snpmb.id/web2027/Informasi%20SNPMB%202027.pdf"
+          },
+          {
+            "title": "Sipers Peluncuran SNPMB Tahun 2027",
+            "url": "https://files.snpmb.id/web2027/Sipers%20Peluncuran%20SNPMB%20Tahun%202027.pdf"
+          }
+        ]
+      },
+      "passage": "The article opens with a description of recent changes. It then reports that the changes were approved by the city council. The final paragraph offers a short opinion from a resident.",
+      "statements": [
+        {
+          "id": "s1",
+          "text": "The passage argues that the changes were approved.",
+          "correct": true
+        },
+        {
+          "id": "s2",
+          "text": "The description of recent changes is the main idea.",
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "steps": [
+          "Langkah 1: teks melaporkan persetujuan perubahan.",
+          "Langkah 2: hanya s1 benar."
+        ],
+        "conclusion": "Hanya s1 benar.",
+        "commonTrap": "Menganggap urutan paragraf sebagai ide utama."
+      }
+    },
+    {
+      "id": "id/utbk-snbt/2027-r1/drill-lbe-main-idea-04",
+      "examKey": "id/utbk-snbt",
+      "contentVersion": "2027-r1",
+      "subtestId": "lbe",
+      "blockId": "lbe",
+      "lessonId": "lbe-main-idea",
+      "difficulty": "easy",
+      "type": "single",
+      "prompt": "What does the passage say about the final paragraph?",
+      "source": {
+        "kind": "original",
+        "references": [
+          {
+            "title": "Materi UTBK-SNBT — acuan latihan 2026",
+            "url": "https://ambis.id/blog/materi-utbk-snbt"
+          },
+          {
+            "title": "Informasi SNPMB 2027",
+            "url": "https://files.snpmb.id/web2027/Informasi%20SNPMB%202027.pdf"
+          },
+          {
+            "title": "Sipers Peluncuran SNPMB Tahun 2027",
+            "url": "https://files.snpmb.id/web2027/Sipers%20Peluncuran%20SNPMB%20Tahun%202027.pdf"
+          }
+        ]
+      },
+      "passage": "The article opens with a description of recent changes. It then reports that the changes were approved by the city council. The final paragraph offers a short opinion from a resident.",
+      "options": [
+        {
+          "id": "a",
+          "text": "It describes recent changes."
+        },
+        {
+          "id": "b",
+          "text": "It opposes the changes."
+        },
+        {
+          "id": "c",
+          "text": "It offers a short opinion from a resident."
+        },
+        {
+          "id": "d",
+          "text": "It is the only paragraph."
+        },
+        {
+          "id": "e",
+          "text": "It reports that the changes were approved."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": {
+        "steps": [
+          "Langkah 1: teks menyebutkan penutup berisi opini dari warga.",
+          "Langkah 2: pernyataan a didukung teks."
+        ],
+        "conclusion": "Penutup teks berisi opini dari warga.",
+        "commonTrap": "Menganggap penutup berisi data."
+      }
+    },
+    {
+      "id": "id/utbk-snbt/2027-r1/drill-lbe-main-idea-05",
+      "examKey": "id/utbk-snbt",
+      "contentVersion": "2027-r1",
+      "subtestId": "lbe",
+      "blockId": "lbe",
+      "lessonId": "lbe-main-idea",
+      "difficulty": "hard",
+      "type": "single",
+      "prompt": "What can be inferred about the article's structure?",
+      "source": {
+        "kind": "original",
+        "references": [
+          {
+            "title": "Materi UTBK-SNBT — acuan latihan 2026",
+            "url": "https://ambis.id/blog/materi-utbk-snbt"
+          },
+          {
+            "title": "Informasi SNPMB 2027",
+            "url": "https://files.snpmb.id/web2027/Informasi%20SNPMB%202027.pdf"
+          },
+          {
+            "title": "Sipers Peluncuran SNPMB Tahun 2027",
+            "url": "https://files.snpmb.id/web2027/Sipers%20Peluncuran%20SNPMB%20Tahun%202027.pdf"
+          }
+        ]
+      },
+      "passage": "The article opens with a description of recent changes. It then reports that the changes were approved by the city council. The final paragraph offers a short opinion from a resident.",
+      "options": [
+        {
+          "id": "a",
+          "text": "The description comes before the report."
+        },
+        {
+          "id": "b",
+          "text": "There is no structure."
+        },
+        {
+          "id": "c",
+          "text": "The report comes before the description."
+        },
+        {
+          "id": "d",
+          "text": "The description is the main idea."
+        },
+        {
+          "id": "e",
+          "text": "The opinion comes first."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "steps": [
+          "Langkah 1: paragraf pertama berisi deskripsi, paragraf kedua berisi laporan.",
+          "Langkah 2: urutan deskripsi sebelum laporan."
+        ],
+        "conclusion": "Struktur: deskripsi, laporan, lalu opini.",
+        "commonTrap": "Menganggap opini sebagai bagian tengah."
+      }
+    },
+    {
+      "id": "id/utbk-snbt/2027-r1/drill-lbe-inference-01",
+      "examKey": "id/utbk-snbt",
+      "contentVersion": "2027-r1",
+      "subtestId": "lbe",
+      "blockId": "lbe",
+      "lessonId": "lbe-inference",
+      "difficulty": "easy",
+      "type": "single",
+      "prompt": "What can be inferred from the passage?",
+      "source": {
+        "kind": "original",
+        "references": [
+          {
+            "title": "Materi UTBK-SNBT — acuan latihan 2026",
+            "url": "https://ambis.id/blog/materi-utbk-snbt"
+          },
+          {
+            "title": "Informasi SNPMB 2027",
+            "url": "https://files.snpmb.id/web2027/Informasi%20SNPMB%202027.pdf"
+          },
+          {
+            "title": "Sipers Peluncuran SNPMB Tahun 2027",
+            "url": "https://files.snpmb.id/web2027/Sipers%20Peluncuran%20SNPMB%20Tahun%202027.pdf"
+          }
+        ]
+      },
+      "passage": "The west gate closes at sunset. The west path is closed for maintenance. Visitors should use the east gate instead.",
+      "options": [
+        {
+          "id": "a",
+          "text": "The west gate will open at midnight."
+        },
+        {
+          "id": "b",
+          "text": "The east gate is closed."
+        },
+        {
+          "id": "c",
+          "text": "Visitors should use the east gate instead."
+        },
+        {
+          "id": "d",
+          "text": "The west path is open for maintenance."
+        },
+        {
+          "id": "e",
+          "text": "Sunset closes the east gate."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": {
+        "steps": [
+          "Langkah 1: teks menyatakan rute alternatif bagi pengunjung.",
+          "Langkah 2: kesimpulan sah: gunakan pintu timur."
+        ],
+        "conclusion": "Pengunjung sebaiknya memakai pintu timur.",
+        "commonTrap": "Menganggap rute alternatif sebagai pernyataan tentang pintu timur."
+      }
+    },
+    {
+      "id": "id/utbk-snbt/2027-r1/drill-lbe-inference-02",
+      "examKey": "id/utbk-snbt",
+      "contentVersion": "2027-r1",
+      "subtestId": "lbe",
+      "blockId": "lbe",
+      "lessonId": "lbe-inference",
+      "difficulty": "medium",
+      "type": "single",
+      "prompt": "What does the context suggest about the west path?",
+      "source": {
+        "kind": "original",
+        "references": [
+          {
+            "title": "Materi UTBK-SNBT — acuan latihan 2026",
+            "url": "https://ambis.id/blog/materi-utbk-snbt"
+          },
+          {
+            "title": "Informasi SNPMB 2027",
+            "url": "https://files.snpmb.id/web2027/Informasi%20SNPMB%202027.pdf"
+          },
+          {
+            "title": "Sipers Peluncuran SNPMB Tahun 2027",
+            "url": "https://files.snpmb.id/web2027/Sipers%20Peluncuran%20SNPMB%20Tahun%202027.pdf"
+          }
+        ]
+      },
+      "passage": "The west gate closes at sunset. The west path is closed for maintenance. Visitors should use the east gate instead.",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is the only path."
+        },
+        {
+          "id": "b",
+          "text": "It is closed because the west gate closes."
+        },
+        {
+          "id": "c",
+          "text": "It is closed for maintenance."
+        },
+        {
+          "id": "d",
+          "text": "It will be closed at sunset."
+        },
+        {
+          "id": "e",
+          "text": "It is open after sunset."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": {
+        "steps": [
+          "Langkah 1: kata 'closed for maintenance' menunjukkan alasan keterbukaan.",
+          "Langkah 2: pernyataan a didukung teks."
+        ],
+        "conclusion": "Jalan timur sedang ditutup untuk perbaikan.",
+        "commonTrap": "Menganggap kata 'instead' menunjukkan alasan penutup."
+      }
+    },
+    {
+      "id": "id/utbk-snbt/2027-r1/drill-lbe-inference-03",
+      "examKey": "id/utbk-snbt",
+      "contentVersion": "2027-r1",
+      "subtestId": "lbe",
+      "blockId": "lbe",
+      "lessonId": "lbe-inference",
+      "difficulty": "medium",
+      "type": "complex",
+      "prompt": "Dua pernyataan tentang rute dan keterbukaan. Tentukan benar atau salah masing-masing.",
+      "source": {
+        "kind": "original",
+        "references": [
+          {
+            "title": "Materi UTBK-SNBT — acuan latihan 2026",
+            "url": "https://ambis.id/blog/materi-utbk-snbt"
+          },
+          {
+            "title": "Informasi SNPMB 2027",
+            "url": "https://files.snpmb.id/web2027/Informasi%20SNPMB%202027.pdf"
+          },
+          {
+            "title": "Sipers Peluncuran SNPMB Tahun 2027",
+            "url": "https://files.snpmb.id/web2027/Sipers%20Peluncuran%20SNPMB%20Tahun%202027.pdf"
+          }
+        ]
+      },
+      "passage": "The west gate closes at sunset. The west path is closed for maintenance. Visitors should use the east gate instead.",
+      "statements": [
+        {
+          "id": "s1",
+          "text": "The west gate closes at sunset.",
+          "correct": true
+        },
+        {
+          "id": "s2",
+          "text": "The west path is closed because the west gate closes.",
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "steps": [
+          "Langkah 1: teks menyebutkan penutupan gerbang dan penutupan jalan terpisah.",
+          "Langkah 2: hanya s1 benar."
+        ],
+        "conclusion": "Hanya s1 benar.",
+        "commonTrap": "Menganggap keterbatasan satu rute sebagai penyebab keterbatasan rute lain."
+      }
+    },
+    {
+      "id": "id/utbk-snbt/2027-r1/drill-lbe-inference-04",
+      "examKey": "id/utbk-snbt",
+      "contentVersion": "2027-r1",
+      "subtestId": "lbe",
+      "blockId": "lbe",
+      "lessonId": "lbe-inference",
+      "difficulty": "easy",
+      "type": "single",
+      "prompt": "What can be inferred about the east gate?",
+      "source": {
+        "kind": "original",
+        "references": [
+          {
+            "title": "Materi UTBK-SNBT — acuan latihan 2026",
+            "url": "https://ambis.id/blog/materi-utbk-snbt"
+          },
+          {
+            "title": "Informasi SNPMB 2027",
+            "url": "https://files.snpmb.id/web2027/Informasi%20SNPMB%202027.pdf"
+          },
+          {
+            "title": "Sipers Peluncuran SNPMB Tahun 2027",
+            "url": "https://files.snpmb.id/web2027/Sipers%20Peluncuran%20SNPMB%20Tahun%202027.pdf"
+          }
+        ]
+      },
+      "passage": "The west gate closes at sunset. The west path is closed for maintenance. Visitors should use the east gate instead.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Visitors should use it instead."
+        },
+        {
+          "id": "b",
+          "text": "It will close after the west path."
+        },
+        {
+          "id": "c",
+          "text": "It is the west path."
+        },
+        {
+          "id": "d",
+          "text": "It is closed at sunset."
+        },
+        {
+          "id": "e",
+          "text": "It is closed for maintenance."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "steps": [
+          "Langkah 1: kata 'instead' menunjukkan pilihan alternatif.",
+          "Langkah 2: kesimpulan sah: gunakan pintu timur."
+        ],
+        "conclusion": "Pintu timur adalah pilihan alternatif bagi pengunjung.",
+        "commonTrap": "Menganggap kata 'instead' menunjukkan hubungan sebab-akibat."
+      }
+    },
+    {
+      "id": "id/utbk-snbt/2027-r1/drill-lbe-inference-05",
+      "examKey": "id/utbk-snbt",
+      "contentVersion": "2027-r1",
+      "subtestId": "lbe",
+      "blockId": "lbe",
+      "lessonId": "lbe-inference",
+      "difficulty": "hard",
+      "type": "single",
+      "prompt": "What does the word 'instead' indicate?",
+      "source": {
+        "kind": "original",
+        "references": [
+          {
+            "title": "Materi UTBK-SNBT — acuan latihan 2026",
+            "url": "https://ambis.id/blog/materi-utbk-snbt"
+          },
+          {
+            "title": "Informasi SNPMB 2027",
+            "url": "https://files.snpmb.id/web2027/Informasi%20SNPMB%202027.pdf"
+          },
+          {
+            "title": "Sipers Peluncuran SNPMB Tahun 2027",
+            "url": "https://files.snpmb.id/web2027/Sipers%20Peluncuran%20SNPMB%20Tahun%202027.pdf"
+          }
+        ]
+      },
+      "passage": "The west gate closes at sunset. The west path is closed for maintenance. Visitors should use the east gate instead.",
+      "options": [
+        {
+          "id": "a",
+          "text": "The passage indicates no change."
+        },
+        {
+          "id": "b",
+          "text": "The passage recommends another option."
+        },
+        {
+          "id": "c",
+          "text": "The passage says that the east gate is closed."
+        },
+        {
+          "id": "d",
+          "text": "The passage states that the west gate will open."
+        },
+        {
+          "id": "e",
+          "text": "The passage indicates that the west path is open."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": {
+        "steps": [
+          "Langkah 1: kata 'instead' menunjukkan pengganti yang direkomendasikan.",
+          "Langkah 2: pernyataan a didukung teks."
+        ],
+        "conclusion": "Kata 'instead' menunjukkan rekomendasi rute alternatif.",
+        "commonTrap": "Menganggap 'instead' menunjukkan hubungan sebab-akibat."
+      }
+    },
+    {
+      "id": "id/utbk-snbt/2027-r1/drill-lbe-evidence-01",
+      "examKey": "id/utbk-snbt",
+      "contentVersion": "2027-r1",
+      "subtestId": "lbe",
+      "blockId": "lbe",
+      "lessonId": "lbe-evidence",
+      "difficulty": "easy",
+      "type": "single",
+      "prompt": "Which of the following is evidence in the passage?",
+      "source": {
+        "kind": "original",
+        "references": [
+          {
+            "title": "Materi UTBK-SNBT — acuan latihan 2026",
+            "url": "https://ambis.id/blog/materi-utbk-snbt"
+          },
+          {
+            "title": "Informasi SNPMB 2027",
+            "url": "https://files.snpmb.id/web2027/Informasi%20SNPMB%202027.pdf"
+          },
+          {
+            "title": "Sipers Peluncuran SNPMB Tahun 2027",
+            "url": "https://files.snpmb.id/web2027/Sipers%20Peluncuran%20SNPMB%20Tahun%202027.pdf"
+          }
+        ]
+      },
+      "passage": "A survey of 200 residents: 65 percent supported expanding the program, 20 percent were neutral, and 15 percent opposed. The author concludes that the majority supported expanding the program.",
+      "options": [
+        {
+          "id": "a",
+          "text": "The rumor that the program is bad."
+        },
+        {
+          "id": "b",
+          "text": "The conclusion of the author."
+        },
+        {
+          "id": "c",
+          "text": "The neutral respondents."
+        },
+        {
+          "id": "d",
+          "text": "The claim that the majority supported expanding the program."
+        },
+        {
+          "id": "e",
+          "text": "The percentages in the survey."
+        }
+      ],
+      "correctOptionId": "e",
+      "explanation": {
+        "steps": [
+          "Langkah 1: teks berisi data survei: 65, 20, dan 15 persen.",
+          "Langkah 2: data dapat diverifikasi; klaim dan kesimpulan tidak bisa dijadikan bukti."
+        ],
+        "conclusion": "Data survei adalah bukti.",
+        "commonTrap": "Menganggap kesimpulan penulis sebagai bukti."
+      }
+    },
+    {
+      "id": "id/utbk-snbt/2027-r1/drill-lbe-evidence-02",
+      "examKey": "id/utbk-snbt",
+      "contentVersion": "2027-r1",
+      "subtestId": "lbe",
+      "blockId": "lbe",
+      "lessonId": "lbe-evidence",
+      "difficulty": "medium",
+      "type": "single",
+      "prompt": "What is the author's purpose in the passage?",
+      "source": {
+        "kind": "original",
+        "references": [
+          {
+            "title": "Materi UTBK-SNBT — acuan latihan 2026",
+            "url": "https://ambis.id/blog/materi-utbk-snbt"
+          },
+          {
+            "title": "Informasi SNPMB 2027",
+            "url": "https://files.snpmb.id/web2027/Informasi%20SNPMB%202027.pdf"
+          },
+          {
+            "title": "Sipers Peluncuran SNPMB Tahun 2027",
+            "url": "https://files.snpmb.id/web2027/Sipers%20Peluncuran%20SNPMB%20Tahun%202027.pdf"
+          }
+        ]
+      },
+      "passage": "A survey of 200 residents: 65 percent supported expanding the program, 20 percent were neutral, and 15 percent opposed. The author concludes that the majority supported expanding the program.",
+      "options": [
+        {
+          "id": "a",
+          "text": "To argue that expanding the program is bad."
+        },
+        {
+          "id": "b",
+          "text": "To describe only the neutral respondents."
+        },
+        {
+          "id": "c",
+          "text": "To spread a rumor."
+        },
+        {
+          "id": "d",
+          "text": "To report survey data and draw a majority conclusion."
+        },
+        {
+          "id": "e",
+          "text": "To conclude that expanding the program was opposed."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": {
+        "steps": [
+          "Langkah 1: teks memuat data survei lalu kesimpulan mayoritas.",
+          "Langkah 2: tujuan penulis melaporkan data."
+        ],
+        "conclusion": "Tujuan penulis: melaporkan data survei dan kesimpulan mayoritas.",
+        "commonTrap": "Menganggap kesimpulan sebagai opini."
+      }
+    },
+    {
+      "id": "id/utbk-snbt/2027-r1/drill-lbe-evidence-03",
+      "examKey": "id/utbk-snbt",
+      "contentVersion": "2027-r1",
+      "subtestId": "lbe",
+      "blockId": "lbe",
+      "lessonId": "lbe-evidence",
+      "difficulty": "medium",
+      "type": "complex",
+      "prompt": "Dua pernyataan tentang bukti dan kesimpulan. Tentukan benar atau salah masing-masing.",
+      "source": {
+        "kind": "original",
+        "references": [
+          {
+            "title": "Materi UTBK-SNBT — acuan latihan 2026",
+            "url": "https://ambis.id/blog/materi-utbk-snbt"
+          },
+          {
+            "title": "Informasi SNPMB 2027",
+            "url": "https://files.snpmb.id/web2027/Informasi%20SNPMB%202027.pdf"
+          },
+          {
+            "title": "Sipers Peluncuran SNPMB Tahun 2027",
+            "url": "https://files.snpmb.id/web2027/Sipers%20Peluncuran%20SNPMB%20Tahun%202027.pdf"
+          }
+        ]
+      },
+      "passage": "A survey of 200 residents: 65 percent supported expanding the program, 20 percent were neutral, and 15 percent opposed. The author concludes that the majority supported expanding the program.",
+      "statements": [
+        {
+          "id": "s1",
+          "text": "The author's conclusion is supported by the survey data.",
+          "correct": true
+        },
+        {
+          "id": "s2",
+          "text": "The rumor claims the program is bad, which is supported by the data.",
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "steps": [
+          "Langkah 1: data survei mendukung kesimpulan mayoritas.",
+          "Langkah 2: hanya s1 benar."
+        ],
+        "conclusion": "Hanya s1 benar.",
+        "commonTrap": "Menganggap opini yang menyangkal kesimpulan sebagai didukung data."
+      }
+    },
+    {
+      "id": "id/utbk-snbt/2027-r1/drill-lbe-evidence-04",
+      "examKey": "id/utbk-snbt",
+      "contentVersion": "2027-r1",
+      "subtestId": "lbe",
+      "blockId": "lbe",
+      "lessonId": "lbe-evidence",
+      "difficulty": "easy",
+      "type": "single",
+      "prompt": "What can be inferred from the survey?",
+      "source": {
+        "kind": "original",
+        "references": [
+          {
+            "title": "Materi UTBK-SNBT — acuan latihan 2026",
+            "url": "https://ambis.id/blog/materi-utbk-snbt"
+          },
+          {
+            "title": "Informasi SNPMB 2027",
+            "url": "https://files.snpmb.id/web2027/Informasi%20SNPMB%202027.pdf"
+          },
+          {
+            "title": "Sipers Peluncuran SNPMB Tahun 2027",
+            "url": "https://files.snpmb.id/web2027/Sipers%20Peluncuran%20SNPMB%20Tahun%202027.pdf"
+          }
+        ]
+      },
+      "passage": "A survey of 200 residents: 65 percent supported expanding the program, 20 percent were neutral, and 15 percent opposed. The author concludes that the majority supported expanding the program.",
+      "options": [
+        {
+          "id": "a",
+          "text": "The program was opposed by a majority."
+        },
+        {
+          "id": "b",
+          "text": "The author opposed expanding the program."
+        },
+        {
+          "id": "c",
+          "text": "The majority of residents supported expanding the program."
+        },
+        {
+          "id": "d",
+          "text": "No resident was neutral."
+        },
+        {
+          "id": "e",
+          "text": "All residents supported expanding the program."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": {
+        "steps": [
+          "Langkah 1: data menunjukkan 65 dari 100 responden mendukung.",
+          "Langkah 2: kesimpulan sah: mayoritas mendukung."
+        ],
+        "conclusion": "Mayoritas warga mendukung penerapan program.",
+        "commonTrap": "Menganggap mayoritas sama dengan semua responden."
+      }
+    },
+    {
+      "id": "id/utbk-snbt/2027-r1/drill-lbe-evidence-05",
+      "examKey": "id/utbk-snbt",
+      "contentVersion": "2027-r1",
+      "subtestId": "lbe",
+      "blockId": "lbe",
+      "lessonId": "lbe-evidence",
+      "difficulty": "hard",
+      "type": "single",
+      "prompt": "A source says 'The program is very popular.' What is this source?",
+      "source": {
+        "kind": "original",
+        "references": [
+          {
+            "title": "Materi UTBK-SNBT — acuan latihan 2026",
+            "url": "https://ambis.id/blog/materi-utbk-snbt"
+          },
+          {
+            "title": "Informasi SNPMB 2027",
+            "url": "https://files.snpmb.id/web2027/Informasi%20SNPMB%202027.pdf"
+          },
+          {
+            "title": "Sipers Peluncuran SNPMB Tahun 2027",
+            "url": "https://files.snpmb.id/web2027/Sipers%20Peluncuran%20SNPMB%20Tahun%202027.pdf"
+          }
+        ]
+      },
+      "passage": "A survey of 200 residents: 65 percent supported expanding the program, 20 percent were neutral, and 15 percent opposed. The author concludes that the majority supported expanding the program.",
+      "options": [
+        {
+          "id": "a",
+          "text": "The survey data."
+        },
+        {
+          "id": "b",
+          "text": "The author's conclusion."
+        },
+        {
+          "id": "c",
+          "text": "A factual claim from the survey."
+        },
+        {
+          "id": "d",
+          "text": "An opinion without evidence."
+        },
+        {
+          "id": "e",
+          "text": "Evidence from the survey."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": {
+        "steps": [
+          "Langkah 1: pernyataan itu tidak didukung data survei.",
+          "Langkah 2: hanya a didukung klaim tanpa bukti."
+        ],
+        "conclusion": "Sumber itu adalah opini tanpa bukti.",
+        "commonTrap": "Menganggap opini penulis sebagai bukti."
+      }
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "id": "id/utbk-snbt/2027-r1/lbe-main-idea",
+  "examKey": "id/utbk-snbt",
+  "contentVersion": "2027-r1",
+  "subtestId": "lbe",
+  "title": "Main Idea and Text Structure",
+  "objectives": [
+    "Mengenali gagasan utama paragraf bahasa Inggris",
+    "Mengenali struktur teks: problem–solution, cause–effect, compare–contrast, opinion–evidence",
+    "Membedakan gagasan utama dari detail dan dari tujuan penulis"
+  ],
+  "sections": [
+    {
+      "heading": "Main idea and supporting details",
+      "paragraphs": [
+        "The main idea is the one sentence that covers the whole passage. Supporting details explain it with examples, numbers, or reasons. If a detail is removed, the main idea still stands; if the main idea is removed, the passage loses its point.",
+        "Ask: \"What does the writer want me to remember about this topic?\" The answer is usually broader than any single sentence in the text. Common trap: choosing a vivid detail (a number, a name, a date) because it is easy to recognize.",
+        "In longer passages, the main idea often appears at the beginning or end, but it may also be implied by the combination of paragraphs. Look for repeated words and the direction of each paragraph."
+      ]
+    },
+    {
+      "heading": "Text structure",
+      "paragraphs": [
+        "Problem–solution: a problem is described, then a solution is offered. Cause–effect: a cause is given and its result is explained. Compare–contrast: two things are shown as similar or different. Chronological: events are listed in time order.",
+        "Knowing the structure helps predict where the main idea is. In problem–solution texts the main idea often combines both parts: \"a problem and the proposed fix.\"",
+        "Opinion–evidence texts state a claim and then back it with reasons. The writer's position is the main idea of such texts."
+      ]
+    },
+    {
+      "heading": "Author's purpose vs main idea",
+      "paragraphs": [
+        "Purpose asks why the writer wrote the text: to persuade, to inform, to explain, to entertain. Main idea asks what the text says. A persuasive text has a purpose (to persuade) and a main idea (the position being argued).",
+        "For purpose questions, look at tone and verbs: \"we should\", \"must\", \"argues\" signal persuasion; \"reports\", \"found\" signal informing.",
+        "Do not confuse a single detail with the purpose. A text about farming that says \"we should support local farmers\" is persuasive even though farming is mentioned."
+      ]
+    }
+  ],
+  "workedExamples": [
+    {
+      "prompt": "Passage: \"The school library now opens until 6 p.m. instead of 4 p.m. Since the change, student visits have doubled.\" What is the main idea?",
+      "steps": [
+        "The first sentence introduces the change: longer opening hours.",
+        "The second sentence gives the result: visits doubled.",
+        "Combine both: extending hours led to more visits."
+      ],
+      "conclusion": "Main idea: the library extended its hours and visits doubled."
+    },
+    {
+      "prompt": "Passage: \"The town has struggled with growing garbage piles. In response, the council launched a home recycling program.\" What structure is used?",
+      "steps": [
+        "First sentence describes a problem (garbage piles).",
+        "Second sentence describes a response (recycling program).",
+        "Therefore the passage is organized as problem–solution."
+      ],
+      "conclusion": "Structure: problem then solution."
+    },
+    {
+      "prompt": "Passage: \"Local fruit farmers work hard... If we choose local fruit, we support family farms... We should support our farmers.\" What is the writer's purpose?",
+      "steps": [
+        "The writer uses emotive reasons and a direct call: \"we should support\".",
+        "The goal is to make readers choose local fruit.",
+        "Purpose: to persuade readers to support local farmers."
+      ],
+      "conclusion": "Purpose: to persuade readers to support local farmers."
+    }
+  ],
+  "commonMistakes": [
+    "Picking a detail (a number or date) instead of the overall idea.",
+    "Confusing the author's purpose with the topic.",
+    "Assuming the main idea must be in the first sentence only.",
+    "Missing that the main idea of a problem–solution passage includes both parts."
+  ],
+  "recap": [
+    "Main idea covers the whole passage; details only support it.",
+    "Structures: problem–solution, cause–effect, compare–contrast, chronological.",
+    "Purpose = why the writer wrote it; main idea = what it says.",
+    "Watch for tone verbs (\"should\", \"must\") to detect persuasion."
+  ],
+  "questionIds": [
+    "id/utbk-snbt/2027-r1/drill-lbe-main-idea-01",
+    "id/utbk-snbt/2027-r1/drill-lbe-main-idea-02",
+    "id/utbk-snbt/2027-r1/drill-lbe-main-idea-03",
+    "id/utbk-snbt/2027-r1/drill-lbe-main-idea-04",
+    "id/utbk-snbt/2027-r1/drill-lbe-main-idea-05"
+  ],
+  "sources": [
+    {
+      "title": "Materi UTBK-SNBT — acuan latihan 2026",
+      "url": "https://ambis.id/blog/materi-utbk-snbt"
+    },
+    {
+      "title": "Informasi SNPMB 2027",
+      "url": "https://files.snpmb.id/web2027/Informasi%20SNPMB%202027.pdf"
+    },
+    {
+      "title": "Sipers Peluncuran SNPMB Tahun 2027",
+      "url": "https://files.snpmb.id/web2027/Sipers%20Peluncuran%20SNPMB%20Tahun%202027.pdf"
+    }
+  ]
+}

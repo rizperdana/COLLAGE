@@ -1,0 +1,108 @@
+{
+  "id": "id/utbk-snbt/2027-r1/lip-informasi",
+  "examKey": "id/utbk-snbt",
+  "contentVersion": "2027-r1",
+  "subtestId": "lip",
+  "title": "Membaca Bukti dalam Teks Sains",
+  "objectives": [
+    "Menemukan informasi yang secara eksplisit didukung teks sains",
+    "Membedakan apa yang diukur, oleh siapa, dan dalam kondisi apa",
+    "Menolak tafsiran yang tidak didukung data"
+  ],
+  "sections": [
+    {
+      "heading": "Apa itu bukti dalam teks sains",
+      "paragraphs": [
+        "Bukti dalam teks sains berupa data yang dapat diverifikasi: angka, hasil pengukuran, prosedur eksperimen, atau pernyataan yang disertai sumber. Pernyataan tanpa angka atau rujukan adalah klaim yang perlu diuji.",
+        "Saat membaca, catat tiga hal: apa yang diukur, siapa yang diteliti, dan dalam kondisi apa. Tanpa ketiganya, angka mudah disalahartikan.",
+        "Perhatikan istilah jumlah: \"naik 12%\" berbeda dari \"12 kali lipat\"; \"dua kali lebih tinggi\" kadang ambigu sehingga perlu dibaca dari konteks."
+      ]
+    },
+    {
+      "heading": "Membedakan informasi dan tafsiran",
+      "paragraphs": [
+        "Informasi adalah apa yang tertulis langsung. Tafsiran adalah hubungan yang kita tambahkan, misalnya sebab-akibat yang tidak dinyatakan teks.",
+        "Jika teks menyebut \"kelompok dengan air filtrasi lebih jarang diare\", yang didukung adalah perbandingan itu — bukan klaim bahwa air filtrasi menyembuhkan semua penyakit.",
+        "Pilihan yang menambah fakta (jumlah, waktu, tempat, sebab) di luar teks biasanya tidak didukung."
+      ]
+    },
+    {
+      "heading": "Kehati-hatian dan keterbatasan penelitian",
+      "paragraphs": [
+        "Teks yang menyebut \"belum diperiksa\", \"hanya mengukur persepsi diri\", atau \"perlu penelitian lanjutan\" menandakan penulis sadar akan keterbatasan.",
+        "Pilihan jawaban yang menyadari keterbatasan itu lebih aman daripada pilihan yang terlalu yakin.",
+        "Jika teks tidak menyebut sebab-akibat, simpulan \"menyebabkan\" atau \"satu-satunya penyebab\" tidak didukung."
+      ]
+    },
+    {
+      "heading": "Strategi menjawab",
+      "paragraphs": [
+        "Cari kalimat sumber untuk setiap pilihan; jika tidak ditemukan, pilihan itu gugur.",
+        "Waspadai kata \"semua\", \"pasti\", \"tidak pernah\" karena jarang didukung data.",
+        "Untuk soal angka: cocokkan persis dengan teks, termasuk satuan dan periode."
+      ]
+    }
+  ],
+  "workedExamples": [
+    {
+      "prompt": "Berdasarkan teks, pernyataan mana yang didukung bukti?",
+      "steps": [
+        "Teks menyebut kelompok air filtrasi melaporkan diare lebih jarang.",
+        "Kebalikannya, kelompok air sumur tanpa filtrasi lebih sering mengalami diare.",
+        "Pernyataan yang didukung adalah yang menyebut perbandingan ini."
+      ],
+      "conclusion": "Pernyataan yang didukung: kelompok tanpa filtrasi sakit lebih sering."
+    },
+    {
+      "prompt": "Teks: \"Survei terhadap 300 mahasiswa menemukan 40% responden tidur kurang dari enam jam saat minggu ujian. Peneliti menekankan survei hanya mengukur persepsi diri.\" Apa kesimpulan yang didukung?",
+      "steps": [
+        "Data: 40% dari 300 responden (120 orang) tidur kurang dari 6 jam saat ujian.",
+        "Peneliti menekankan data persepsi diri, jadi bukan pengukuran objektif.",
+        "Simpulan yang didukung harus menyebut responden survei itu, bukan seluruh mahasiswa Indonesia."
+      ],
+      "conclusion": "Didukung: 40% responden survei melaporkan kurang tidur saat minggu ujian; generalisasi lebih luas tidak didukung."
+    },
+    {
+      "prompt": "Teks: \"Alat ukur udara menunjukkan kadar partikulat di jalan utama lebih tinggi pada jam sibuk. Pada hari libur, kadar itu turun.\" Apa yang dapat disimpulkan?",
+      "steps": [
+        "Teks membandingkan jam sibuk dengan hari libur.",
+        "Pengamat mencatat jumlah kendaraan berkurang pada hari libur.",
+        "Simpulan yang didukung: jumlah kendaraan berkaitan dengan kadar partikulat — bukan \"kendaraan satu-satunya penyebab\"."
+      ],
+      "conclusion": "Jumlah kendaraan berkaitan dengan kadar partikulat."
+    }
+  ],
+  "commonMistakes": [
+    "Menjawab dengan pengetahuan umum yang tidak ada di teks.",
+    "Mengira angka persentase berlaku untuk seluruh populasi.",
+    "Memilih pilihan yang menambah sebab padahal teks hanya menyebut korelasi.",
+    "Mengabaikan catatan keterbatasan di akhir teks."
+  ],
+  "recap": [
+    "Bukti sains: apa yang diukur, siapa, kondisi apa.",
+    "Bedakan informasi eksplisit dari tafsiran yang ditambahkan.",
+    "Waspadai \"semua/pasti\" dan generalisasi dari sampel kecil.",
+    "Catatan keterbatasan penulis adalah petunjuk jawaban aman."
+  ],
+  "questionIds": [
+    "id/utbk-snbt/2027-r1/drill-lip-informasi-01",
+    "id/utbk-snbt/2027-r1/drill-lip-informasi-02",
+    "id/utbk-snbt/2027-r1/drill-lip-informasi-03",
+    "id/utbk-snbt/2027-r1/drill-lip-informasi-04",
+    "id/utbk-snbt/2027-r1/drill-lip-informasi-05"
+  ],
+  "sources": [
+    {
+      "title": "Materi UTBK-SNBT — acuan latihan 2026",
+      "url": "https://ambis.id/blog/materi-utbk-snbt"
+    },
+    {
+      "title": "Informasi SNPMB 2027",
+      "url": "https://files.snpmb.id/web2027/Informasi%20SNPMB%202027.pdf"
+    },
+    {
+      "title": "Sipers Peluncuran SNPMB Tahun 2027",
+      "url": "https://files.snpmb.id/web2027/Sipers%20Peluncuran%20SNPMB%20Tahun%202027.pdf"
+    }
+  ]
+}

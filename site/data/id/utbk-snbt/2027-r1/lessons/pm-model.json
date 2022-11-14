@@ -1,0 +1,107 @@
+{
+  "id": "id/utbk-snbt/2027-r1/pm-model",
+  "examKey": "id/utbk-snbt",
+  "contentVersion": "2027-r1",
+  "subtestId": "pm",
+  "title": "Memodelkan Situasi Nyata",
+  "objectives": [
+    "Mengubah situasi nyata menjadi model matematika (variabel, rumus)",
+    "Memilih model yang sesuai: jarak–kecepatan–waktu, tarif, pertumbuhan linear",
+    "Menafsirkan hasil model dengan satuan yang tepat"
+  ],
+  "sections": [
+    {
+      "heading": "Dari situasi ke variabel",
+      "paragraphs": [
+        "Langkah pertama memodelkan: tentukan besaran yang diketahui dan yang dicari, lalu beri nama (variabel) dan satuan. Misalnya jarak (km), waktu (jam), kecepatan (km/jam).",
+        "Model yang baik hanya memuat besaran yang relevan. Kelebihan informasi dalam soal adalah distraksi; pilih yang berhubungan dengan pertanyaan.",
+        "Untuk tarif berlapis, pecah menjadi bagian tetap dan bagian variabel: tarif awal + tarif per km × jarak tambahan."
+      ]
+    },
+    {
+      "heading": "Model linear jarak–kecepatan–waktu",
+      "paragraphs": [
+        "Untuk kecepatan tetap: jarak = kecepatan × waktu (j = v × t). Kecepatan = jarak ÷ waktu; waktu = jarak ÷ kecepatan.",
+        "Periksa satuan: kecepatan km/jam harus dipasangkan dengan waktu dalam jam. 2,5 jam = 2 jam 30 menit.",
+        "Bila ada pekerja dan hari: total pekerjaan = banyak pekerja × waktu. Model ini berguna untuk soal pekerjaan bersama."
+      ]
+    },
+    {
+      "heading": "Model linear dan proporsional",
+      "paragraphs": [
+        "Harga satuan: total = harga per unit × banyak unit. Jika 4 kg Rp 48.000, maka 1 kg = 12.000 dan 7 kg = 84.000.",
+        "Pertumbuhan linear: nilai = nilai awal + laju × waktu. Tinggi tanaman awal 12 cm, tumbuh 2 cm/minggu, setelah 8 minggu = 12 + 16 = 28 cm.",
+        "Perhatikan perbedaan \"per jam\" dan \"total\": laju dikalikan waktu, bukan ditambahkan langsung."
+      ]
+    },
+    {
+      "heading": "Menafsirkan hasil model",
+      "paragraphs": [
+        "Hasil model selalu diberi satuan dan diperiksa kewajarannya. Kecepatan 15 km/jam untuk jarak 45 km dalam 3 jam masuk akal.",
+        "Model mengandaikan kondisi tertentu (kecepatan tetap, laju konstan). Jika kondisi berubah, model tidak berlaku.",
+        "Untuk soal pekerjaan dengan perubahan jumlah pekerja: hitung sisa pekerjaan dalam satuan hari-kerja."
+      ]
+    }
+  ],
+  "workedExamples": [
+    {
+      "prompt": "Sebuah mobil menempuh 150 km dalam 2,5 jam. Berapa kecepatan rata-ratanya?",
+      "steps": [
+        "Model: kecepatan = jarak ÷ waktu.",
+        "v = 150 ÷ 2,5 = 60 km/jam."
+      ],
+      "conclusion": "Kecepatan rata-ratanya 60 km/jam."
+    },
+    {
+      "prompt": "Sebuah pekerjaan dapat diselesaikan 9 pekerja dalam 12 hari. Setelah 4 hari bekerja, 3 pekerja berhenti. Berapa hari lagi pekerjaan selesai?",
+      "steps": [
+        "Total pekerjaan = 9 × 12 = 108 hari-kerja.",
+        "Sudah selesai: 9 × 4 = 36 hari-kerja; sisa 72 hari-kerja.",
+        "Tersisa 6 pekerja, jadi 72 ÷ 6 = 12 hari lagi."
+      ],
+      "conclusion": "Pekerjaan selesai 12 hari lagi."
+    },
+    {
+      "prompt": "Tarif ojek online: Rp 8.000 untuk 3 km pertama, lalu Rp 2.000 per km berikutnya. Berapa tarif untuk 5 km?",
+      "steps": [
+        "3 km pertama = 8.000.",
+        "Kelebihan 5 − 3 = 2 km → 2 × 2.000 = 4.000.",
+        "Total = 8.000 + 4.000 = 12.000."
+      ],
+      "conclusion": "Tarif untuk 5 km adalah Rp 12.000."
+    }
+  ],
+  "commonMistakes": [
+    "Mengalikan jarak × waktu alih-alih membagi untuk kecepatan.",
+    "Lupa mengubah menit ke jam sebelum menghitung.",
+    "Menghitung tarif berlapis tanpa memperhatikan km yang sudah tercakup tarif dasar.",
+    "Menambah laju ke nilai awal tanpa mengalikan waktu."
+  ],
+  "recap": [
+    "Tentukan variabel dan satuan sebelum menghitung.",
+    "Jarak = kecepatan × waktu; satuan harus cocok.",
+    "Tarif berlapis = biaya tetap + tarif tambahan × unit tambahan.",
+    "Model linear: nilai = awal + laju × waktu."
+  ],
+  "questionIds": [
+    "id/utbk-snbt/2027-r1/drill-pm-model-01",
+    "id/utbk-snbt/2027-r1/drill-pm-model-02",
+    "id/utbk-snbt/2027-r1/drill-pm-model-03",
+    "id/utbk-snbt/2027-r1/drill-pm-model-04",
+    "id/utbk-snbt/2027-r1/drill-pm-model-05"
+  ],
+  "sources": [
+    {
+      "title": "Materi UTBK-SNBT — acuan latihan 2026",
+      "url": "https://ambis.id/blog/materi-utbk-snbt"
+    },
+    {
+      "title": "Informasi SNPMB 2027",
+      "url": "https://files.snpmb.id/web2027/Informasi%20SNPMB%202027.pdf"
+    },
+    {
+      "title": "Sipers Peluncuran SNPMB Tahun 2027",
+      "url": "https://files.snpmb.id/web2027/Sipers%20Peluncuran%20SNPMB%20Tahun%202027.pdf"
+    }
+  ]
+}

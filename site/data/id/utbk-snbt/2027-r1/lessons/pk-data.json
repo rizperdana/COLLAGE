@@ -1,0 +1,107 @@
+{
+  "id": "id/utbk-snbt/2027-r1/pk-data",
+  "examKey": "id/utbk-snbt",
+  "contentVersion": "2027-r1",
+  "subtestId": "pk",
+  "title": "Statistika dan Probabilitas",
+  "objectives": [
+    "Menghitung rata-rata, median, dan modus",
+    "Menentukan peluang kejadian sederhana",
+    "Membaca tabel/grafik sederhana dengan tepat"
+  ],
+  "sections": [
+    {
+      "heading": "Ukuran pemusatan",
+      "paragraphs": [
+        "Rata-rata = jumlah seluruh data ÷ banyak data. Untuk 4, 9, 2, 7, 5: jumlah 27, banyak 5, rata-rata 5,4.",
+        "Median = nilai tengah setelah data diurutkan. Untuk 4, 9, 2, 7, 5 → urut 2, 4, 5, 7, 9 → median 5. Jika banyak data genap, median rata-rata dua nilai tengah.",
+        "Modus = nilai yang paling sering muncul. Untuk 3, 5, 5, 2, 5, 7 → modus 5 (muncul 3 kali)."
+      ]
+    },
+    {
+      "heading": "Probabilitas sederhana",
+      "paragraphs": [
+        "Peluang = banyak kejadian yang diinginkan ÷ banyak kemungkinan. Dadu: 6 kemungkinan. Peluang angka lebih dari 4 (yaitu 5 atau 6) = 2/6 = 1/3.",
+        "Peluang selalu antara 0 dan 1. Kejadian pasti 1, kejadian mustahil 0.",
+        "Untuk dua kejadian saling lepas: P(A atau B) = P(A) + P(B)."
+      ]
+    },
+    {
+      "heading": "Membaca data dan tabel",
+      "paragraphs": [
+        "Perhatikan judul, satuan, dan periode data sebelum menghitung.",
+        "Jika data disajikan dalam kelas (rentang), gunakan titik tengah untuk perkiraan rata-rata.",
+        "Hati-hati dengan persentase: \"naik 12%\" dari tahun sebelumnya mengacu pada nilai tahun sebelumnya."
+      ]
+    },
+    {
+      "heading": "Strategi menjawab",
+      "paragraphs": [
+        "Urutkan data lebih dulu untuk median; hitung kemunculan untuk modus; bagi jumlah dengan banyak data untuk rata-rata.",
+        "Pada soal peluang, daftar semua kemungkinan yang ada lalu hitung yang diinginkan.",
+        "Cek kewajaran hasil: rata-rata harus di antara nilai terkecil dan terbesar."
+      ]
+    }
+  ],
+  "workedExamples": [
+    {
+      "prompt": "Tentukan median dan modus dari data 4, 9, 2, 7, 5.",
+      "steps": [
+        "Urutkan: 2, 4, 5, 7, 9.",
+        "Median = nilai tengah (data ke-3) = 5.",
+        "Semua nilai muncul satu kali, jadi modus tidak ada."
+      ],
+      "conclusion": "Median 5; tidak ada modus."
+    },
+    {
+      "prompt": "Sebuah dadu dilempar sekali. Berapa peluang muncul angka lebih dari 4?",
+      "steps": [
+        "Kemungkinan: 1, 2, 3, 4, 5, 6 → 6 kemungkinan.",
+        "Angka lebih dari 4: 5 dan 6 → 2 kemungkinan.",
+        "Peluang = 2/6 = 1/3."
+      ],
+      "conclusion": "Peluangnya 1/3."
+    },
+    {
+      "prompt": "Rata-rata dari 6, 8, 10, 12, 14 adalah?",
+      "steps": [
+        "Jumlah = 6 + 8 + 10 + 12 + 14 = 50.",
+        "Rata-rata = 50 ÷ 5 = 10."
+      ],
+      "conclusion": "Rata-ratanya 10."
+    }
+  ],
+  "commonMistakes": [
+    "Menentukan median tanpa mengurutkan data.",
+    "Mengira modus adalah angka pertama atau angka terbesar.",
+    "Menghitung peluang \"lebih dari 4\" sebagai 3/6 alih-alih 2/6.",
+    "Menggunakan rata-rata data kelas tanpa titik tengah yang tepat."
+  ],
+  "recap": [
+    "Rata-rata = jumlah ÷ banyak data.",
+    "Median: urutkan dulu, ambil nilai tengah.",
+    "Modus: nilai yang paling sering muncul.",
+    "Peluang = kejadian diinginkan ÷ semua kemungkinan (0 ≤ P ≤ 1)."
+  ],
+  "questionIds": [
+    "id/utbk-snbt/2027-r1/drill-pk-data-01",
+    "id/utbk-snbt/2027-r1/drill-pk-data-02",
+    "id/utbk-snbt/2027-r1/drill-pk-data-03",
+    "id/utbk-snbt/2027-r1/drill-pk-data-04",
+    "id/utbk-snbt/2027-r1/drill-pk-data-05"
+  ],
+  "sources": [
+    {
+      "title": "Materi UTBK-SNBT",
+      "url": "https://ambis.id/blog/materi-utbk-snbt"
+    },
+    {
+      "title": "Informasi SNPMB 2027",
+      "url": "https://files.snpmb.id/web2027/Informasi%20SNPMB%202027.pdf"
+    },
+    {
+      "title": "Sipers Peluncuran SNPMB Tahun 2027",
+      "url": "https://files.snpmb.id/web2027/Sipers%20Peluncuran%20SNPMB%20Tahun%202027.pdf"
+    }
+  ]
+}

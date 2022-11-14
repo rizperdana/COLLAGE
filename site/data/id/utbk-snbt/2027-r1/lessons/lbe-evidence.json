@@ -1,0 +1,108 @@
+{
+  "id": "id/utbk-snbt/2027-r1/lbe-evidence",
+  "examKey": "id/utbk-snbt",
+  "contentVersion": "2027-r1",
+  "subtestId": "lbe",
+  "title": "Evidence, Author's Purpose, and Argument",
+  "objectives": [
+    "Menemukan bukti spesifik yang mendukung klaim dalam teks bahasa Inggris",
+    "Menilai bukti mana yang terkuat untuk klaim tertentu",
+    "Mengenali kelemahan argumen (faktor lain, data tidak lengkap)"
+  ],
+  "sections": [
+    {
+      "heading": "Finding evidence",
+      "paragraphs": [
+        "Evidence is a statement that can be checked: a number, a measurement, a direct fact, or a quotation. The strongest evidence directly answers the claim in the question.",
+        "For the claim \"the new lights save energy\", the best evidence is the electricity bill falling — not workers liking brighter corridors. Match the type of evidence to the claim.",
+        "Questions often ask \"which sentence from the passage best supports...\". Go back to the text and pick the sentence that measures exactly what the claim says."
+      ]
+    },
+    {
+      "heading": "Not supported vs supported",
+      "paragraphs": [
+        "For \"NOT supported\" questions, read every option against the text. A statement that is true in general but not in the passage is still NOT supported.",
+        "Example: the passage says the entrance fee was reduced; \"entrance is free on weekends\" goes beyond the text and is not supported.",
+        "Details such as dates, numbers, and names are common sources of supported statements; be careful with comparisons (doubled, reduced, most) and keep the exact direction."
+      ]
+    },
+    {
+      "heading": "Weighing additional evidence",
+      "paragraphs": [
+        "For \"which finding would most strengthen/weaken\" questions, ask what would make a comparison fair. A controlled comparison (same time, similar conditions, with and without the factor) is strongest.",
+        "To weaken a causal claim, look for another factor that could explain the result: the students who watched videos also had extra tutoring.",
+        "Good evidence is specific, measurable, and relevant. Anecdotes and opinions are weaker than data."
+      ]
+    },
+    {
+      "heading": "Author's purpose and argument",
+      "paragraphs": [
+        "Purpose: to persuade (opinion, \"should\"), to inform (facts, reports), to explain (how or why), to entertain (story, humor).",
+        "An argument is a claim plus supporting reasons. Asking \"what does the writer want me to believe?\" reveals the main argument.",
+        "When the writer uses a number, check whether it is evidence for the claim or just background detail."
+      ]
+    }
+  ],
+  "workedExamples": [
+    {
+      "prompt": "Passage: \"The building replaced its old bulbs with LED lights. After the switch, the electricity bill fell by a third.\" Which sentence best supports the claim that the lights save energy?",
+      "steps": [
+        "The claim is about energy savings.",
+        "The electricity bill falling by a third directly measures energy use.",
+        "Other details (twelve floors, brighter corridors, Friday) do not address energy."
+      ],
+      "conclusion": "Evidence: \"the electricity bill fell by a third\"."
+    },
+    {
+      "prompt": "Passage: \"The city-funded museum opened a new gallery in March. Visits to the gallery doubled. To attract families, the museum also reduced its entrance fee on weekends.\" Which statement is NOT supported?",
+      "steps": [
+        "Supported: new gallery, visits doubled, city-funded, opened in March.",
+        "The passage says the fee was reduced, not that it is free.",
+        "Therefore \"entrance is free on weekends\" is NOT supported."
+      ],
+      "conclusion": "\"Entrance is free on weekends\" is not supported."
+    },
+    {
+      "prompt": "Passage: \"A college announced that students who watched lecture videos scored higher. The college concluded that the videos caused the improvement.\" Which finding most weakens the claim?",
+      "steps": [
+        "To weaken a cause–effect claim, find another possible cause.",
+        "If those students also had two extra tutoring sessions, tutoring could explain the higher scores.",
+        "That finding most weakens the claim."
+      ],
+      "conclusion": "The finding that the same students also had extra tutoring weakens the claim."
+    }
+  ],
+  "commonMistakes": [
+    "Choosing a positive-sounding detail (certificates, brighter corridors) that does not answer the claim.",
+    "Mixing up \"NOT supported\" with \"supported\" — read the exact question.",
+    "Confusing correlation with evidence of cause.",
+    "Accepting a weak opinion as strong evidence."
+  ],
+  "recap": [
+    "Match evidence to the exact claim (measure what the claim measures).",
+    "NOT supported can be a true statement that is simply absent from the passage.",
+    "Controlled comparisons and competing causes strengthen/weaken claims.",
+    "Purpose verbs: persuade, inform, explain, entertain."
+  ],
+  "questionIds": [
+    "id/utbk-snbt/2027-r1/drill-lbe-evidence-01",
+    "id/utbk-snbt/2027-r1/drill-lbe-evidence-02",
+    "id/utbk-snbt/2027-r1/drill-lbe-evidence-03",
+    "id/utbk-snbt/2027-r1/drill-lbe-evidence-04",
+    "id/utbk-snbt/2027-r1/drill-lbe-evidence-05"
+  ],
+  "sources": [
+    {
+      "title": "Materi UTBK-SNBT — acuan latihan 2026",
+      "url": "https://ambis.id/blog/materi-utbk-snbt"
+    },
+    {
+      "title": "Informasi SNPMB 2027",
+      "url": "https://files.snpmb.id/web2027/Informasi%20SNPMB%202027.pdf"
+    },
+    {
+      "title": "Sipers Peluncuran SNPMB Tahun 2027",
+      "url": "https://files.snpmb.id/web2027/Sipers%20Peluncuran%20SNPMB%20Tahun%202027.pdf"
+    }
+  ]
+}

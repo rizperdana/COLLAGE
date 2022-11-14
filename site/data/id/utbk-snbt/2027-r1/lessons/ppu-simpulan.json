@@ -1,0 +1,108 @@
+{
+  "id": "id/utbk-snbt/2027-r1/ppu-simpulan",
+  "examKey": "id/utbk-snbt",
+  "contentVersion": "2027-r1",
+  "subtestId": "ppu",
+  "title": "Simpulan yang Didukung Bacaan",
+  "objectives": [
+    "Membedakan simpulan yang didukung teks dari spekulasi",
+    "Menggunakan kuantor \"semua\", \"sebagian\", dan \"tidak semua\" dengan tepat",
+    "Menilai keabsahan simpulan dari dua pernyataan atau lebih"
+  ],
+  "sections": [
+    {
+      "heading": "Simpulan harus didukung teks",
+      "paragraphs": [
+        "Simpulan yang sah adalah pernyataan yang pasti benar jika seluruh isi teks benar. Jika masih ada kemungkinan teks benar tetapi simpulan salah, simpulan itu tidak didukung.",
+        "Teks yang menyebut \"Survei terhadap 200 siswa menemukan 120 siswa lebih suka belajar malam, tetapi survei hanya di satu sekolah\" tidak mendukung simpulan \"semua siswa Indonesia suka belajar malam\".",
+        "Pilihan yang terlalu luas, terlalu mutlak (\"pasti\", \"selalu\", \"tidak pernah\"), atau menambah sebab yang tidak disebut biasanya salah."
+      ]
+    },
+    {
+      "heading": "Kuantor: semua, sebagian, tidak semua",
+      "paragraphs": [
+        "\"Semua A adalah B\" berarti setiap anggota A termasuk B. \"Sebagian A adalah B\" berarti ada anggota A yang B, dan mungkin ada yang bukan B. \"Tidak semua A adalah B\" setara dengan \"sebagian A bukan B\".",
+        "Dari \"Sebagian peserta lomba berasal dari luar kota\" dan \"Semua peserta luar kota menginap di asrama\" dapat disimpulkan \"Sebagian peserta lomba menginap di asrama\".",
+        "Yang tidak sah: membalik \"semua\" menjadi \"semua\", atau menyimpulkan \"semua peserta luar kota adalah peserta lomba\" tanpa premis yang mendukungnya."
+      ]
+    },
+    {
+      "heading": "Simpulan dari hubungan sebab dan syarat",
+      "paragraphs": [
+        "Jika teks menyebut \"A menyebabkan B\", simpulan yang sah adalah \"B terjadi karena A\" dalam batas yang disebut teks, bukan \"A satu-satunya penyebab B\".",
+        "Jika teks menyebut korelasi (\"A berkaitan dengan B\"), simpulan yang sah tetap \"berkaitan\", bukan \"menyebabkan\".",
+        "Jika teks menyebut \"jika P maka Q\", simpulan yang sah mengikuti modus ponens/tollens; yang tidak sah adalah menegaskan konsekuen atau menolak anteseden."
+      ]
+    },
+    {
+      "heading": "Strategi memilih simpulan",
+      "paragraphs": [
+        "Uji setiap pilihan dengan pertanyaan: apakah ada satu kasus yang memenuhi teks tetapi melanggar pilihan ini? Jika ada, pilihan itu gugur.",
+        "Buang pilihan yang memuat kata berlebihan (\"semua\", \"pasti\", \"hanya\") kecuali teks benar-benar menyatakannya.",
+        "Pilihan yang paling aman biasanya yang cakupannya paling dekat dengan teks dan tidak menambah informasi baru."
+      ]
+    }
+  ],
+  "workedExamples": [
+    {
+      "prompt": "Teks: \"Sebagian peserta lomba berasal dari luar kota. Semua peserta luar kota menginap di asrama.\" Apa simpulan yang didukung?",
+      "steps": [
+        "Sebagian peserta lomba adalah peserta luar kota.",
+        "Setiap peserta luar kota menginap di asrama.",
+        "Maka sebagian peserta lomba (yaitu yang dari luar kota) menginap di asrama."
+      ],
+      "conclusion": "Sebagian peserta lomba menginap di asrama."
+    },
+    {
+      "prompt": "Teks: \"Survei terhadap 200 siswa menemukan 120 siswa lebih suka belajar malam. Survei hanya dilakukan di satu sekolah.\" Apa simpulan yang didukung?",
+      "steps": [
+        "Data hanya berasal dari satu sekolah.",
+        "Maka simpulan tidak boleh digeneralisasi ke seluruh siswa Indonesia.",
+        "Yang didukung hanya: di sekolah itu, sebagian siswa (120 dari 200) lebih suka belajar malam."
+      ],
+      "conclusion": "Di sekolah tersebut, lebih dari separuh responden lebih suka belajar malam; generalisasi nasional tidak didukung."
+    },
+    {
+      "prompt": "Teks: \"Kota memperbaiki drainase. Genangan saat hujan kini lebih cepat surut. Namun, beberapa warga masih mengeluh karena saluran tersumbat sampah.\" Apa simpulan yang sah?",
+      "steps": [
+        "Teks menyebut perbaikan membuat genangan lebih cepat surut — simpulan itu didukung.",
+        "Teks juga menyebut masih ada keluhan karena saluran tersumbat sampah.",
+        "Maka simpulan \"perbaikan drainase tidak berguna sama sekali\" bertentangan dengan teks; yang sah: perbaikan membantu, tetapi masalah tersumbat belum tuntas."
+      ],
+      "conclusion": "Perbaikan drainase membantu mempercepat surutnya genangan, tetapi gangguan saluran tersumbat masih ada."
+    }
+  ],
+  "commonMistakes": [
+    "Menggeneralisasi hasil sampel kecil ke seluruh populasi.",
+    "Membalik hubungan \"semua\" atau menyimpulkan \"sebagian\" menjadi \"semua\".",
+    "Menambah penyebab yang tidak disebut dalam teks.",
+    "Memilih simpulan dengan kata \"pasti\" atau \"hanya\" padahal teks tidak menyatakannya."
+  ],
+  "recap": [
+    "Simpulan sah bila tidak ada kasus teks benar tetapi simpulan salah.",
+    "Kuantor: \"sebagian\" tidak boleh menjadi \"semua\"; \"tidak semua\" = \"sebagian bukan\".",
+    "Korelasi tidak menjadi sebab; sebab-akibat hanya sebatas yang disebut.",
+    "Pilihan paling aman: cakupan dekat teks dan tanpa kata berlebihan."
+  ],
+  "questionIds": [
+    "id/utbk-snbt/2027-r1/drill-ppu-simpulan-01",
+    "id/utbk-snbt/2027-r1/drill-ppu-simpulan-02",
+    "id/utbk-snbt/2027-r1/drill-ppu-simpulan-03",
+    "id/utbk-snbt/2027-r1/drill-ppu-simpulan-04",
+    "id/utbk-snbt/2027-r1/drill-ppu-simpulan-05"
+  ],
+  "sources": [
+    {
+      "title": "Materi UTBK-SNBT — acuan latihan 2026",
+      "url": "https://ambis.id/blog/materi-utbk-snbt"
+    },
+    {
+      "title": "Informasi SNPMB 2027",
+      "url": "https://files.snpmb.id/web2027/Informasi%20SNPMB%202027.pdf"
+    },
+    {
+      "title": "Sipers Peluncuran SNPMB Tahun 2027",
+      "url": "https://files.snpmb.id/web2027/Sipers%20Peluncuran%20SNPMB%20Tahun%202027.pdf"
+    }
+  ]
+}

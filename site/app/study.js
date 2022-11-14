@@ -1,0 +1,1377 @@
+// COLLAGE — study views: dashboard, exam catalog, exam detail, lesson, and
+// practice setup. All text is rendered through DOM textContent; nothing here
+// interprets content as HTML.
+import * as content from './content.js';
+import * as storage from './storage.js';
+import * as exam from './exam.js';
+import { safeUrl, validateExternalUrl, TIMING_LABEL } from './validate.js';
+import { requestPrecache, checkPrecache } from './register-sw.js';
+import { createIcon, subtestChip, subtestMeta } from './ui.js';
+
+const DEFAULT_EXAM_KEY = 'id/utbk-snbt';
+const STORAGE_WARNING = 'Penyimpanan perangkat tidak tersedia. Progres hanya bertahan selama tab ini terbuka.';
+const OFFLINE_TEXT = 'Materi belum tersedia offline';
+const EXTERNAL_RESOURCES = [
+  { title: 'Materi UTBK-SNBT — acuan latihan 2026 (situs eksternal)', url: 'https://ambis.id/blog/materi-utbk-snbt' },
+  { title: 'Bank soal Target Lulus (situs eksternal, mungkin perlu daftar/berbayar)', url: 'https://targetlulus.com/bank-soal' },
+  { title: 'Analitica — layanan UTBK-SNBT (situs eksternal, mungkin perlu daftar/berbayar)', url: 'https://analitica.id/layanan/utbk-snbt' }
+];
+const DIFFICULTY_LABEL = { easy: 'Mudah', medium: 'Sedang', hard: 'Sulit' };
+
+// ---------------------------------------------------------------------------
+// Small DOM helpers
+// ---------------------------------------------------------------------------
+
+function el(tag, options = {}, children = []) {
+  const node = document.createElement(tag);
+  if (options.className) node.className = options.className;
+  if (options.attrs) {
+    for (const key of Object.keys(options.attrs)) {
+      if (options.attrs[key] !== undefined && options.attrs[key] !== null && options.attrs[key] !== false) {
+        node.setAttribute(key, options.attrs[key]);
+      }
+    }
+  }
+  if (options.text !== undefined) node.textContent = options.text;
+  if (options.hidden) node.hidden = true;
+  for (const child of children) {
+    if (child === null || child === undefined) continue;
+    node.append(child);
+  }
+  return node;
+}
+
+function clear(node) {
+  node.replaceChildren();
+}
+
+function getTabId() {
+  try {
+    const key = 'collage-tab-id';
+    let id = window.sessionStorage.getItem(key);
+    if (!id) {
+      id = window.crypto.randomUUID();
+      window.sessionStorage.setItem(key, id);
+    }
+    return id;
+  } catch (_) {
+    if (!getTabId.fallback) getTabId.fallback = window.crypto.randomUUID();
+    return getTabId.fallback;
+  }
+}
+
+function formatPercent(value) {
+  if (typeof value !== 'number' || !Number.isFinite(value)) return '0%';
+  return `${Math.round(value)}%`;
+}
+
+function formatDuration(seconds) {
+  const minutes = Math.round(seconds / 60);
+  if (minutes >= 60) {
+    const h = Math.floor(minutes / 60);
+    const m = minutes % 60;
+    return m ? `${h} jam ${m} menit` : `${h} jam`;
+  }
+  return `${minutes} menit`;
+}
+
+function formatDateTime(ms) {
+  try {
+    return new Date(ms).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' });
+  } catch (_) {
+    return String(ms);
+  }
+}
+
+function storageWarningNode() {
+  if (storage.isStorageAvailable()) return null;
+  return el('p', { className: 'banner banner-warn', attrs: { role: 'status' }, text: STORAGE_WARNING });
+}
+
+function notify(ctx, text, kind) {
+  if (ctx && typeof ctx.notify === 'function') ctx.notify(text, kind);
+}
+
+function retryView(root, ctx, message, retryFn) {
+  const wrap = el('div', { className: 'view stack' });
+  const box = el('div', { className: 'banner banner-error stack' }, [
+    el('p', { text: message })
+  ]);
+  if (retryFn) {
+    const retry = el('button', { className: 'btn btn-primary', attrs: { type: 'button' }, text: 'Coba lagi' });
+    retry.addEventListener('click', retryFn);
+    box.append(retry);
+  } else {
+    const retry = el('button', { className: 'btn btn-primary', attrs: { type: 'button' }, text: 'Coba lagi' });
+    retry.addEventListener('click', () => {
+      if (ctx && typeof ctx.requestRefresh === 'function') ctx.requestRefresh();
+      else window.location.reload();
+    });
+    box.append(retry);
+  }
+  wrap.append(box, el('p', {}, [el('a', { attrs: { href: '#/' }, text: 'Beranda' })]));
+  clear(root);
+  root.append(wrap);
+}
+
+function loadingView(root, text = 'Memuat…') {
+  clear(root);
+  root.append(el('div', { className: 'view stack' }, [
+    el('p', { className: 'muted', attrs: { role: 'status' }, text })
+  ]));
+}
+
+function errorMessage(err) {
+  if (err && err.code === 'offline') return OFFLINE_TEXT;
+  if (err && err.message) return err.message;
+  return 'Terjadi kesalahan saat memuat halaman.';
+}
+
+function externalLinks(container, items) {
+  for (const item of items) {
+    const url = safeUrl(item.url);
+    if (!url) continue;
+    const li = el('li');
+    li.append(el('a', {
+      attrs: { href: url, target: '_blank', rel: 'noopener noreferrer' },
+      text: item.title
+    }));
+    container.append(li);
+  }
+}
+
+function dialogEl(titleText) {
+  const dialog = el('dialog', { className: 'dialog-native' });
+  const panel = el('div', { className: 'dialog-panel stack' });
+  const heading = el('h2', { className: 'card-title', text: titleText });
+  panel.append(heading);
+  dialog.append(panel);
+  return { dialog, panel, heading };
+}
+
+function openNativeDialog(dialog, opener) {
+  if (!dialog.isConnected) document.body.append(dialog);
+  if (typeof dialog.showModal === 'function') {
+    dialog.showModal();
+  } else {
+    dialog.setAttribute('open', 'open');
+  }
+  const close = () => {
+    try { dialog.close(); } catch (_) { dialog.removeAttribute('open'); }
+    dialog.remove();
+    if (opener && typeof opener.focus === 'function') {
+      try { opener.focus(); } catch (_) {}
+    }
+  };
+  dialog.addEventListener('cancel', (event) => {
+    event.preventDefault();
+    close();
+  });
+  return close;
+}
+
+function getSnapshotSafe() {
+  return storage.readProgressSnapshot().catch(() => null);
+}
+
+function activeSessionDialog(ctx, session, onDiscardConfirmed) {
+  const { dialog, panel } = dialogEl('Sesi yang belum selesai');
+  const opener = document.activeElement;
+  const label = session.mode === 'mock' ? 'tryout' : 'latihan';
+  panel.append(el('p', { text: `Kamu masih memiliki sesi ${label} yang aktif. Pilih untuk melanjutkan atau membuang sesi itu sebelum memulai yang baru.` }));
+  const row = el('div', { className: 'row' });
+  const continueBtn = el('button', { className: 'btn btn-primary', attrs: { type: 'button' }, text: 'Lanjutkan' });
+  const close = openNativeDialog(dialog, opener);
+  continueBtn.addEventListener('click', () => {
+    close();
+    ctx.navigate('#/run/' + encodeURIComponent(session.id));
+  });
+  row.append(continueBtn);
+  const ownerHere = session.ownerTabId === null || session.ownerTabId === getTabId();
+  if (!ownerHere) {
+    panel.append(el('p', { className: 'banner banner-warn', text: 'Sesi sedang dibuka di tab lain. Sesi tidak dapat dibuang dari tab ini.' }));
+  } else {
+    const discardBtn = el('button', { className: 'btn btn-danger', attrs: { type: 'button' }, text: 'Buang sesi lalu mulai baru' });
+    discardBtn.addEventListener('click', async () => {
+      discardBtn.disabled = true;
+      try {
+        await storage.discardSession(session.id, getTabId(), session.revision);
+        const latest = await storage.readProgressSnapshot();
+        close();
+        await onDiscardConfirmed(latest.session || null);
+      } catch (err) {
+        discardBtn.disabled = false;
+        panel.append(el('p', { className: 'banner banner-error', text: err && err.message ? err.message : 'Gagal membuang sesi.' }));
+      }
+    });
+    row.append(discardBtn);
+  }
+  const cancel = el('button', { className: 'btn btn-secondary', attrs: { type: 'button' }, text: 'Batal' });
+  cancel.addEventListener('click', close);
+  row.append(cancel);
+  panel.append(row);
+  return close;
+}
+
+function timingNoticeNodes() {
+  return [
+    el('p', { className: 'supporting', text: TIMING_LABEL }),
+    el('p', { className: 'muted supporting', text: 'COLLAGE adalah aplikasi belajar mandiri; hasilnya bukan skor resmi SNPMB/UTBK.' })
+  ];
+}
+
+// ---------------------------------------------------------------------------
+// Dashboard
+// ---------------------------------------------------------------------------
+
+function aggregateSubtests(snapshot) {
+  const map = new Map();
+  for (const attempt of snapshot.attempts || []) {
+    if (!attempt.summary || !Array.isArray(attempt.summary.bySubtest)) continue;
+    for (const row of attempt.summary.bySubtest) {
+      const current = map.get(row.subtestId) || { subtestId: row.subtestId, correct: 0, total: 0 };
+      current.correct += row.correct;
+      current.total += row.total;
+      map.set(row.subtestId, current);
+    }
+  }
+  return map;
+}
+
+export async function renderDashboard(root, ctx) {
+  loadingView(root);
+  let snapshot;
+  let blueprint;
+  let catalog;
+  try {
+    snapshot = await storage.readProgressSnapshot();
+    catalog = await content.loadCatalog();
+    const examKey = snapshot.settings.selectedExamKey || DEFAULT_EXAM_KEY;
+    blueprint = await loadPublishedBlueprint(examKey).catch(async (err) => {
+      if (err && err.code === 'not-found') return loadPublishedBlueprint(DEFAULT_EXAM_KEY);
+      throw err;
+    });
+  } catch (err) {
+    if (!root.isConnected) return;
+    retryView(root, ctx, errorMessage(err));
+    return;
+  }
+  if (!root.isConnected) return;
+  const wrap = el('div', { className: 'view stack' });
+  const settings = snapshot.settings || {};
+  const examKey = settings.selectedExamKey || `${blueprint.examKey}`;
+  const lessons = (snapshot.lessons || []).filter((row) => row.examKey === blueprint.examKey && row.contentVersion === blueprint.contentVersion);
+  const completedIds = new Set(lessons.map((row) => row.id));
+  const totalLessons = blueprint.lessons.length;
+  const completedCount = blueprint.lessons.filter((l) => completedIds.has(`${blueprint.examKey}/${blueprint.contentVersion}/${l.id}`)).length;
+
+  const attempts = (snapshot.attempts || []).slice().sort((a, b) => (b.submittedAt || 0) - (a.submittedAt || 0));
+  const latest = attempts[0] || null;
+  const subtestTotals = aggregateSubtests(snapshot);
+  let weak = null;
+  for (const subtest of blueprint.subtests) {
+    const row = subtestTotals.get(subtest.id);
+    if (!row || row.total === 0) continue;
+    const accuracy = row.correct / row.total;
+    if (!weak || accuracy < weak.accuracy) weak = { subtest, accuracy };
+  }
+
+  // Hero banner
+  const hero = el('section', { className: 'hero stack-sm', attrs: { 'aria-label': 'Ringkasan belajar' } });
+  hero.append(el('span', { className: 'hero-eyebrow' }));
+  hero.lastChild.append(createIcon('spark', 14), el('span', { text: `${blueprint.title} ${blueprint.year}` }));
+  hero.append(el('h1', { className: 'hero-title', text: 'Belajar UTBK-SNBT, satu soal demi satu soal.' }));
+  hero.append(el('p', { className: 'hero-sub', text: `Ruang belajar mandiri untuk ${blueprint.title} — materi ringkas, latihan langsung, dan dua tryout lengkap. Progres tersimpan di perangkat ini.` }));
+  const heroActions = el('div', { className: 'hero-actions' });
+  if (snapshot.session && snapshot.session.status === 'active') {
+    const label = snapshot.session.mode === 'mock' ? 'Lanjutkan tryout' : 'Lanjutkan latihan';
+    const go = el('a', { className: 'btn btn-primary', attrs: { href: '#/run/' + encodeURIComponent(snapshot.session.id) } });
+    go.append(createIcon('play', 18), el('span', { text: label }));
+    heroActions.append(go);
+  } else {
+    const start = el('a', { className: 'btn btn-primary', attrs: { href: '#/exam/' + examKey } });
+    start.append(createIcon('play', 18), el('span', { text: attempts.length ? 'Mulai latihan baru' : 'Mulai belajar' }));
+    heroActions.append(start);
+  }
+  const examBtn = el('a', { className: 'btn btn-secondary', attrs: { href: '#/exam/' + examKey } });
+  examBtn.append(createIcon('clipboard', 18), el('span', { text: 'Lihat tryout' }));
+  heroActions.append(examBtn);
+  const progressLink = el('a', { className: 'btn btn-secondary', attrs: { href: '#/progress' } });
+  progressLink.append(createIcon('chart', 18), el('span', { text: 'Progres' }));
+  heroActions.append(progressLink);
+  hero.append(heroActions);
+  const heroStats = el('div', { className: 'hero-stats' });
+  const statItem = (value, label) => {
+    const b = el('div', { className: 'hero-stat' });
+    b.append(el('b', { text: value }), el('span', { text: label }));
+    return b;
+  };
+  heroStats.append(
+    statItem(`${completedCount}/${totalLessons}`, 'Materi selesai'),
+    statItem(latest ? formatPercent(latest.summary.accuracy) : '—', 'Akurasi terakhir'),
+    statItem(String(attempts.length), 'Sesi tercatat'),
+    statItem(formatDuration(blueprint.totalSeconds), 'Durasi tryout')
+  );
+  hero.append(heroStats);
+  wrap.append(hero);
+  const warning = storageWarningNode();
+  if (warning) wrap.append(warning);
+
+  const grid = el('div', { className: 'bento' });
+
+  // Continue / quick start card
+  const continueCard = el('section', { className: 'card bento-card bento-4', attrs: { 'data-accent': 'primary' } });
+  const continueHead = el('div', { className: 'card-head' });
+  continueHead.append(el('h2', { className: 'card-title', text: snapshot.session && snapshot.session.status === 'active' ? 'Lanjutkan' : 'Mulai sekarang' }));
+  const continueIcon = el('span', { className: 'card-icon' });
+  continueIcon.append(createIcon(snapshot.session && snapshot.session.status === 'active' ? 'play' : 'spark', 20));
+  continueHead.append(continueIcon);
+  continueCard.append(continueHead);
+  if (snapshot.session && snapshot.session.status === 'active') {
+    const label = snapshot.session.mode === 'mock' ? 'Lanjutkan tryout' : 'Lanjutkan latihan';
+    continueCard.append(el('p', { text: `Ada sesi ${snapshot.session.mode === 'mock' ? 'tryout' : 'latihan'} yang belum selesai (${snapshot.session.questionIds.length} soal).` }));
+    const go = el('a', { className: 'btn btn-primary', attrs: { href: '#/run/' + encodeURIComponent(snapshot.session.id) } });
+    go.append(createIcon('play', 18), el('span', { text: label }));
+    continueCard.append(go);
+  } else if (attempts.length === 0) {
+    continueCard.append(el('p', { text: 'Belum ada riwayat. Mulai dari materi atau langsung latihan.' }));
+    const go = el('a', { className: 'btn btn-primary', attrs: { href: '#/exam/' + examKey } });
+    go.append(createIcon('play', 18), el('span', { text: 'Mulai dari materi' }));
+    continueCard.append(go);
+  } else {
+    continueCard.append(el('p', { text: 'Tidak ada sesi aktif. Mulai latihan atau tryout baru.' }));
+    const go = el('a', { className: 'btn btn-primary', attrs: { href: '#/practice/' + examKey } });
+    go.append(createIcon('play', 18), el('span', { text: 'Mulai latihan' }));
+    continueCard.append(go);
+  }
+  grid.append(continueCard);
+
+  // Lesson completion card
+  const pct = totalLessons ? Math.round((completedCount / totalLessons) * 100) : 0;
+  const progressCard = el('section', { className: 'card bento-card bento-4' });
+  const progressHead = el('div', { className: 'card-head' });
+  progressHead.append(el('h2', { className: 'card-title', text: 'Materi selesai' }));
+  const progressIcon = el('span', { className: 'card-icon', attrs: { 'data-tone': 'lime' } });
+  progressIcon.append(createIcon('book', 20));
+  progressHead.append(progressIcon);
+  progressCard.append(progressHead);
+  progressCard.append(el('p', { className: 'supporting', text: `${completedCount} dari ${totalLessons} materi selesai` }));
+  const bar = el('div', { className: 'bar', attrs: { role: 'progressbar', 'aria-label': 'Materi selesai', 'aria-valuemin': '0', 'aria-valuemax': String(totalLessons), 'aria-valuenow': String(completedCount) } });
+  const barFill = el('i');
+  barFill.style.width = `${pct}%`;
+  bar.append(barFill);
+  progressCard.append(bar);
+  const catalogBtn = el('a', { className: 'btn btn-secondary', attrs: { href: '#/exams' } });
+  catalogBtn.append(createIcon('layers', 18), el('span', { text: 'Buka katalog materi' }));
+  progressCard.append(catalogBtn);
+  grid.append(progressCard);
+
+  // Weak topic card
+  const weakCard = el('section', { className: 'card bento-card bento-4' });
+  const weakHead = el('div', { className: 'card-head' });
+  weakHead.append(el('h2', { className: 'card-title', text: 'Topik terlemah' }));
+  const weakIcon = el('span', { className: 'card-icon', attrs: { 'data-tone': 'peach' } });
+  weakIcon.append(createIcon('target', 20));
+  weakHead.append(weakIcon);
+  weakCard.append(weakHead);
+  weakCard.append(el('p', { className: 'muted supporting', text: 'Topik dinilai dari akurasi latihan tersimpan; bukan prediksi kelulusan.' }));
+  if (weak) {
+    weakCard.append(el('p', { text: `${weak.subtest.title} — akurasi ${formatPercent(weak.accuracy * 100)}` }));
+    const practiceBtn = el('a', { className: 'btn btn-secondary', attrs: { href: '#/practice/' + examKey } });
+    practiceBtn.append(createIcon('rotate', 18), el('span', { text: 'Latih topik ini' }));
+    weakCard.append(practiceBtn);
+  } else {
+    weakCard.append(el('p', { text: 'Belum dilatih' }));
+    const practiceBtn = el('a', { className: 'btn btn-secondary', attrs: { href: '#/practice/' + examKey } });
+    practiceBtn.append(createIcon('play', 18), el('span', { text: 'Mulai latihan' }));
+    weakCard.append(practiceBtn);
+  }
+  grid.append(weakCard);
+
+  // Exam summary card with subtest chips
+  const examCard = el('section', { className: 'card bento-card bento-6' });
+  const examHead = el('div', { className: 'card-head' });
+  examHead.append(el('h2', { className: 'card-title', text: 'Ujian terpilih' }));
+  const examIcon = el('span', { className: 'card-icon', attrs: { 'data-tone': 'sky' } });
+  examIcon.append(createIcon('clipboard', 20));
+  examHead.append(examIcon);
+  examCard.append(examHead);
+  examCard.append(el('p', { text: `${blueprint.title} — Indonesia (${blueprint.locale})` }));
+  const summaryPills = el('div', { className: 'exam-summary-card' });
+  const pill = (icon, text) => {
+    const p = el('span', { className: 'summary-pill' });
+    p.append(createIcon(icon, 15), el('span', { text }));
+    return p;
+  };
+  summaryPills.append(pill('layers', `${blueprint.totalQuestions} soal`), pill('clock', formatDuration(blueprint.totalSeconds)), pill('book', `${totalLessons} materi`));
+  examCard.append(summaryPills);
+  examCard.append(el('p', { className: 'muted supporting', text: TIMING_LABEL }));
+  const subtestList = el('ul', { className: 'subtest-chips' });
+  for (const subtest of blueprint.subtests) {
+    const li = el('li');
+    li.append(subtestChip(subtest.id, subtest.title));
+    subtestList.append(li);
+  }
+  examCard.append(subtestList);
+  const examLink = el('a', { className: 'btn btn-secondary', attrs: { href: '#/exam/' + examKey } });
+  examLink.append(createIcon('arrowRight', 18), el('span', { text: 'Lihat materi dan tryout' }));
+  examCard.append(examLink);
+  grid.append(examCard);
+
+  // Recent accuracy card
+  const accuracyCard = el('section', { className: 'card bento-card bento-6' });
+  const accuracyHead = el('div', { className: 'card-head' });
+  accuracyHead.append(el('h2', { className: 'card-title', text: 'Akurasi terakhir' }));
+  const accuracyIcon = el('span', { className: 'card-icon' });
+  accuracyIcon.append(createIcon('trophy', 20));
+  accuracyHead.append(accuracyIcon);
+  accuracyCard.append(accuracyHead);
+  if (latest) {
+    accuracyCard.append(el('p', { className: 'score big-score', text: formatPercent(latest.summary.accuracy) }));
+    accuracyCard.append(el('p', { className: 'supporting', text: `${latest.summary.correct} benar, ${latest.summary.wrong} salah, ${latest.summary.unanswered} tidak dijawab dari ${latest.summary.total} soal.` }));
+    accuracyCard.append(el('p', { className: 'muted supporting', text: `Hasil latihan — bukan skor resmi UTBK. ${formatDateTime(latest.submittedAt)}` }));
+    const resultBtn = el('a', { className: 'btn btn-secondary', attrs: { href: '#/result/' + encodeURIComponent(latest.id) } });
+    resultBtn.append(createIcon('chart', 18), el('span', { text: 'Lihat hasil terakhir' }));
+    accuracyCard.append(resultBtn);
+  } else {
+    accuracyCard.append(el('p', { text: 'Belum ada riwayat' }));
+    const practiceBtn = el('a', { className: 'btn btn-secondary', attrs: { href: '#/practice/' + examKey } });
+    practiceBtn.append(createIcon('play', 18), el('span', { text: 'Mulai latihan' }));
+    accuracyCard.append(practiceBtn);
+  }
+  grid.append(accuracyCard);
+
+  wrap.append(grid);
+  clear(root);
+  root.append(wrap);
+}
+
+// ---------------------------------------------------------------------------
+// Exam catalog (countries)
+// ---------------------------------------------------------------------------
+
+export async function renderExams(root, ctx) {
+  loadingView(root);
+  let catalog;
+  try {
+    catalog = await content.loadCatalog();
+  } catch (err) {
+    if (!root.isConnected) return;
+    retryView(root, ctx, errorMessage(err));
+    return;
+  }
+  if (!root.isConnected) return;
+
+  const wrap = el('div', { className: 'view stack' });
+  wrap.append(el('header', { className: 'view-header stack' }, [
+    el('h1', { className: 'page-title', text: 'Belajar' }),
+    el('p', { className: 'lede', text: 'Pilih negara dan ujian yang tersedia. COLLAGE dimulai untuk Indonesia; ujian lain ditambahkan hanya jika materinya sudah lengkap.' })
+  ]));
+
+  const form = el('form', { className: 'filters', attrs: { role: 'search', 'aria-label': 'Cari ujian' } });
+  const searchField = el('div', { className: 'field' });
+  const searchInput = el('input', {
+    className: 'input',
+    attrs: { id: 'exam-search', type: 'search', autocomplete: 'off', placeholder: 'Cari nama ujian atau negara' }
+  });
+  searchField.append(el('label', { attrs: { for: 'exam-search' }, text: 'Cari ujian' }), searchInput);
+  const countryField = el('div', { className: 'field' });
+  const countrySelect = el('select', { className: 'input', attrs: { id: 'exam-country' } });
+  countrySelect.append(el('option', { attrs: { value: '' }, text: 'Semua negara' }));
+  const countries = [];
+  for (const entry of catalog) if (!countries.includes(entry.countryName)) countries.push(entry.countryName);
+  for (const name of countries) countrySelect.append(el('option', { attrs: { value: name }, text: name }));
+  countryField.append(el('label', { attrs: { for: 'exam-country' }, text: 'Negara' }), countrySelect);
+  form.append(searchField, countryField);
+  wrap.append(form);
+
+  const listHost = el('div', { className: 'stack' });
+  wrap.append(listHost);
+  const status = el('p', { className: 'muted', attrs: { role: 'status', 'aria-live': 'polite' } });
+  wrap.append(status);
+
+  function draw() {
+    clear(listHost);
+    const query = searchInput.value.trim().toLowerCase();
+    const country = countrySelect.value;
+    const filtered = catalog.filter((entry) => {
+      if (country && entry.countryName !== country) return false;
+      if (!query) return true;
+      return `${entry.title} ${entry.countryName} ${entry.examId} ${entry.language || ''}`.toLowerCase().includes(query);
+    });
+    status.textContent = `${filtered.length} ujian ditemukan`;
+    if (filtered.length === 0) {
+      const empty = el('div', { className: 'empty stack' }, [
+        el('p', { text: 'Tidak ada ujian yang cocok dengan filter.' })
+      ]);
+      const reset = el('button', { className: 'btn btn-secondary', attrs: { type: 'button' }, text: 'Atur ulang filter' });
+      reset.addEventListener('click', () => {
+        searchInput.value = '';
+        countrySelect.value = '';
+        draw();
+      });
+      empty.append(reset);
+      listHost.append(empty);
+      return;
+    }
+    const grouped = new Map();
+    for (const entry of filtered) {
+      if (!grouped.has(entry.countryName)) grouped.set(entry.countryName, []);
+      grouped.get(entry.countryName).push(entry);
+    }
+    for (const [countryName, entries] of grouped) {
+      const group = el('section', { className: 'section stack' }, [
+        el('h2', { text: countryName })
+      ]);
+      const grid = el('div', { className: 'grid bento' });
+      for (const entry of entries) {
+        const examKey = `${entry.countryCode}/${entry.examId}`;
+        const card = el('article', { className: 'card bento-card' }, [
+          el('h3', { className: 'card-title', text: entry.title }),
+          el('p', { className: 'supporting', text: `${entry.countryName} — ${entry.locale}` }),
+          el('p', { className: 'supporting', text: `Versi ${entry.contentVersion}, 160 soal, 195 menit (acuan latihan).` })
+        ]);
+        card.append(el('a', { className: 'btn btn-primary', attrs: { href: '#/exam/' + examKey }, text: 'Buka ujian' }));
+        grid.append(card);
+      }
+      group.append(grid);
+      listHost.append(group);
+    }
+  }
+
+  searchInput.addEventListener('input', draw);
+  countrySelect.addEventListener('change', draw);
+  form.addEventListener('submit', (event) => event.preventDefault());
+  draw();
+  clear(root);
+  root.append(wrap);
+}
+
+// ---------------------------------------------------------------------------
+// Exam detail: blueprint, subtests, lesson catalog, mock start, offline, sources
+// ---------------------------------------------------------------------------
+
+function splitExamKey(examKey) {
+  if (typeof examKey !== 'string') return null;
+  const parts = examKey.split('/');
+  if (parts.length !== 2) return null;
+  if (!parts.every((p) => /^[a-z0-9_][a-z0-9_-]*$/.test(p))) return null;
+  return { country: parts[0], exam: parts[1] };
+}
+
+function findCatalogEntry(catalog, examKey) {
+  const parsed = splitExamKey(examKey);
+  if (!parsed) return null;
+  return catalog.find((entry) => entry.countryCode === parsed.country && entry.examId === parsed.exam) || null;
+}
+
+// Resolve the published content version for an exam from the catalog.
+async function loadPublishedBlueprint(examKey) {
+  const catalog = await content.loadCatalog();
+  const parsed = splitExamKey(examKey);
+  const entry = parsed && catalog.find((e) => e.countryCode === parsed.country && e.examId === parsed.exam);
+  if (!entry) throw new content.ContentError('not-found', 'Ujian tidak ditemukan di katalog.');
+  return content.loadBlueprint(examKey, entry.contentVersion);
+}
+
+function mockStartFlow(root, ctx, blueprint, mockPack, snapshot, onStarted, dialogHost) {
+  const opener = document.activeElement;
+  const parsed = splitExamKey(blueprint.examKey);
+
+  async function confirmAndStart() {
+    const { dialog, panel } = dialogEl(`Mulai ${mockPack.title}?`);
+    const close = openNativeDialog(dialog, opener);
+    panel.append(
+      el('p', { text: `${blueprint.title} — ${mockPack.title}` }),
+      el('p', { text: '160 soal, 195 menit, 9 bagian berurutan.' }),
+      el('p', { className: 'supporting', text: TIMING_LABEL }),
+      el('p', { className: 'supporting', text: 'Aturan aplikasi: soal dibagi menjadi 9 bagian berurutan. Kamu dapat berpindah soal dan mengubah jawaban hanya di bagian yang sedang aktif; bagian sebelumnya dan berikutnya terkunci. Waktu setiap bagian berjalan terus dan tidak dapat dijeda.' })
+    );
+    const errorBox = el('div', { className: 'banner banner-error', hidden: true });
+    panel.append(errorBox);
+    const row = el('div', { className: 'row' });
+    const startBtn = el('button', { className: 'btn btn-primary', attrs: { type: 'button' }, text: 'Mulai tryout' });
+    const cancelBtn = el('button', { className: 'btn btn-secondary', attrs: { type: 'button' }, text: 'Batal' });
+    cancelBtn.addEventListener('click', close);
+    startBtn.addEventListener('click', async () => {
+      startBtn.disabled = true;
+      startBtn.textContent = 'Menyiapkan…';
+      errorBox.hidden = true;
+      try {
+        const pack = await content.loadQuestionPack(blueprint, mockPack.id);
+        const questionIds = pack.questions.map((q) => q.id);
+        if (questionIds.length !== blueprint.totalQuestions) throw new Error('Jumlah soal paket tidak sesuai blueprint.');
+        const session = exam.createSession({
+          blueprint,
+          packIds: [mockPack.id],
+          questionIds,
+          mode: 'mock',
+          now: Date.now(),
+          id: window.crypto.randomUUID(),
+          ownerTabId: getTabId()
+        });
+        await storage.saveSession(session);
+        close();
+        onStarted(session.id);
+      } catch (err) {
+        startBtn.disabled = false;
+        startBtn.textContent = 'Mulai tryout';
+        errorBox.hidden = false;
+        errorBox.textContent = `Gagal memulai tryout: ${err && err.message ? err.message : 'kesalahan tidak dikenal'}`;
+        const retry = el('button', { className: 'btn btn-secondary', attrs: { type: 'button' }, text: 'Coba lagi' });
+        retry.addEventListener('click', () => startBtn.click());
+        errorBox.append(el('div', {}), retry);
+      }
+    });
+    row.append(startBtn, cancelBtn);
+    panel.append(row);
+  }
+
+  if (snapshot.session && snapshot.session.status === 'active') {
+    activeSessionDialog(ctx, snapshot.session, async () => {
+      await confirmAndStart();
+    });
+    return;
+  }
+  confirmAndStart();
+}
+
+export async function renderExam(root, ctx, examKey) {
+  loadingView(root);
+  let catalog;
+  let blueprint;
+  let snapshot;
+  try {
+    catalog = await content.loadCatalog();
+    const entry = findCatalogEntry(catalog, examKey);
+    if (!entry) {
+      if (!root.isConnected) return;
+      retryView(root, ctx, 'Ujian tidak ditemukan di katalog.');
+      return;
+    }
+    blueprint = await content.loadBlueprint(examKey, entry.contentVersion);
+    snapshot = await storage.readProgressSnapshot();
+  } catch (err) {
+    if (!root.isConnected) return;
+    retryView(root, ctx, errorMessage(err));
+    return;
+  }
+  if (!root.isConnected) return;
+
+  const entry = findCatalogEntry(catalog, examKey);
+  const wrap = el('div', { className: 'view stack' });
+  wrap.append(el('header', { className: 'view-header stack' }, [
+    el('p', { className: 'muted', text: `${entry.countryName} — ${entry.locale}` }),
+    el('h1', { className: 'page-title', text: `${blueprint.title} ${blueprint.year}` }),
+    el('p', { className: 'lede', text: `Versi konten ${blueprint.contentVersion}. Materi dan tryout latihan untuk persiapan masuk perguruan tinggi.` })
+  ]));
+  const warning = storageWarningNode();
+  if (warning) wrap.append(warning);
+  const overview = el('section', { className: 'card stack', attrs: { 'aria-label': 'Susunan ujian' } });
+  const overviewHead = el('div', { className: 'card-head' });
+  overviewHead.append(el('h2', { className: 'card-title', text: 'Susunan ujian' }));
+  const overviewIcon = el('span', { className: 'card-icon' });
+  overviewIcon.append(createIcon('clipboard', 20));
+  overviewHead.append(overviewIcon);
+  overview.append(overviewHead);
+  const pills = el('div', { className: 'exam-summary-card' });
+  const pill = (icon, text) => {
+    const p = el('span', { className: 'summary-pill' });
+    p.append(createIcon(icon, 15), el('span', { text }));
+    return p;
+  };
+  pills.append(pill('layers', `${blueprint.totalQuestions} soal`), pill('clock', formatDuration(blueprint.totalSeconds)), pill('book', `${blueprint.lessons.length} materi`), pill('trophy', `${blueprint.packs.filter((p) => p.kind === 'mock').length} paket tryout`));
+  overview.append(pills);
+  overview.append(...timingNoticeNodes());
+  wrap.append(overview);
+
+  // Subtest cards
+  const subtestGrid = el('div', { className: 'subtest-grid' });
+  for (const subtest of blueprint.subtests) {
+    const blocks = blueprint.blocks.filter((b) => b.subtestId === subtest.id);
+    const count = blocks.reduce((sum, b) => sum + b.questionCount, 0);
+    const seconds = blocks.reduce((sum, b) => sum + b.durationSeconds, 0);
+    const meta = subtestMeta(subtest.id);
+    const row = el('div', { className: 'subtest-row-card' });
+    const icon = el('span', { className: 'card-icon', attrs: { 'data-tone': meta.tone } });
+    icon.append(createIcon(meta.icon, 18));
+    const body = el('div');
+    body.append(el('b', { text: subtest.title }), el('span', { text: `${count} soal · ${formatDuration(seconds)}` }));
+    row.append(icon, body);
+    subtestGrid.append(row);
+  }
+  wrap.append(subtestGrid);
+
+  // Mock packs
+  const mockSection = el('section', { className: 'section stack' }, [
+    el('h2', { text: 'Tryout' }),
+    el('p', { className: 'supporting', text: 'Dua paket tryout lengkap yang berbeda. Soal dan nasibmu bukan ujian resmi; kunci jawaban tersedia setelah selesai.' })
+  ]);
+  const mockGrid = el('div', { className: 'bento' });
+  for (const pack of blueprint.packs.filter((p) => p.kind === 'mock')) {
+    const isActiveSession = snapshot.session && snapshot.session.mode === 'mock' && snapshot.session.packIds.includes(pack.id);
+    const card = el('article', { className: 'card bento-card bento-6 pack-card', attrs: { 'data-pack': pack.id } });
+    const packHead = el('div', { className: 'card-head' });
+    packHead.append(el('h3', { className: 'card-title', text: pack.title || pack.id }));
+    const packIcon = el('span', { className: 'card-icon', attrs: { 'data-tone': pack.id === 'mock-02' ? 'lime' : 'teal' } });
+    packIcon.append(createIcon('clipboard', 20));
+    packHead.append(packIcon);
+    card.append(packHead);
+    const packMeta = el('div', { className: 'pack-meta' });
+    const metaItem = (icon, text) => {
+      const s = el('span');
+      s.append(createIcon(icon, 15), el('span', { text }));
+      return s;
+    };
+    packMeta.append(metaItem('layers', '160 soal'), metaItem('clock', '195 menit'), metaItem('list', '9 bagian berurutan'));
+    card.append(packMeta);
+    card.append(el('p', { className: 'muted supporting', text: TIMING_LABEL }));
+    if (isActiveSession) card.append(el('p', { className: 'supporting', text: 'Ada sesi tryout yang belum selesai untuk paket ini.' }));
+    const btn = el('button', { className: 'btn btn-primary', attrs: { type: 'button' } });
+    btn.append(createIcon('play', 18), el('span', { text: 'Mulai tryout' }));
+    btn.addEventListener('click', () => {
+      mockStartFlow(root, ctx, blueprint, pack, snapshot, (attemptId) => {
+        ctx.navigate('#/run/' + encodeURIComponent(attemptId));
+      });
+    });
+    card.append(btn);
+    mockGrid.append(card);
+  }
+  mockSection.append(mockGrid);
+  wrap.append(mockSection);
+
+  // Offline save
+  const offlineSection = el('section', { className: 'card stack' });
+  offlineSection.append(el('h2', { className: 'card-title', text: 'Simpan offline' }));
+  const offlineText = el('p', { className: 'supporting', text: 'Unduh semua materi, latihan, dan dua paket tryout untuk versi konten ini agar dapat dibuka tanpa jaringan.' });
+  const offlineStatus = el('p', { className: 'muted supporting', attrs: { role: 'status', 'aria-live': 'polite' } });
+  const offlineBtn = el('button', { className: 'btn btn-secondary', attrs: { type: 'button' }, text: 'Simpan offline' });
+  const offlineUrls = [
+    `data/${blueprint.examKey}/${blueprint.contentVersion}/blueprint.json`,
+    ...blueprint.lessons.map((l) => l.url),
+    ...blueprint.packs.map((p) => p.url)
+  ];
+  async function refreshOfflineState() {
+    try {
+      const res = await checkPrecache({ examKey: blueprint.examKey, contentVersion: blueprint.contentVersion, urls: offlineUrls });
+      if (res && res.ok) offlineStatus.textContent = `Tersedia offline (${offlineUrls.length} berkas).`;
+      else if (res && res.unavailable) offlineStatus.textContent = 'Penyimpanan offline tidak didukung peramban ini.';
+      else offlineStatus.textContent = 'Materi belum tersimpan offline.';
+    } catch (_) {
+      offlineStatus.textContent = '';
+    }
+  }
+  offlineBtn.addEventListener('click', async () => {
+    offlineBtn.disabled = true;
+    offlineText.textContent = 'Menyiapkan materi…';
+    try {
+      // Validate everything before caching: only a complete, valid set counts as ready.
+      for (const lesson of blueprint.lessons) await content.loadLesson(blueprint, lesson.id);
+      for (const pack of blueprint.packs) await content.loadQuestionPack(blueprint, pack.id);
+      offlineText.textContent = 'Menyimpan ke cache offline…';
+      const res = await requestPrecache({
+        examKey: blueprint.examKey,
+        contentVersion: blueprint.contentVersion,
+        urls: offlineUrls,
+        onProgress: (info) => {
+          if (info.phase === 'start') offlineStatus.textContent = `Menyimpan ${info.total} berkas…`;
+        }
+      });
+      if (res && res.ok) {
+        offlineStatus.textContent = `Tersedia offline (${res.cached ? res.cached.length : offlineUrls.length} berkas).`;
+        offlineText.textContent = 'Semua materi versi ini tersimpan untuk dipakai tanpa jaringan.';
+      } else if (res && res.unavailable) {
+        offlineStatus.textContent = 'Penyimpanan offline tidak tersedia di peramban ini. Gunakan online.';
+      } else {
+        offlineStatus.textContent = `Gagal menyimpan offline: ${res && res.failed ? res.failed.length : 0} berkas gagal.`;
+        offlineText.textContent = 'Materi belum lengkap tersimpan offline. Coba lagi saat koneksi stabil.';
+        offlineBtn.disabled = false;
+      }
+    } catch (err) {
+      offlineStatus.textContent = `Gagal menyimpan offline: ${err && err.message ? err.message : 'kesalahan tidak dikenal'}`;
+      offlineBtn.disabled = false;
+    }
+  });
+  offlineSection.append(offlineText, offlineBtn, offlineStatus);
+  wrap.append(offlineSection);
+  refreshOfflineState();
+
+  // Lesson catalog
+  const lessonSection = el('section', { className: 'section stack' });
+  lessonSection.append(el('h2', { text: 'Materi' }));
+  const completedIds = new Set((snapshot.lessons || []).map((row) => row.id));
+  const viewMode = snapshot.settings && snapshot.settings.listView === 'list' ? 'list' : 'cards';
+  const filterRow = el('div', { className: 'filters' });
+  const searchField = el('div', { className: 'field' });
+  const searchInput = el('input', { className: 'input', attrs: { id: 'lesson-search', type: 'search', placeholder: 'Cari judul materi', autocomplete: 'off' } });
+  searchField.append(el('label', { attrs: { for: 'lesson-search' }, text: 'Cari materi' }), searchInput);
+  const subtestField = el('div', { className: 'field' });
+  const subtestSelect = el('select', { className: 'input', attrs: { id: 'lesson-subtest' } });
+  subtestSelect.append(el('option', { attrs: { value: '' }, text: 'Semua subtes' }));
+  for (const subtest of blueprint.subtests) subtestSelect.append(el('option', { attrs: { value: subtest.id }, text: subtest.title }));
+  subtestField.append(el('label', { attrs: { for: 'lesson-subtest' }, text: 'Subtes' }), subtestSelect);
+  const completionField = el('div', { className: 'field' });
+  const completionSelect = el('select', { className: 'input', attrs: { id: 'lesson-completion' } });
+  completionSelect.append(
+    el('option', { attrs: { value: '' }, text: 'Semua status' }),
+    el('option', { attrs: { value: 'incomplete' }, text: 'Belum selesai' }),
+    el('option', { attrs: { value: 'complete' }, text: 'Selesai' })
+  );
+  completionField.append(el('label', { attrs: { for: 'lesson-completion' }, text: 'Status' }), completionSelect);
+  const viewToggle = el('div', { className: 'field' });
+  const toggleRow = el('div', { className: 'row', attrs: { role: 'group', 'aria-label': 'Tampilan daftar materi' } });
+  const cardsBtn = el('button', { className: 'chip', attrs: { type: 'button', 'aria-pressed': viewMode === 'cards' ? 'true' : 'false' }, text: 'Kartu' });
+  const listBtn = el('button', { className: 'chip', attrs: { type: 'button', 'aria-pressed': viewMode === 'list' ? 'true' : 'false' }, text: 'Daftar' });
+  toggleRow.append(cardsBtn, listBtn);
+  viewToggle.append(el('span', { className: 'field-label', text: 'Tampilan' }), toggleRow);
+  filterRow.append(searchField, subtestField, completionField, viewToggle);
+  lessonSection.append(filterRow);
+  const lessonHost = el('div', { className: 'stack' });
+  const lessonStatus = el('p', { className: 'muted', attrs: { role: 'status', 'aria-live': 'polite' } });
+  lessonSection.append(lessonHost, lessonStatus);
+
+  let currentView = viewMode;
+  const lessonKeyPrefix = `${blueprint.examKey}/${blueprint.contentVersion}/`;
+  function mapLesson(lesson) {
+    const localId = lesson.id;
+    const fullId = `${lessonKeyPrefix}${localId}`;
+    return {
+      ...lesson,
+      fullId,
+      localId,
+      subtest: blueprint.subtests.find((s) => s.id === lesson.subtestId),
+      complete: completedIds.has(fullId)
+    };
+  }
+  function setView(mode) {
+    currentView = mode;
+    cardsBtn.setAttribute('aria-pressed', mode === 'cards' ? 'true' : 'false');
+    listBtn.setAttribute('aria-pressed', mode === 'list' ? 'true' : 'false');
+    storage.saveSettings({ listView: mode }).catch((err) => {
+      notify(ctx, `Gagal menyimpan tampilan: ${err && err.message ? err.message : 'kesalahan'}`, 'error');
+    });
+    drawLessons();
+  }
+  cardsBtn.addEventListener('click', () => setView('cards'));
+  listBtn.addEventListener('click', () => setView('list'));
+
+  function drawLessons() {
+    clear(lessonHost);
+    const query = searchInput.value.trim().toLowerCase();
+    const subtestId = subtestSelect.value;
+    const completion = completionSelect.value;
+    const rows = blueprint.lessons.map(mapLesson).filter((lesson) => {
+      if (subtestId && lesson.subtestId !== subtestId) return false;
+      if (completion === 'complete' && !lesson.complete) return false;
+      if (completion === 'incomplete' && lesson.complete) return false;
+      if (query && !`${lesson.title} ${lesson.subtest ? lesson.subtest.title : ''}`.toLowerCase().includes(query)) return false;
+      return true;
+    });
+    lessonStatus.textContent = `${rows.length} materi cocok`;
+    if (rows.length === 0) {
+      const empty = el('div', { className: 'empty stack' }, [el('p', { text: 'Tidak ada materi yang cocok dengan filter.' })]);
+      const reset = el('button', { className: 'btn btn-secondary', attrs: { type: 'button' }, text: 'Atur ulang filter' });
+      reset.addEventListener('click', () => {
+        searchInput.value = '';
+        subtestSelect.value = '';
+        completionSelect.value = '';
+        drawLessons();
+      });
+      empty.append(reset);
+      lessonHost.append(empty);
+      return;
+    }
+    const host = el('div', { className: currentView === 'list' ? 'lesson-rows' : 'bento' });
+    for (const lesson of rows) {
+      const card = el('article', { className: `card bento-card lesson-card${currentView === 'cards' ? ' bento-4' : ''}${lesson.complete ? ' is-completed' : ''}` });
+      const meta = subtestMeta(lesson.subtestId);
+      const top = el('div', { className: 'card-top' });
+      const subChip = el('span', { className: 'subtest-chip', attrs: { 'data-tone': meta.tone } });
+      subChip.append(createIcon(meta.icon, 15), el('span', { text: lesson.subtest ? lesson.subtest.title : lesson.subtestId }));
+      const statusPill = el('span', { className: 'status-pill' });
+      statusPill.append(createIcon(lesson.complete ? 'check' : 'book', 13), el('span', { text: lesson.complete ? 'Selesai' : 'Belum selesai' }));
+      top.append(subChip, statusPill);
+      const body = el('div', { className: 'card-body' });
+      body.append(el('h3', { className: 'card-title', text: lesson.title }));
+      card.append(top, body);
+      const actions = el('div', { className: 'row' });
+      const openBtn = el('a', { className: 'btn btn-primary', attrs: { href: `#/study/${blueprint.examKey}/${lesson.localId}` } });
+      openBtn.append(createIcon('book', 17), el('span', { text: lesson.complete ? 'Buka lagi' : 'Buka materi' }));
+      const practiceBtn = el('a', { className: 'btn btn-secondary', attrs: { href: `#/practice/${blueprint.examKey}?lesson=${lesson.localId}&chapter=1` } });
+      practiceBtn.append(createIcon('play', 17), el('span', { text: 'Latihan bab ini' }));
+      actions.append(openBtn, practiceBtn);
+      card.append(actions);
+      host.append(card);
+    }
+    lessonHost.append(host);
+  }
+  searchInput.addEventListener('input', drawLessons);
+  subtestSelect.addEventListener('change', drawLessons);
+  completionSelect.addEventListener('change', drawLessons);
+  drawLessons();
+  wrap.append(lessonSection);
+
+  // Sources panel
+  const sourceSection = el('section', { className: 'card stack' });
+  sourceSection.append(el('h2', { className: 'card-title', text: 'Sumber & format' }));
+  sourceSection.append(el('p', { className: 'supporting', text: 'Tautan berikut membuka situs eksternal hanya ketika kamu mengeklik. COLLAGE tidak mengambil soal dari situs tersebut.' }));
+  const sourceList = el('ul');
+  externalLinks(sourceList, blueprint.sources.map((s) => ({ title: `${s.title} (diakses ${s.verifiedAt})`, url: s.url })));
+  externalLinks(sourceList, EXTERNAL_RESOURCES);
+  sourceSection.append(sourceList);
+  wrap.append(sourceSection);
+
+  clear(root);
+  root.append(wrap);
+}
+
+// ---------------------------------------------------------------------------
+// Lesson
+// ---------------------------------------------------------------------------
+
+export async function renderLesson(root, ctx, examKey, lessonLocalId) {
+  loadingView(root);
+  let blueprint;
+  let lesson;
+  let snapshot;
+  try {
+    snapshot = await storage.readProgressSnapshot();
+    blueprint = await loadPublishedBlueprint(examKey);
+    lesson = await content.loadLesson(blueprint, lessonLocalId);
+  } catch (err) {
+    if (!root.isConnected) return;
+    retryView(root, ctx, errorMessage(err));
+    return;
+  }
+  if (!root.isConnected) return;
+
+  const fullId = lesson.id;
+  const wrap = el('div', { className: 'view lesson stack' });
+  const header = el('header', { className: 'view-header stack' });
+  const subtest = blueprint.subtests.find((s) => s.id === lesson.subtestId);
+  header.append(el('p', { className: 'muted', text: `${blueprint.title} — ${subtest ? subtest.title : lesson.subtestId}` }));
+  header.append(el('h1', { className: 'page-title', text: lesson.title }));
+  const stateRow = el('div', { className: 'row' });
+  const completionBadge = el('span', { className: 'badge', text: '' });
+  stateRow.append(completionBadge);
+  header.append(stateRow);
+  wrap.append(header);
+
+  let isComplete = (snapshot.lessons || []).some((row) => row.id === fullId);
+  let isBookmarked = (snapshot.bookmarks || []).some((row) => row.id === fullId);
+  function paintState() {
+    completionBadge.textContent = isComplete ? 'Selesai' : 'Belum selesai';
+  }
+  paintState();
+
+  // Table of contents
+  const toc = el('nav', { className: 'card toc', attrs: { 'aria-label': 'Daftar isi materi' } });
+  toc.append(el('h2', { className: 'card-title', text: 'Daftar isi' }));
+  const tocList = el('ol');
+  lesson.sections.forEach((section, index) => {
+    const li = el('li');
+    const link = el('a', { attrs: { href: `#section-${index + 1}` }, text: section.heading });
+    link.addEventListener('click', (event) => {
+      // In-app hash routing owns location.hash; scroll instead of navigating to the anchor.
+      event.preventDefault();
+      const target = document.getElementById(`section-${index + 1}`);
+      if (target) target.scrollIntoView({ block: 'start' });
+    });
+    li.append(link);
+    tocList.append(li);
+  });
+  toc.append(tocList);
+  wrap.append(toc);
+
+  // Objectives
+  const objectives = el('section', { className: 'section stack' }, [
+    el('h2', { text: 'Tujuan pembelajaran' })
+  ]);
+  const objList = el('ul');
+  for (const item of lesson.objectives) objList.append(el('li', { text: item }));
+  objectives.append(objList);
+  wrap.append(objectives);
+
+  // Sections
+  lesson.sections.forEach((section, index) => {
+    const sec = el('section', { className: 'section reading stack', attrs: { id: `section-${index + 1}` } });
+    sec.append(el('h2', { text: section.heading }));
+    for (const paragraph of section.paragraphs) sec.append(el('p', { text: paragraph }));
+    wrap.append(sec);
+  });
+
+  // Worked examples
+  const examples = el('section', { className: 'section stack' });
+  examples.append(el('h2', { text: 'Contoh soal dan pembahasan' }));
+  lesson.workedExamples.forEach((example, index) => {
+    const box = el('article', { className: 'card example stack' });
+    box.append(el('h3', { className: 'card-title', text: `Contoh ${index + 1}` }));
+    box.append(el('p', { text: example.prompt }));
+    const steps = el('ol');
+    for (const step of example.steps) steps.append(el('li', { text: step }));
+    box.append(steps);
+    box.append(el('p', { className: 'example-conclusion', text: example.conclusion }));
+    examples.append(box);
+  });
+  wrap.append(examples);
+
+  // Common mistakes
+  const mistakes = el('section', { className: 'section stack' }, [el('h2', { text: 'Kesalahan yang sering terjadi' })]);
+  const mistakeList = el('ul');
+  for (const item of lesson.commonMistakes) mistakeList.append(el('li', { text: item }));
+  mistakes.append(mistakeList);
+  wrap.append(mistakes);
+
+  // Recap
+  const recap = el('section', { className: 'section stack' }, [el('h2', { text: 'Rangkuman' })]);
+  const recapList = el('ul');
+  for (const item of lesson.recap) recapList.append(el('li', { text: item }));
+  recap.append(recapList);
+  wrap.append(recap);
+
+  // Actions: completion, bookmark, practice, prev/next
+  const actions = el('section', { className: 'card stack' });
+  const actionRow = el('div', { className: 'row' });
+  const completeBtn = el('button', { className: 'btn btn-primary', attrs: { type: 'button' }, text: '' });
+  const bookmarkBtn = el('button', { className: 'btn btn-secondary', attrs: { type: 'button' }, text: '' });
+  const message = el('p', { className: 'muted supporting', attrs: { role: 'status', 'aria-live': 'polite' } });
+  function paintButtons() {
+    completeBtn.textContent = isComplete ? 'Batalkan selesai' : 'Tandai selesai';
+    bookmarkBtn.textContent = isBookmarked ? 'Hapus bookmark' : 'Simpan ke bookmark';
+    bookmarkBtn.setAttribute('aria-pressed', isBookmarked ? 'true' : 'false');
+  }
+  paintButtons();
+  completeBtn.addEventListener('click', async () => {
+    completeBtn.disabled = true;
+    message.textContent = 'Menyimpan…';
+    try {
+      const next = !isComplete;
+      await storage.setLessonComplete(fullId, next);
+      isComplete = next;
+      completeBtn.disabled = false;
+      paintState();
+      paintButtons();
+      message.textContent = next ? 'Materi ditandai selesai.' : 'Tanda selesai dibatalkan.';
+      notify(ctx, message.textContent, 'success');
+    } catch (err) {
+      completeBtn.disabled = false;
+      message.textContent = `Gagal menyimpan: ${err && err.message ? err.message : 'kesalahan tidak dikenal'}`;
+      notify(ctx, message.textContent, 'error');
+    }
+  });
+  bookmarkBtn.addEventListener('click', async () => {
+    bookmarkBtn.disabled = true;
+    message.textContent = 'Menyimpan…';
+    try {
+      const next = !isBookmarked;
+      await storage.setBookmark(fullId, next);
+      isBookmarked = next;
+      bookmarkBtn.disabled = false;
+      paintButtons();
+      message.textContent = next ? 'Materi ditambahkan ke bookmark.' : 'Bookmark materi dihapus.';
+      notify(ctx, message.textContent, 'success');
+    } catch (err) {
+      bookmarkBtn.disabled = false;
+      message.textContent = `Gagal menyimpan bookmark: ${err && err.message ? err.message : 'kesalahan tidak dikenal'}`;
+      notify(ctx, message.textContent, 'error');
+    }
+  });
+
+  const practiceLink = el('a', { className: 'btn btn-primary', attrs: { href: `#/practice/${blueprint.examKey}?lesson=${lessonLocalId}&chapter=1` }, text: 'Latihan bab ini' });
+  actionRow.append(completeBtn, bookmarkBtn, practiceLink);
+  actions.append(actionRow, message);
+
+  const index = blueprint.lessons.findIndex((l) => l.id === lessonLocalId);
+  const navRow = el('div', { className: 'row lesson-nav' });
+  if (index > 0) {
+    const prev = blueprint.lessons[index - 1];
+    navRow.append(el('a', { className: 'btn btn-secondary', attrs: { href: `#/study/${blueprint.examKey}/${prev.id}` }, text: `Materi sebelumnya: ${prev.title}` }));
+  }
+  if (index >= 0 && index < blueprint.lessons.length - 1) {
+    const next = blueprint.lessons[index + 1];
+    navRow.append(el('a', { className: 'btn btn-secondary', attrs: { href: `#/study/${blueprint.examKey}/${next.id}` }, text: `Materi berikutnya: ${next.title}` }));
+  }
+  actions.append(navRow);
+  wrap.append(actions);
+
+  // Sources
+  const sourceSection = el('section', { className: 'card stack' });
+  sourceSection.append(el('h2', { className: 'card-title', text: 'Sumber & format' }));
+  const sourceList = el('ul');
+  externalLinks(sourceList, lesson.sources);
+  sourceSection.append(sourceList);
+  wrap.append(sourceSection);
+
+  clear(root);
+  root.append(wrap);
+  // Keep local completion/bookmark state honest after focus or another tab.
+  const syncFromStorage = async () => {
+    try {
+      const snap = await storage.readProgressSnapshot();
+      isComplete = (snap.lessons || []).some((row) => row.id === fullId);
+      isBookmarked = (snap.bookmarks || []).some((row) => row.id === fullId);
+      paintState();
+      paintButtons();
+    } catch (_) {}
+  };
+  const onFocus = () => syncFromStorage();
+  window.addEventListener('focus', onFocus);
+  root.addEventListener('collage-view-destroy', () => window.removeEventListener('focus', onFocus), { once: true });
+}
+
+// ---------------------------------------------------------------------------
+// Practice setup
+// ---------------------------------------------------------------------------
+
+function shuffle(list) {
+  const out = list.slice();
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+}
+
+function parsePracticeQuery() {
+  const hash = window.location.hash || '';
+  const qi = hash.indexOf('?');
+  if (qi === -1) return new URLSearchParams();
+  return new URLSearchParams(hash.slice(qi + 1));
+}
+
+export async function renderPracticeSetup(root, ctx, examKey) {
+  loadingView(root);
+  let blueprint;
+  let snapshot;
+  try {
+    snapshot = await storage.readProgressSnapshot();
+    blueprint = await loadPublishedBlueprint(examKey);
+  } catch (err) {
+    if (!root.isConnected) return;
+    retryView(root, ctx, errorMessage(err));
+    return;
+  }
+  if (!root.isConnected) return;
+
+  const query = parsePracticeQuery();
+  const chapterLessonId = query.get('chapter') === '1' ? query.get('lesson') : null;
+  const chapterManifest = chapterLessonId ? blueprint.lessons.find((l) => l.id === chapterLessonId) : null;
+  const chapterMode = !!(chapterLessonId && chapterManifest);
+
+  const wrap = el('div', { className: 'view stack' });
+  wrap.append(el('header', { className: 'view-header stack' }, [
+    el('h1', { className: 'page-title', text: chapterMode ? `Latihan bab: ${chapterManifest.title}` : 'Latihan' }),
+    el('p', { className: 'lede', text: chapterMode ? 'Lima soal pemeriksaan untuk bab ini. Jawaban diperiksa langsung setelah kamu menekan Periksa jawaban.' : 'Pilih subtes, materi, tingkat kesulitan, dan jumlah soal. Latihan tidak memakai hitungan waktu.' })
+  ]));
+  const warning = storageWarningNode();
+  if (warning) wrap.append(warning);
+
+  const form = el('div', { className: 'filters' });
+  const subtestField = el('div', { className: 'field' });
+  const subtestSelect = el('select', { className: 'input', attrs: { id: 'practice-subtest' } });
+  subtestField.append(el('label', { attrs: { for: 'practice-subtest' }, text: 'Subtes' }), subtestSelect);
+  const lessonField = el('div', { className: 'field' });
+  const lessonSelect = el('select', { className: 'input', attrs: { id: 'practice-lesson' } });
+  lessonField.append(el('label', { attrs: { for: 'practice-lesson' }, text: 'Materi' }), lessonSelect);
+  const difficultyField = el('div', { className: 'field' });
+  const difficultySelect = el('select', { className: 'input', attrs: { id: 'practice-difficulty' } });
+  difficultySelect.append(
+    el('option', { attrs: { value: '' }, text: 'Semua tingkat' }),
+    el('option', { attrs: { value: 'easy' }, text: 'Mudah' }),
+    el('option', { attrs: { value: 'medium' }, text: 'Sedang' }),
+    el('option', { attrs: { value: 'hard' }, text: 'Sulit' })
+  );
+  difficultyField.append(el('label', { attrs: { for: 'practice-difficulty' }, text: 'Tingkat kesulitan' }), difficultySelect);
+  const countField = el('div', { className: 'field' });
+  const countSelect = el('select', { className: 'input', attrs: { id: 'practice-count' } });
+  countSelect.append(
+    el('option', { attrs: { value: '5' }, text: '5 soal' }),
+    el('option', { attrs: { value: '10' }, text: '10 soal' }),
+    el('option', { attrs: { value: '20' }, text: '20 soal' }),
+    el('option', { attrs: { value: 'all' }, text: 'Semua' })
+  );
+  countField.append(el('label', { attrs: { for: 'practice-count' }, text: 'Jumlah soal' }), countSelect);
+  if (!chapterMode) form.append(subtestField, lessonField, difficultyField, countField);
+  wrap.append(form);
+
+  if (chapterMode) {
+    subtestSelect.value = chapterManifest.subtestId;
+    subtestSelect.disabled = true;
+    lessonSelect.disabled = true;
+    countSelect.value = '5';
+    countSelect.disabled = true;
+    form.append(subtestField, lessonField, countField);
+  }
+
+  const status = el('p', { className: 'muted', attrs: { role: 'status', 'aria-live': 'polite' }, text: 'Memuat paket soal…' });
+  wrap.append(status);
+  const actions = el('div', { className: 'row' });
+  const startBtn = el('button', { className: 'btn btn-primary', attrs: { type: 'button' }, text: chapterMode ? 'Mulai latihan bab' : 'Mulai latihan' });
+  startBtn.disabled = true;
+  const resetBtn = el('button', { className: 'btn btn-secondary', attrs: { type: 'button' }, text: 'Atur ulang filter' });
+  const msg = el('p', { className: 'muted supporting', attrs: { role: 'status', 'aria-live': 'polite' } });
+  actions.append(startBtn, resetBtn);
+  wrap.append(actions, msg);
+  clear(root);
+  root.append(wrap);
+
+  // Fill subtest options
+  subtestSelect.append(el('option', { attrs: { value: '' }, text: 'Semua subtes' }));
+  for (const subtest of blueprint.subtests) subtestSelect.append(el('option', { attrs: { value: subtest.id }, text: subtest.title }));
+  if (chapterMode) {
+    for (const subtest of blueprint.subtests) {
+      if (subtest.id !== chapterManifest.subtestId) subtestSelect.querySelector(`option[value="${subtest.id}"]`)?.remove();
+    }
+  }
+
+  let packsBySubtest = new Map();
+  let loadingAll = null;
+  let loadToken = 0;
+
+  function fillLessonOptions() {
+    const subtestId = subtestSelect.value;
+    const previous = lessonSelect.value;
+    clear(lessonSelect);
+    lessonSelect.append(el('option', { attrs: { value: '' }, text: 'Semua materi' }));
+    for (const lesson of blueprint.lessons) {
+      if (subtestId && lesson.subtestId !== subtestId) continue;
+      lessonSelect.append(el('option', { attrs: { value: lesson.id }, text: lesson.title }));
+    }
+    if (chapterMode) {
+      clear(lessonSelect);
+      lessonSelect.append(el('option', { attrs: { value: chapterManifest.id }, text: chapterManifest.title }));
+      lessonSelect.value = chapterManifest.id;
+      return;
+    }
+    if ([...lessonSelect.options].some((opt) => opt.value === previous)) lessonSelect.value = previous;
+  }
+  fillLessonOptions();
+
+  async function ensurePacks() {
+    const subtestId = subtestSelect.value;
+    const needed = subtestId ? [subtestId] : blueprint.subtests.map((s) => s.id);
+    const missing = needed.filter((id) => !packsBySubtest.has(id));
+    if (missing.length === 0) return;
+    status.textContent = 'Memuat paket soal…';
+    for (const id of missing) {
+      const pack = await content.loadQuestionPack(blueprint, 'drill-' + id);
+      packsBySubtest.set(id, pack);
+    }
+  }
+
+  function collectQuestions() {
+    // Flatten in blueprint subtest order, then lesson order, then pack order.
+    const all = [];
+    const seen = new Set();
+    const subtestId = subtestSelect.value;
+    const subtestList = subtestId ? blueprint.subtests.filter((s) => s.id === subtestId) : blueprint.subtests;
+    const lessonId = chapterMode ? chapterManifest.id : lessonSelect.value;
+    const lessonList = blueprint.lessons.filter((l) => {
+      if (lessonId && l.id !== lessonId) return false;
+      return subtestList.some((s) => s.id === l.subtestId);
+    });
+    for (const lesson of lessonList) {
+      const pack = packsBySubtest.get(lesson.subtestId);
+      if (!pack) continue;
+      const lessonQs = pack.questions.filter((q) => q.lessonId === lesson.id);
+      for (const q of lessonQs) {
+        if (seen.has(q.id)) continue;
+        seen.add(q.id);
+        all.push({ ...q, packId: pack.id });
+      }
+    }
+    const difficulty = difficultySelect.value;
+    const filtered = all.filter((q) => {
+      if (difficulty && q.difficulty !== difficulty) return false;
+      if (chapterMode && q.lessonId !== chapterManifest.id) return false;
+      return true;
+    });
+    return filtered;
+  }
+
+  let matches = [];
+  async function refreshMatches() {
+    const token = ++loadToken;
+    startBtn.disabled = true;
+    try {
+      await ensurePacks();
+      if (token !== loadToken) return;
+      matches = collectQuestions();
+      const limit = chapterMode ? 5 : (countSelect.value === 'all' ? matches.length : Math.min(Number(countSelect.value), matches.length));
+      if (matches.length === 0) {
+        status.textContent = '0 soal cocok. Atur ulang filter untuk melihat pilihan lain.';
+        startBtn.disabled = true;
+        startBtn.textContent = 'Mulai latihan';
+        return;
+      }
+      startBtn.disabled = false;
+      startBtn.textContent = chapterMode ? 'Mulai latihan bab' : `Mulai latihan (${limit} soal)`;
+      status.textContent = `${matches.length} soal cocok${limit < matches.length ? `, ${limit} akan dipakai` : ''}.`;
+    } catch (err) {
+      if (token !== loadToken) return;
+      status.textContent = err && err.code === 'offline' ? OFFLINE_TEXT : `Gagal memuat soal: ${err && err.message ? err.message : 'kesalahan tidak dikenal'}`;
+      startBtn.disabled = true;
+      const retry = el('button', { className: 'btn btn-secondary', attrs: { type: 'button' }, text: 'Coba lagi' });
+      retry.addEventListener('click', () => refreshMatches());
+      if (err && err.code !== 'offline') msg.replaceChildren(retry);
+      else {
+        const retryOffline = el('button', { className: 'btn btn-secondary', attrs: { type: 'button' }, text: 'Coba lagi' });
+        retryOffline.addEventListener('click', () => refreshMatches());
+        msg.replaceChildren(retryOffline);
+      }
+    }
+  }
+
+  subtestSelect.addEventListener('change', () => {
+    fillLessonOptions();
+    refreshMatches();
+  });
+  lessonSelect.addEventListener('change', refreshMatches);
+  difficultySelect.addEventListener('change', refreshMatches);
+  countSelect.addEventListener('change', refreshMatches);
+  resetBtn.addEventListener('click', () => {
+    subtestSelect.value = '';
+    fillLessonOptions();
+    difficultySelect.value = '';
+    countSelect.value = '5';
+    refreshMatches();
+  });
+
+  startBtn.addEventListener('click', async () => {
+    startBtn.disabled = true;
+    msg.textContent = 'Menyiapkan sesi…';
+    try {
+      const latest = await storage.readProgressSnapshot();
+      const begin = async () => {
+        const limit = chapterMode ? 5 : (countSelect.value === 'all' ? matches.length : Math.min(Number(countSelect.value), matches.length));
+        const chosen = shuffle(matches).slice(0, limit);
+        if (chosen.length === 0) throw new Error('Tidak ada soal yang dipilih.');
+        const packIds = [];
+        for (const q of chosen) if (!packIds.includes(q.packId)) packIds.push(q.packId);
+        const session = exam.createSession({
+          blueprint,
+          packIds,
+          questionIds: chosen.map((q) => q.id),
+          mode: 'practice',
+          now: Date.now(),
+          id: window.crypto.randomUUID(),
+          ownerTabId: getTabId()
+        });
+        await storage.saveSession(session);
+        ctx.navigate('#/run/' + encodeURIComponent(session.id));
+      };
+      if (latest.session && latest.session.status === 'active') {
+        activeSessionDialog(ctx, latest.session, async () => {
+          await begin();
+        });
+      } else {
+        await begin();
+      }
+    } catch (err) {
+      msg.textContent = `Gagal memulai latihan: ${err && err.message ? err.message : 'kesalahan tidak dikenal'}`;
+      startBtn.disabled = false;
+    }
+  });
+
+  refreshMatches();
+}

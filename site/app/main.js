@@ -38,7 +38,7 @@ let currentView = null;
 let renderSeq = 0;
 let snapshot = null;
 let storageOk = true;
-let themeMode = 'system';
+let themeMode = 'light';
 let swController = null;
 let updateAvailable = false;
 let refreshTimer = null;
@@ -97,11 +97,8 @@ function syncThemeColorMeta() {
 }
 
 function applyThemeAttr(theme) {
-  if (theme === 'light' || theme === 'dark') {
-    document.documentElement.setAttribute('data-theme', theme);
-  } else if (document.documentElement.hasAttribute('data-theme')) {
-    document.documentElement.removeAttribute('data-theme');
-  }
+  const next = theme === 'light' || theme === 'dark' || theme === 'system' ? theme : 'light';
+  document.documentElement.setAttribute('data-theme', next);
   syncThemeColorMeta();
 }
 
@@ -641,7 +638,7 @@ async function bootstrap() {
     console.warn('Storage unavailable:', err && (err.message || err));
   }
   setStorageBanner(storageOk);
-  themeMode = settings && (settings.theme === 'light' || settings.theme === 'dark') ? settings.theme : 'system';
+  themeMode = settings && ['light', 'dark', 'system'].includes(settings.theme) ? settings.theme : 'light';
   applyThemeAttr(themeMode);
 
   buildShell();

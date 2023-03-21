@@ -305,9 +305,9 @@ function feedbackNode(q) {
   const box = el('div', { className: 'explanation' });
   box.append(el('h3', { text: 'Pembahasan' }));
   const steps = el('ol');
-  for (const step of q.explanation.steps) steps.append(el('li', { text: step }));
+  for (const step of q.explanation.steps) steps.append(el('li', { text: String(step).replace(/^\s*Langkah\s*\d+\s*[:.]\s*/i, '') }));
   box.append(steps);
-  box.append(el('p', { text: q.explanation.conclusion }));
+  box.append(el('p', { className: 'explanation-conclusion', text: q.explanation.conclusion }));
   box.append(el('p', { className: 'muted supporting', text: `Jebakan umum: ${q.explanation.commonTrap}` }));
   return box;
 }
@@ -944,15 +944,12 @@ export async function renderSettings(root, ctx) {
 
   const settings = snapshot.settings;
   appearance.append(radioGroup('theme', 'Tema', [
-    { value: 'system', label: 'System' },
     { value: 'light', label: 'Terang' },
+    { value: 'system', label: 'Ikuti sistem' },
     { value: 'dark', label: 'Gelap' }
   ], settings.theme, (value) => {
     if (ctx && typeof ctx.applyTheme === 'function') ctx.applyTheme(value);
-    else {
-      if (value === 'light' || value === 'dark') document.documentElement.setAttribute('data-theme', value);
-      else document.documentElement.removeAttribute('data-theme');
-    }
+    else document.documentElement.setAttribute('data-theme', value === 'light' || value === 'dark' || value === 'system' ? value : 'light');
     persistSetting({ theme: value });
   }));
 
@@ -1397,7 +1394,7 @@ function openDeleteDialog(ctx) {
         schemaVersion: 1,
         createdAt: Date.now(),
         profile: { username: 'pelajar' },
-        settings: { theme: 'system', textSize: 'normal', listView: 'cards', selectedExamKey: 'id/utbk-snbt' },
+        settings: { theme: 'light', textSize: 'normal', listView: 'cards', selectedExamKey: 'id/utbk-snbt' },
         lessons: [],
         bookmarks: [],
         attempts: [],

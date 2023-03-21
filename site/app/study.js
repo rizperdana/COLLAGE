@@ -7,6 +7,7 @@ import * as exam from './exam.js';
 import { safeUrl, validateExternalUrl, TIMING_LABEL } from './validate.js';
 import { requestPrecache, checkPrecache } from './register-sw.js';
 import { createIcon, subtestChip, subtestMeta } from './ui.js';
+import { getLessonFigure } from './figures.js';
 
 const DEFAULT_EXAM_KEY = 'id/utbk-snbt';
 const STORAGE_WARNING = 'Penyimpanan perangkat tidak tersedia. Progres hanya bertahan selama tab ini terbuka.';
@@ -43,6 +44,12 @@ function el(tag, options = {}, children = []) {
 
 function clear(node) {
   node.replaceChildren();
+}
+
+// Explanations sometimes carry mechanical "Langkah 1:" prefixes; drop them so
+// steps read like plain sentences (numbers already come from the <ol>).
+function stripStepPrefix(text) {
+  return typeof text === 'string' ? text.replace(/^\s*Langkah\s*\d+\s*[:.]\s*/i, '') : text;
 }
 
 function getTabId() {
@@ -218,6 +225,29 @@ function timingNoticeNodes() {
     el('p', { className: 'supporting', text: TIMING_LABEL }),
     el('p', { className: 'muted supporting', text: 'COLLAGE adalah aplikasi belajar mandiri; hasilnya bukan skor resmi SNPMB/UTBK.' })
   ];
+}
+
+function lessonFigureBlock(lessonId) {
+  const figure = getLessonFigure(lessonId);
+  if (!figure) return null;
+  const box = el('section', { className: 'lesson-figure card', attrs: { 'aria-label': 'Ilustrasi materi' } });
+  const art = el('div', { className: 'fg-art' });
+  // Static authored SVG from figures.js (no user or content input).
+  art.innerHTML = figure.svg;
+  box.append(art);
+  box.append(el('p', { className: 'fg-caption muted supporting', text: figure.caption }));
+  return box;
+}
+
+function lessonTldrBlock(points) {
+  const box = el('section', { className: 'lesson-tldr card stack-sm', attrs: { 'aria-label': 'Intinya' } });
+  const head = el('h2', { className: 'card-title' });
+  head.append(createIcon('spark', 18), el('span', { text: 'Intinya' }));
+  box.append(head);
+  const list = el('ul', { className: 'tldr-list' });
+  for (const point of points) list.append(el('li', { text: point }));
+  box.append(list);
+  return box;
 }
 
 // ---------------------------------------------------------------------------
@@ -962,6 +992,11 @@ export async function renderLesson(root, ctx, examKey, lessonLocalId) {
   header.append(stateRow);
   wrap.append(header);
 
+  const figure = getLessonFigure(lessonLocalId);
+  const figureBlock = lessonFigureBlock(lessonLocalId);
+  if (figureBlock) wrap.append(figureBlock);
+  if (figure) wrap.append(lessonTldrBlock(figure.points));
+
   let isComplete = (snapshot.lessons || []).some((row) => row.id === fullId);
   let isBookmarked = (snapshot.bookmarks || []).some((row) => row.id === fullId);
   function paintState() {
@@ -999,21 +1034,22 @@ export async function renderLesson(root, ctx, examKey, lessonLocalId) {
 
   // Sections
   lesson.sections.forEach((section, index) => {
-    const sec = el('section', { className: 'section reading stack', attrs: { id: `section-${index + 1}` } });
+    const sec = el('section', { className: 'section reading stack reveal-up', attrs: { id: `section-${index + 1}` } });
+    sec.style.setProperty('--reveal-delay', `${index * 60}ms`);
     sec.append(el('h2', { text: section.heading }));
     for (const paragraph of section.paragraphs) sec.append(el('p', { text: paragraph }));
     wrap.append(sec);
   });
 
   // Worked examples
-  const examples = el('section', { className: 'section stack' });
+  const examples = el('section', { className: 'section stack reveal-up' });
   examples.append(el('h2', { text: 'Contoh soal dan pembahasan' }));
   lesson.workedExamples.forEach((example, index) => {
     const box = el('article', { className: 'card example stack' });
     box.append(el('h3', { className: 'card-title', text: `Contoh ${index + 1}` }));
     box.append(el('p', { text: example.prompt }));
     const steps = el('ol');
-    for (const step of example.steps) steps.append(el('li', { text: step }));
+    for (const step of example.steps) steps.append(el('li', { text: stripStepPrefix(step) }));
     box.append(steps);
     box.append(el('p', { className: 'example-conclusion', text: example.conclusion }));
     examples.append(box);

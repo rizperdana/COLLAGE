@@ -712,13 +712,14 @@ export async function renderRun(root, ctx, attemptId) {
     const box = el('div', { className: 'feedback stack', attrs: { tabindex: '-1' } });
     const cls = status === 'correct' ? 'status-correct' : status === 'wrong' ? 'status-wrong' : 'status-unanswered';
     const label = status === 'correct' ? '✓ Benar' : status === 'wrong' ? '✗ Salah' : '— Tidak dijawab';
-    box.append(el('p', { className: cls, text: label }));
+    const statusEl = el('p', { className: cls, text: label });
+    box.append(statusEl);
     const exp = el('div', { className: 'explanation' });
     exp.append(el('h3', { text: 'Pembahasan' }));
     const steps = el('ol');
-    for (const step of q.explanation.steps) steps.append(el('li', { text: step }));
+    for (const step of q.explanation.steps) steps.append(el('li', { text: String(step).replace(/^\s*Langkah\s*\d+\s*[:.]\s*/i, '') }));
     exp.append(steps);
-    exp.append(el('p', { text: q.explanation.conclusion }));
+    exp.append(el('p', { className: 'explanation-conclusion', text: q.explanation.conclusion }));
     exp.append(el('p', { className: 'muted supporting', text: `Jebakan umum: ${q.explanation.commonTrap}` }));
     box.append(exp);
     return box;

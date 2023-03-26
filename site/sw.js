@@ -1,7 +1,7 @@
 // COLLAGE — scoped service worker. Scope is the app base (/COLLAGE/).
 // Shell cache: collage-shell-<release>; content cache: collage-content-<version>.
 // Precache only the shell/modules/catalog/blueprint/icon, never question banks.
-const SHELL_RELEASE = '2027-r1-v3';
+const SHELL_RELEASE = '2027-r1-v4';
 const SHELL_CACHE = `collage-shell-${SHELL_RELEASE}`;
 const CONTENT_PREFIX = 'collage-content-';
 
@@ -24,6 +24,8 @@ const SHELL_ASSETS = [
   './app/register-sw.js',
   './app/ui.js',
   './app/figures.js',
+  './app/geo.js',
+  './app/integrity.js',
   './data/catalog.json',
   './data/id/utbk-snbt/2027-r1/blueprint.json'
 ];

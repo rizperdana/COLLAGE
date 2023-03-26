@@ -4,6 +4,8 @@
 import * as storage from './storage.js';
 import * as content from './content.js';
 import * as exam from './exam.js';
+import { createIcon } from './ui.js';
+import { evaluateIntegrity, violationLabel } from './integrity.js';
 
 const STORAGE_WARNING = 'Penyimpanan perangkat tidak tersedia. Progres hanya bertahan selama tab ini terbuka.';
 const OFFLINE_TEXT = 'Materi belum tersedia offline';
@@ -227,7 +229,10 @@ export async function renderRun(root, ctx, attemptId) {
     finalized: false,
     numericTimer: null,
     numericQid: null,
-    unavailable: false
+    unavailable: false,
+    fullscreenEngaged: false,
+    allowFullscreenExit: false,
+    lastIntegrityAt: {}
   };
 
   function readLogicalNow() {
@@ -307,7 +312,10 @@ export async function renderRun(root, ctx, attemptId) {
   const statusBox = el('div', { className: 'runner-status row' });
   saveIndicatorEl = el('div', { className: 'save-state row' });
   const timerEl = el('div', { className: 'timer-box', hidden: true });
-  statusBox.append(saveIndicatorEl, timerEl);
+  const integrityBadge = el('div', { className: 'integrity-badge', hidden: true });
+  const fullscreenBtn = el('button', { className: 'btn btn-secondary btn-sm', attrs: { type: 'button' }, text: 'Layar penuh' });
+  fullscreenBtn.hidden = true;
+  statusBox.append(saveIndicatorEl, timerEl, integrityBadge, fullscreenBtn);
   header.append(titleBox, statusBox);
   wrap.append(header);
 
@@ -368,6 +376,51 @@ export async function renderRun(root, ctx, attemptId) {
       clearInterval(state.tickHandle);
       state.tickHandle = null;
     }
+  }
+
+  function paintIntegrity() {
+    if (!session || session.mode !== 'mock') {
+      integrityBadge.hidden = true;
+      fullscreenBtn.hidden = true;
+      return;
+    }
+    fullscreenBtn.hidden = !(session.status === 'active' && !state.readOnly);
+    fullscreenBtn.textContent = document.fullscreenElement ? 'Keluar layar penuh' : 'Layar penuh';
+    const info = evaluateIntegrity(session.integrity);
+    integrityBadge.hidden = false;
+    integrityBadge.dataset.status = info.status;
+    clear(integrityBadge);
+    let text = 'Integritas bersih';
+    if (info.status === 'flagged') text = `${info.points} poin pelanggaran — hasil ditandai`;
+    else if (info.status === 'disqualified') text = `${info.points} poin pelanggaran — hasil didiskualifikasi`;
+    integrityBadge.append(createIcon('shield', 16), el('span', { text }));
+  }
+
+  // Record a client-side integrity violation. Advisory only: this deters casual
+  // cheating, but the local app cannot stop a determined user (rules are public).
+  function recordIntegrity(type) {
+    if (!session || session.mode !== 'mock' || session.status !== 'active') return false;
+    if (state.readOnly || state.finalizing || state.finalized || state.destroyed) return false;
+    const now = Date.now();
+    const last = state.lastIntegrityAt[type] || 0;
+    if (type === 'window-blur' || type === 'fullscreen-exit' || type === 'print') {
+      if (now - last < 700) return false;
+    }
+    state.lastIntegrityAt[type] = now;
+    let next;
+    try {
+      next = exam.recordViolation(session, type, readLogicalNow());
+    } catch (_) {
+      return false;
+    }
+    persistSession(next);
+    paintIntegrity();
+    const info = evaluateIntegrity(session.integrity);
+    const tail = info.status === 'disqualified'
+      ? 'Hasil akan didiskualifikasi dari peringkat.'
+      : info.status === 'flagged' ? 'Hasil akan ditandai.' : '';
+    announce(`${violationLabel(type)} dicatat (${info.points} poin). ${tail}`.trim());
+    return true;
   }
 
   function startTimer() {
@@ -441,6 +494,11 @@ export async function renderRun(root, ctx, attemptId) {
     try {
       const latest = session;
       const result = exam.summarizeAttempt(latest, Array.from(state.questionsById.values()), now);
+      // Stamp the local profile name so the local tryout ranking can show a name.
+      try {
+        const snap = await storage.readProgressSnapshot();
+        if (snap && snap.profile && typeof snap.profile.username === 'string') result.username = snap.profile.username;
+      } catch (_) {}
       await storage.finishSession(latest, result);
       state.finalized = true;
       state.finalizing = false;
@@ -1123,6 +1181,7 @@ export async function renderRun(root, ctx, attemptId) {
     }
     paintTimer();
     paintSaveIndicator();
+    paintIntegrity();
     if (state.readOnly) showReadOnlyBanner();
     renderQuestionPanel(false);
     buildNavPanel();
@@ -1285,6 +1344,113 @@ export async function renderRun(root, ctx, attemptId) {
   document.addEventListener('visibilitychange', onVisibility);
   window.addEventListener('focus', onFocus);
 
+  // ---- Integrity listeners (mock sessions only) -----------------------------
+  const activeMock = () => !!(session && session.mode === 'mock' && session.status === 'active' && !state.readOnly && !state.finalized && !state.destroyed);
+
+  fullscreenBtn.addEventListener('click', async () => {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else if (activeMock()) {
+        state.fullscreenEngaged = true;
+        await document.documentElement.requestFullscreen();
+      }
+    } catch (_) {
+      state.fullscreenEngaged = false;
+    }
+    paintIntegrity();
+  });
+
+  const onIntegrityVisibility = () => {
+    if (document.visibilityState === 'hidden' && activeMock()) {
+      // If fullscreen was requested, leaving the tab also leaves fullscreen; count one
+      // violation, not two for the same switch.
+      state.allowFullscreenExit = !!document.fullscreenElement;
+      recordIntegrity('tab-hidden');
+    }
+  };
+  document.addEventListener('visibilitychange', onIntegrityVisibility);
+
+  const onFullscreenChange = () => {
+    if (!document.fullscreenElement) {
+      if (state.allowFullscreenExit || document.visibilityState === 'hidden') {
+        // Tab switch already handles one violation; do not double-count.
+        state.allowFullscreenExit = false;
+      } else if (state.fullscreenEngaged && activeMock()) {
+        recordIntegrity('fullscreen-exit');
+      }
+      state.fullscreenEngaged = false;
+    }
+    paintIntegrity();
+  };
+  document.addEventListener('fullscreenchange', onFullscreenChange);
+
+  const onIntegrityBlur = () => {
+    if (activeMock() && document.visibilityState === 'visible' && !document.querySelector('dialog[open]')) {
+      if (!document.hasFocus || !document.hasFocus()) recordIntegrity('window-blur');
+    }
+  };
+  window.addEventListener('blur', onIntegrityBlur);
+
+  const onCopyCut = (event) => {
+    if (!activeMock()) return;
+    const target = event.target && event.target.closest ? event.target.closest('input, textarea') : null;
+    const tag = target ? target.tagName : '';
+    const selection = typeof window.getSelection === 'function' ? window.getSelection().toString() : '';
+    if (event.type === 'cut') {
+      event.preventDefault();
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return; // allow editing own numeric answer
+      if (selection.trim().length > 0) recordIntegrity('cut');
+      return;
+    }
+    if (selection.trim().length > 0 && !(tag === 'INPUT' || tag === 'TEXTAREA')) {
+      event.preventDefault();
+      recordIntegrity('copy');
+    }
+  };
+  document.addEventListener('copy', onCopyCut);
+  document.addEventListener('cut', onCopyCut);
+
+  const onPaste = (event) => {
+    if (!activeMock()) return;
+    const target = event.target && event.target.closest ? event.target.closest('input, textarea') : null;
+    const tag = target ? target.tagName : '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA') {
+      event.preventDefault();
+      recordIntegrity('paste');
+    }
+  };
+  document.addEventListener('paste', onPaste);
+
+  const onContextMenu = (event) => {
+    if (!activeMock()) return;
+    event.preventDefault();
+    recordIntegrity('context-menu');
+  };
+  document.addEventListener('contextmenu', onContextMenu);
+
+  const onKeydown = (event) => {
+    if (!activeMock()) return;
+    const key = String(event.key || '').toLowerCase();
+    const mod = event.ctrlKey || event.metaKey;
+    if (event.key === 'F12' || (mod && event.shiftKey && (key === 'j' || key === 'c' || key === 'i'))) {
+      event.preventDefault();
+      recordIntegrity('devtools-key');
+      return;
+    }
+    if (mod && (key === 'u' || key === 's')) {
+      event.preventDefault();
+      recordIntegrity('devtools-key');
+      return;
+    }
+    if (event.key === 'PrintScreen') recordIntegrity('print');
+  };
+  document.addEventListener('keydown', onKeydown);
+
+  const onBeforePrint = () => {
+    if (activeMock()) recordIntegrity('print');
+  };
+  window.addEventListener('beforeprint', onBeforePrint);
+
   function destroy() {
     state.destroyed = true;
     stopTimer();
@@ -1294,6 +1460,15 @@ export async function renderRun(root, ctx, attemptId) {
     }
     document.removeEventListener('visibilitychange', onVisibility);
     window.removeEventListener('focus', onFocus);
+    document.removeEventListener('visibilitychange', onIntegrityVisibility);
+    document.removeEventListener('fullscreenchange', onFullscreenChange);
+    window.removeEventListener('blur', onIntegrityBlur);
+    document.removeEventListener('copy', onCopyCut);
+    document.removeEventListener('cut', onCopyCut);
+    document.removeEventListener('paste', onPaste);
+    document.removeEventListener('contextmenu', onContextMenu);
+    document.removeEventListener('keydown', onKeydown);
+    window.removeEventListener('beforeprint', onBeforePrint);
     try {
       root.dispatchEvent(new CustomEvent('collage-view-destroy'));
     } catch (_) {}

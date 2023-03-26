@@ -50,22 +50,22 @@ function contrast(a, b) {
 // Exact approved paired light/dark palette tokens (see docs/CONTRACTS.md §8).
 const PALETTE = {
   light: {
-    bg: '#F3F0E7', surface: '#FFFDF7', 'surface-raised': '#FFFFFF', 'surface-inset': '#E9E6DA',
-    text: '#192B27', 'text-muted': '#53655D', border: '#7C867B', 'border-strong': '#52665A',
-    primary: '#006B5E', 'primary-hover': '#005448', 'on-primary': '#FFFFFF',
-    'primary-soft': '#D7F1E8', link: '#006357', focus: '#175CC7',
-    lime: '#D9ECA9', 'on-lime': '#253516', peach: '#F7DCC8', 'on-peach': '#50280C',
-    sky: '#D8E8F5', 'on-sky': '#173750', success: '#166647', 'success-soft': '#DDF3E8',
+    bg: '#F2F5FB', surface: '#FBFDFF', 'surface-raised': '#FFFFFF', 'surface-inset': '#E6ECF7',
+    text: '#132038', 'text-muted': '#4C5E7A', border: '#6E7F9A', 'border-strong': '#465B79',
+    primary: '#1D57B0', 'primary-hover': '#15418A', 'on-primary': '#FFFFFF',
+    'primary-soft': '#DBE7FF', link: '#15418A', focus: '#0A5FD8',
+    lime: '#FBE6B0', 'on-lime': '#463100', peach: '#F7DCC8', 'on-peach': '#50280C',
+    sky: '#D9E8F7', 'on-sky': '#173750', success: '#166647', 'success-soft': '#DDF3E8',
     warning: '#81520A', 'warning-soft': '#FFF0CA', danger: '#A52533', 'danger-soft': '#FDE8E8',
     'danger-fill': '#A52533',
   },
   dark: {
-    bg: '#111916', surface: '#17231F', 'surface-raised': '#1D2C26', 'surface-inset': '#24342D',
-    text: '#EEF3ED', 'text-muted': '#A8B9AF', border: '#71867A', 'border-strong': '#81968A',
-    primary: '#76E0C9', 'primary-hover': '#93ECDA', 'on-primary': '#062D26',
-    'primary-soft': '#153D35', link: '#85E6D1', focus: '#88C3FF',
-    lime: '#293820', 'on-lime': '#E1F0BE', peach: '#3C2B21', 'on-peach': '#FADFC9',
-    sky: '#203441', 'on-sky': '#D5E8F5', success: '#93DFB9', 'success-soft': '#183C2D',
+    bg: '#0B1322', surface: '#111C30', 'surface-raised': '#182640', 'surface-inset': '#1E2F4C',
+    text: '#EDF3FF', 'text-muted': '#A7B8D4', border: '#6B83A4', 'border-strong': '#8FA9CF',
+    primary: '#7CB4FF', 'primary-hover': '#A2C8FF', 'on-primary': '#041C3B',
+    'primary-soft': '#16325B', link: '#8EC0FF', focus: '#8DC4FF',
+    lime: '#3A2E16', 'on-lime': '#F8E2AC', peach: '#3C2B21', 'on-peach': '#FADFC9',
+    sky: '#1D364E', 'on-sky': '#D7E9FA', success: '#93DFB9', 'success-soft': '#183C2D',
     warning: '#F1CD84', 'warning-soft': '#403019', danger: '#FFB2B6', 'danger-soft': '#462328',
     'danger-fill': '#A82F3A',
   },
@@ -204,6 +204,17 @@ async function main() {
     assert.equal((await json('data/catalog.json')).exams[0].blueprintUrl, BP_PATH);
   });
 
+  await asyncCheck('geo parser: accepts country+name payload, rejects malformed input without throwing', async () => {
+    const geo = await import('../site/app/geo.js');
+    assert.deepEqual(geo.parseGeoPayload({ country: 'SG', name: 'Singapore' }), { countryCode: 'sg', countryName: 'Singapore' });
+    assert.deepEqual(geo.parseGeoPayload({ country: 'ID', name: '' }), { countryCode: 'id', countryName: 'ID' });
+    assert.equal(geo.parseGeoPayload(null), null);
+    assert.equal(geo.parseGeoPayload({ country: 'SGP', name: 'x' }), null);
+    assert.equal(geo.parseGeoPayload({ country: 'S1', name: 'x' }), null);
+    const loc = await geo.detectLocation({ timeoutMs: 1 }).catch(() => null);
+    assert.ok(loc === null || typeof loc.countryCode === 'string');
+  });
+
   await asyncCheck('web manifest is scoped to ./ and uses local icon', async () => {
     const manifest = await json('manifest.webmanifest');
     assert.equal(manifest.id, './');
@@ -215,14 +226,14 @@ async function main() {
 
   await asyncCheck('index.html uses strict CSP, no inline scripts/styles/handlers, local module entry', async () => {
     const html = await readFile(resolve(SITE, 'index.html'), 'utf8');
-    assert.ok(html.includes("default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"));
+    assert.ok(html.includes("default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' https://get.geojs.io; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"));
     assert.ok(html.includes('<meta name="referrer" content="no-referrer">'));
     assert.ok(html.includes('<script type="module" src="app/main.js"></script>'));
     assert.ok(!/\son[a-z]+\s*=/i.test(html), 'no inline event handlers');
     assert.ok(!/<script(?![^>]*\bsrc=)[^>]*>/i.test(html), 'no inline scripts');
     assert.ok(!/<style[\s>]/i.test(html), 'no inline style blocks');
     assert.ok(!/\sstyle\s*=/i.test(html), 'no inline style attributes');
-    assert.ok(!/https?:\/\//i.test(html), 'no remote resources in index.html');
+    assert.ok(!/https?:\/\//i.test(html.replace(/<meta http-equiv="Content-Security-Policy"[^>]*>/, '')), 'no remote resources in index.html');
   });
 
   // -------------------------------------------------------------------------
@@ -395,7 +406,7 @@ async function main() {
       'index.html', 'styles.css',
       'app/main.js', 'app/validate.js', 'app/content.js', 'app/exam.js', 'app/storage.js',
       'app/transfer.js', 'app/transfer-worker.js', 'app/study.js', 'app/runner.js', 'app/progress.js',
-      'app/register-sw.js', 'app/ui.js', 'app/figures.js', 'data/catalog.json', BP_PATH
+      'app/register-sw.js', 'app/ui.js', 'app/figures.js', 'app/geo.js', 'app/integrity.js', 'data/catalog.json', BP_PATH
     ];
     let raw = '';
     for (const f of shellFiles) raw += await readFile(resolve(SITE, f), 'utf8');
@@ -412,6 +423,43 @@ async function main() {
   function mockQuestions(pack) {
     return pack.questions;
   }
+
+  await asyncCheck('verified integrity: mock violation points, flag/disqualify, attempt summary integrity, validator rejects unknown types', async () => {
+    const integrity = await import('../site/app/integrity.js');
+    assert.deepEqual(integrity.evaluateIntegrity({ violations: [] }), { violations: [], points: 0, status: 'clean' });
+    const flagged = integrity.evaluateIntegrity({ violations: [{ type: 'tab-hidden', at: 1 }, { type: 'copy', at: 2 }, { type: 'window-blur', at: 3 }] });
+    assert.equal(flagged.points, 4);
+    assert.equal(flagged.status, 'flagged');
+    const dq = integrity.evaluateIntegrity({ violations: [{ type: 'devtools-key', at: 1 }, { type: 'tab-hidden', at: 2 }] });
+    assert.equal(dq.points, 5);
+    assert.equal(dq.status, 'disqualified');
+    assert.equal(integrity.hasTooFastAnswers({}, {}, []), false);
+    assert.equal(integrity.hasTooFastAnswers({ a: 100, b: 100, c: 100, d: 100, e: 100, f: 100, g: 100, h: 100, i: 800, j: 900 }, { a: 1, b: 1, c: 1, d: 1, e: 1, f: 1, g: 1, h: 1, i: 1, j: 1 }, ['a','b','c','d','e','f','g','h','i','j']), true);
+    assert.equal(integrity.hasTooFastAnswers({ a: 5000, b: 5000, c: 5000, d: 5000, e: 5000 }, { a: 1, b: 1, c: 1, d: 1, e: 1 }, ['a','b','c','d','e']), false);
+    const pack = await json('data/id/utbk-snbt/2027-r1/drills/pk.json');
+    const qs = pack.questions.slice(0, 2);
+    const practice = examMod.createSession({ blueprint: bp, packIds: ['drill-pk'], questionIds: qs.map((q) => q.id), mode: 'practice', now: 1000, id: 'int-practice', ownerTabId: 'tab-a' });
+    assert.equal(Object.prototype.hasOwnProperty.call(practice, 'integrity'), false);
+    assert.throws(() => examMod.recordViolation(practice, 'tab-hidden', 2000), /tryout|mock/i);
+    let mock = examMod.createSession({ blueprint: bp, packIds: ['mock-01'], questionIds: (await json('data/id/utbk-snbt/2027-r1/mock-01.json')).questions.map((q) => q.id), mode: 'mock', now: 1000, id: 'int-mock', ownerTabId: 'tab-a' });
+    assert.deepEqual(mock.integrity, { violations: [] });
+    const v1 = examMod.recordViolation(mock, 'tab-hidden', 2000);
+    assert.equal(v1.integrity.violations.length, 1);
+    assert.equal(v1.integrity.violations[0].type, 'tab-hidden');
+    assert.equal(v1.integrity.violations[0].at, 2000);
+    assert.throws(() => examMod.recordViolation(mock, 'nope', 2000), /Unknown integrity/i);
+    const mockQs = (await json('data/id/utbk-snbt/2027-r1/mock-01.json')).questions;
+    const mockResult = examMod.summarizeAttempt(v1, mockQs, 3000);
+    assert.equal(mockResult.integrity.status, 'flagged');
+    assert.equal(mockResult.integrity.points, 2);
+    validate.validateAttempt(mockResult);
+    const bad = JSON.parse(JSON.stringify(mockResult));
+    bad.integrity.violations.push({ type: 'made-up', at: 4 });
+    assert.throws(() => validate.validateAttempt(bad), /unknown type/i);
+  });
+
+
+
 
   await asyncCheck('grading: single correct/wrong/empty; complex all/one/incomplete; numeric; draft shapes preserved', async () => {
     const single = { type: 'single', options: [{ id: 'a', text: 'A' }, { id: 'b', text: 'B' }, { id: 'c', text: 'C' }, { id: 'd', text: 'D' }, { id: 'e', text: 'E' }], correctOptionId: 'b' };
@@ -650,7 +698,7 @@ async function main() {
       schemaVersion: 1,
       createdAt: now,
       profile: { username: 'pelajar_1' },
-      settings: { theme: 'dark', textSize: 'large', listView: 'list', selectedExamKey: 'id/utbk-snbt' },
+      settings: { theme: 'dark', textSize: 'large', listView: 'list', selectedExamKey: 'id/utbk-snbt', countryCode: '' },
       lessons: [{ id: lessonId, examKey: 'id/utbk-snbt', contentVersion: '2027-r1', completedAt: now - 1000 }],
       bookmarks: [{ id: questionId, kind: 'question', examKey: 'id/utbk-snbt', contentVersion: '2027-r1', createdAt: now - 500 }],
       attempts: [{
@@ -860,7 +908,7 @@ async function main() {
     const empty = await storageMod.readProgressSnapshot();
     validate.validateSnapshot(empty);
     assert.deepEqual(empty.profile, { username: 'pelajar' });
-    assert.deepEqual(empty.settings, { theme: 'light', textSize: 'normal', listView: 'cards', selectedExamKey: 'id/utbk-snbt' });
+    assert.deepEqual(empty.settings, { theme: 'light', textSize: 'normal', listView: 'cards', selectedExamKey: 'id/utbk-snbt', countryCode: '' });
     assert.equal(empty.session, null);
     assert.deepEqual(empty.lessons, []);
     assert.deepEqual(empty.attempts, []);

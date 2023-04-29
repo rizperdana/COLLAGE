@@ -104,5 +104,18 @@
       "title": "Sipers Peluncuran SNPMB Tahun 2027",
       "url": "https://files.snpmb.id/web2027/Sipers%20Peluncuran%20SNPMB%20Tahun%202027.pdf"
     }
-  ]
+  ],
+  "figure": {
+    "kind": "concept",
+    "title": "Hubungan bilangan",
+    "labels": [
+      "Bilangan"
+    ],
+    "items": [
+      "pecahan",
+      "desimal",
+      "persen"
+    ],
+    "caption": "Pecahan, desimal, dan persen adalah tiga cara menulis nilai yang sama."
+  }
 }

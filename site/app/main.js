@@ -6,9 +6,9 @@ import * as progress from './progress.js';
 import * as runner from './runner.js';
 import * as registerSw from './register-sw.js';
 import { createIcon } from './ui.js';
+import { DEFAULT_EXAM_KEY } from './validate.js';
 
 const STORAGE_UNAVAILABLE_TEXT = 'Penyimpanan perangkat tidak tersedia. Progres hanya bertahan selama tab ini terbuka.';
-const DEFAULT_EXAM_KEY = 'id/utbk-snbt';
 
 // ---------------------------------------------------------------------------
 // DOM helpers
@@ -342,7 +342,7 @@ function buildShell() {
   main.append(viewRootEl, statusRegionEl, storageBannerEl, updateBanner);
 
   const footer = el('footer', { className: 'footer' });
-  footer.append(el('p', { text: 'Hasil latihan — bukan skor resmi UTBK.' }));
+  footer.append(el('p', { text: 'Hasil latihan — bukan skor resmi ujian.' }));
   footer.append(el('p', { text: 'Progres lokal bukan vault terenkripsi.' }));
   main.append(footer);
 
@@ -401,6 +401,13 @@ function focusFirstHeading() {
     } catch (_) {
       // ignore: focus is best-effort
     }
+  }
+}
+
+function updateNavHrefs() {
+  const examKey = (snapshot && snapshot.settings && snapshot.settings.selectedExamKey) || DEFAULT_EXAM_KEY;
+  for (const link of document.querySelectorAll('.side-nav .nav-link[data-dest="tryout"], .bottom-nav .nav-link[data-dest="tryout"]')) {
+    link.setAttribute('href', '#/exam/' + examKey);
   }
 }
 
@@ -487,6 +494,7 @@ async function renderRoute() {
   // stops painting over the newer view.
   const host = el('div', { className: 'view-host' });
   viewRootEl.append(host);
+  updateNavHrefs();
   updateNavForRoute(route);
   updateTitleForRoute(route);
   let view = null;
@@ -651,7 +659,9 @@ async function bootstrap() {
   });
 
   if (typeof storage.onStorageChange === 'function') {
-    storage.onStorageChange(() => {
+    storage.onStorageChange(async () => {
+      try { snapshot = await storage.readProgressSnapshot(); } catch (_) {}
+      updateNavHrefs();
       scheduleRefresh();
     });
   }

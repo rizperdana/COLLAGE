@@ -101,5 +101,18 @@
       "title": "Sipers Peluncuran SNPMB Tahun 2027",
       "url": "https://files.snpmb.id/web2027/Sipers%20Peluncuran%20SNPMB%20Tahun%202027.pdf"
     }
-  ]
+  ],
+  "figure": {
+    "kind": "concept",
+    "title": "Ukuran geometri",
+    "labels": [
+      "Bangun datar"
+    ],
+    "items": [
+      "keliling",
+      "luas",
+      "sudut"
+    ],
+    "caption": "Kenali bangun, lalu pilih rumus keliling atau luas yang sesuai."
+  }
 }

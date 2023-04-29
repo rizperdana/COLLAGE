@@ -3122,7 +3122,7 @@ body {
 }
 .fg-label {
   font-family: var(--font-sans);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 650;
   fill: var(--text);
 }
@@ -3643,3 +3643,16 @@ body {
     transition: none !important;
   }
 }
+
+/* V6 — inline data figures, mind map, exam picker */
+.lesson-figure-inline { margin: 12px 0 16px; padding: 14px; }
+.lesson-figure-inline .fg-title,
+.mind-map-card .fg-title {
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+}
+.fg-points { margin: 8px 0 0; padding-left: 18px; font-size: 14px; line-height: 1.55; color: var(--text-muted); }
+.mind-map-card { margin: 12px 0 16px; padding: 14px; }
+.country-card[hidden] { display: none; }

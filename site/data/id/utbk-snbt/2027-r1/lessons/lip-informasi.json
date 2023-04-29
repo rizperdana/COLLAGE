@@ -104,5 +104,28 @@
       "title": "Sipers Peluncuran SNPMB Tahun 2027",
       "url": "https://files.snpmb.id/web2027/Sipers%20Peluncuran%20SNPMB%20Tahun%202027.pdf"
     }
-  ]
+  ],
+  "figure": {
+    "kind": "compare",
+    "title": "Fakta vs tafsiran",
+    "labels": [
+      "Fakta",
+      "Tafsiran"
+    ],
+    "rows": [
+      [
+        "tertulis di teks",
+        "kesimpulan penulis"
+      ],
+      [
+        "angka/laporan",
+        "opini atau dugaan"
+      ],
+      [
+        "bisa dicek",
+        "perlu bukti tambahan"
+      ]
+    ],
+    "caption": "Pisahkan informasi yang tertulis langsung dari penafsiran."
+  }
 }

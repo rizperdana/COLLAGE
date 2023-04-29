@@ -104,5 +104,19 @@
       "title": "Sipers Peluncuran SNPMB Tahun 2027",
       "url": "https://files.snpmb.id/web2027/Sipers%20Peluncuran%20SNPMB%20Tahun%202027.pdf"
     }
-  ]
+  ],
+  "figure": {
+    "kind": "concept",
+    "title": "Cek kredibilitas",
+    "labels": [
+      "Sumber"
+    ],
+    "items": [
+      "penulis",
+      "tujuan",
+      "bukti",
+      "tanggal"
+    ],
+    "caption": "Evaluasi sumber sebelum menerima klaim."
+  }
 }

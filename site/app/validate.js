@@ -246,6 +246,9 @@ function validateGenericResponse(questionId, response) {
 }
 
 
+const CATALOG_REGIONS = ['asia', 'central-asia', 'europe', 'americas', 'africa', 'middle-east', 'oceania'];
+const CATALOG_CONTENT_KINDS = ['curated', 'practice-preview'];
+
 const SEG_RE = /^[a-z0-9_][a-z0-9_-]*$/;
 
 export function validateCatalog(value) {
@@ -254,7 +257,7 @@ export function validateCatalog(value) {
   assertArray(value.exams, 'exams', { min: 1, max: 400 });
   const seen = new Set();
   for (const entry of value.exams) {
-    exactKeysOptional(entry, ['countryCode', 'countryName', 'examId', 'title', 'locale', 'contentVersion', 'blueprintUrl'], ['year', 'category', 'languages', 'updatedAt'], 'Catalog entry');
+    exactKeysOptional(entry, ['countryCode', 'countryName', 'examId', 'title', 'locale', 'contentVersion', 'blueprintUrl'], ['year', 'category', 'languages', 'updatedAt', 'region', 'contentKind'], 'Catalog entry');
     for (const key of ['countryCode', 'examId', 'contentVersion']) {
       if (typeof entry[key] !== 'string' || !SEG_RE.test(entry[key])) fail('Catalog ' + key + ' is invalid');
     }
@@ -268,6 +271,8 @@ export function validateCatalog(value) {
       assertArray(entry.languages, 'languages', { min: 1, max: 8 });
       for (const lang of entry.languages) str(lang, 'language', { max: 32 });
     }
+    if (entry.region !== undefined && !CATALOG_REGIONS.includes(entry.region)) fail('Catalog region is invalid');
+    if (entry.contentKind !== undefined && !CATALOG_CONTENT_KINDS.includes(entry.contentKind)) fail('Catalog contentKind is invalid');
     const derived = 'data/' + entry.countryCode + '/' + entry.examId + '/' + entry.contentVersion + '/blueprint.json';
     if (entry.blueprintUrl !== derived) fail('Catalog blueprintUrl must match the derived path');
     const examKey = entry.countryCode + '/' + entry.examId;

@@ -1,1 +1,1 @@
-{"examKey":"cn/gaokao","examId":"gaokao","title":"Gaokao","locale":"zh-CN","contentVersion":"2027-r1","year":2027,"category":"National college entrance","languages":["zh","en"],"updatedAt":"2026-12-26","blueprintUrl":"data/cn/gaokao/2027-r1/blueprint.json"}
+{"examKey":"cn/gaokao","examId":"gaokao","title":"Gaokao","locale":"zh-CN","contentVersion":"2027-r1","year":2027,"category":"National college entrance","languages":["zh","en"],"updatedAt":"2026-12-26","region":"asia","contentKind":"practice-preview","blueprintUrl":"data/cn/gaokao/2027-r1/blueprint.json"}

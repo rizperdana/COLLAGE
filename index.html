@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>COLLAGE: Global College Entrance Mastery Hub</title>
+  <meta name="description" content="Worldwide college entrance preparation hub covering SAT, UTBK-SNBT, JEE, Gaokao, A-Levels, Suneung, EJU, Abitur/TestAS, IB, IELTS and 60+ national exams with deep study guides and CBT practice." />
+  <meta name="theme-color" content="#090c12" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar">
+      <div class="brand-header">
+        <div class="brand-mark">C</div>
+        <div>
+          <div class="brand-title">COLLAGE</div>
+          <div class="brand-sub">Global Entrance Atlas</div>
+        </div>
+      </div>
+
+      <div class="nav-section-label">Workspace</div>
+      <nav class="nav-list" aria-label="Main Navigation">
+        <button class="nav-btn active" data-nav="atlas">
+          <span class="nav-icon">🌐</span>
+          <span>Exam Atlas</span>
+          <span class="nav-badge" id="badge-atlas">0</span>
+        </button>
+        <button class="nav-btn" data-nav="study">
+          <span class="nav-icon">📘</span>
+          <span>Deep Study</span>
+          <span class="nav-badge" id="badge-study">0</span>
+        </button>
+        <button class="nav-btn" data-nav="practice">
+          <span class="nav-icon">⚡</span>
+          <span>CBT Practice</span>
+          <span class="nav-badge" id="badge-practice">0</span>
+        </button>
+        <button class="nav-btn" data-nav="vault">
+          <span class="nav-icon">🃏</span>
+          <span>Formula Vault</span>
+          <span class="nav-badge" id="badge-vault">0</span>
+        </button>
+        <button class="nav-btn" data-nav="planner">
+          <span class="nav-icon">📈</span>
+          <span>Study Planner</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="mini-progress-card">
+          <div class="mini-progress-top">
+            <span style="font-weight:700;">Curriculum Mastery</span>
+            <span class="mono" id="sidebar-progress-pct" style="color:var(--accent-primary);">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="sidebar-progress-fill" style="width:0%;"></div>
+          </div>
+        </div>
+        <div style="font-size:11.5px; color:var(--text-muted); padding:0 4px;">
+          Press <span class="mono">/</span> to search • <span class="mono">T</span> for theme
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="search" id="global-search-input" placeholder="Search exams, countries, formulas, or topics..." aria-label="Search" />
+          <span class="kbd-hint">/</span>
+        </div>
+
+        <div class="topbar-actions">
+          <label class="target-exam-pill" title="Active target entrance exam">
+            <span>Target:</span>
+            <select id="global-target-select" aria-label="Target Exam"></select>
+          </label>
+          <button class="icon-btn" id="theme-toggle-btn" title="Toggle Light/Dark Theme (T)" aria-label="Toggle Theme">☀️</button>
+        </div>
+      </header>
+
+      <main class="view-container" id="view-root"></main>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-nav" aria-label="Mobile Navigation">
+    <button class="mobile-nav-btn active" data-nav="atlas"><span class="icon">🌐</span><span>Atlas</span></button>
+    <button class="mobile-nav-btn" data-nav="study"><span class="icon">📘</span><span>Study</span></button>
+    <button class="mobile-nav-btn" data-nav="practice"><span class="icon">⚡</span><span>CBT</span></button>
+    <button class="mobile-nav-btn" data-nav="vault"><span class="icon">🃏</span><span>Vault</span></button>
+    <button class="mobile-nav-btn" data-nav="planner"><span class="icon">📈</span><span>Plan</span></button>
+  </nav>
+
+  <!-- Global Exam Blueprint Modal -->
+  <div class="modal-backdrop" id="global-modal" role="dialog" aria-modal="true">
+    <div class="modal-panel" id="global-modal-body"></div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

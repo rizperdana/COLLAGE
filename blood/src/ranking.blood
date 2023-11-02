@@ -1,0 +1,57 @@
+// National Percentile & Rank Tier Engine in Blood
+
+namespace collage_engine
+
+@export("compute_national_percentile")
+pub fn compute_national_percentile(accuracy: u64, avg_sec_per_q: u64, streak_days: u64) -> u64 {
+    let acc = if accuracy > 100 { 100 } else { accuracy }
+    let speed_bonus = if avg_sec_per_q <= 45 {
+        12
+    } else if avg_sec_per_q <= 75 {
+        6
+    } else {
+        0
+    }
+    let streak_bonus = if streak_days > 10 { 10 } else { streak_days }
+    let raw = (acc * 85) / 100 + speed_bonus + (streak_bonus / 2)
+    if raw < 1 {
+        1
+    } else if raw > 99 {
+        99
+    } else {
+        raw
+    }
+}
+
+// 0=Perunggu, 1=Perak, 2=Emas, 3=Berlian, 4=Grandmaster
+@export("rank_tier_code")
+pub fn rank_tier_code(total_xp: u64) -> u64 {
+    if total_xp >= 2500 {
+        4
+    } else if total_xp >= 1200 {
+        3
+    } else if total_xp >= 600 {
+        2
+    } else if total_xp >= 250 {
+        1
+    } else {
+        0
+    }
+}
+
+test "percentile bounds" (seed: u64, mut random: std.Tape) {
+    let acc = random.pick(120)
+    let sec = 1 + random.pick(180)
+    let streak = random.pick(50)
+    let p = compute_national_percentile(acc, sec, streak)
+    assert p >= 1 && p <= 99
+}
+
+test "rank tiers map thresholds" {
+    assert rank_tier_code(0) == 0
+    assert rank_tier_code(249) == 0
+    assert rank_tier_code(250) == 1
+    assert rank_tier_code(600) == 2
+    assert rank_tier_code(1200) == 3
+    assert rank_tier_code(2500) == 4
+}

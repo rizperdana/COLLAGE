@@ -1,0 +1,20 @@
+{
+  "name": "COLLAGE — Platform Persiapan UTBK, CPNS, Kedinasan, SMA & SMP",
+  "short_name": "COLLAGE",
+  "description": "Latihan UTBK-SNBT, CPNS SKD, Sekolah Kedinasan, Masuk SMA & SMP dengan CBT, EduReels, dan Blood WASM.",
+  "lang": "id",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#080b11",
+  "theme_color": "#c6f649",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

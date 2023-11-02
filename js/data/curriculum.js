@@ -1,9 +1,7 @@
-// Merged COLLAGE data — curriculum
-// Schema: docs/CONTENT_SCHEMA.json. Original practice content; verify official exam rules with each exam board.
-
 export const CURRICULUM = [
   {
     "id": "algebra-functions",
+    "track": "utbk",
     "pillar": "Quantitative Mastery",
     "title": "Functions, Quadratics & Algebraic Transformation",
     "level": "Foundation → Advanced",
@@ -89,6 +87,7 @@ export const CURRICULUM = [
   },
   {
     "id": "calculus-intuition",
+    "track": "utbk",
     "pillar": "Quantitative Mastery",
     "title": "Calculus Intuition: Limits, Derivatives & Optimization",
     "level": "Intermediate → Olympiad",
@@ -173,6 +172,7 @@ export const CURRICULUM = [
   },
   {
     "id": "probability-combinatorics",
+    "track": "utbk",
     "pillar": "Quantitative Mastery",
     "title": "Counting, Probability & Conditional Bayes Thinking",
     "level": "Intermediate → Advanced",
@@ -257,6 +257,7 @@ export const CURRICULUM = [
   },
   {
     "id": "formal-logic",
+    "track": "utbk",
     "pillar": "Reasoning & Critical Thinking",
     "title": "Formal Logic, Syllogisms & Deductive Reasoning",
     "level": "Foundation → Advanced",
@@ -340,6 +341,7 @@ export const CURRICULUM = [
   },
   {
     "id": "critical-reading",
+    "track": "utbk",
     "pillar": "Reasoning & Critical Thinking",
     "title": "Critical Reading & Evidence-Based Inference",
     "level": "Foundation → Advanced",
@@ -423,6 +425,7 @@ export const CURRICULUM = [
   },
   {
     "id": "data-interpretation",
+    "track": "utbk",
     "pillar": "Quantitative Mastery",
     "title": "Data Interpretation, Charts & Quantitative Comparison",
     "level": "Foundation → Intermediate",
@@ -507,6 +510,7 @@ export const CURRICULUM = [
   },
   {
     "id": "classical-mechanics",
+    "track": "utbk",
     "pillar": "Scientific Inquiry",
     "title": "Classical Mechanics: Free-Body & Energy Frameworks",
     "level": "Intermediate → Olympiad",
@@ -591,6 +595,7 @@ export const CURRICULUM = [
   },
   {
     "id": "academic-essay",
+    "track": "utbk",
     "pillar": "Writing & Expression",
     "title": "Academic Essay Architecture & Persuasive Argumentation",
     "level": "Foundation → Advanced",
@@ -675,6 +680,7 @@ export const CURRICULUM = [
   },
   {
     "id": "utbk-pu-induktif",
+    "track": "utbk",
     "pillar": "Reasoning & Critical Thinking",
     "title": "Penalaran Induktif: Pola, Generalisasi, dan Kausalitas",
     "level": "UTBK-SNBT 2027",
@@ -750,6 +756,7 @@ export const CURRICULUM = [
   },
   {
     "id": "utbk-pu-deduktif",
+    "track": "utbk",
     "pillar": "Reasoning & Critical Thinking",
     "title": "Penalaran Deduktif: Premis, Kondisional, dan Kesimpulan",
     "level": "UTBK-SNBT 2027",
@@ -825,6 +832,7 @@ export const CURRICULUM = [
   },
   {
     "id": "utbk-pu-kuantitatif",
+    "track": "utbk",
     "pillar": "Reasoning & Critical Thinking",
     "title": "Penalaran Kuantitatif: Hubungan Bilangan",
     "level": "UTBK-SNBT 2027",
@@ -900,6 +908,7 @@ export const CURRICULUM = [
   },
   {
     "id": "utbk-ppu-makna",
+    "track": "utbk",
     "pillar": "Language & Reading",
     "title": "Makna Kata dalam Konteks",
     "level": "UTBK-SNBT 2027",
@@ -961,6 +970,7 @@ export const CURRICULUM = [
   },
   {
     "id": "utbk-ppu-hubungan",
+    "track": "utbk",
     "pillar": "Language & Reading",
     "title": "Hubungan Antar-Kalimat dan Paragraf",
     "level": "UTBK-SNBT 2027",
@@ -1026,6 +1036,7 @@ export const CURRICULUM = [
   },
   {
     "id": "utbk-ppu-simpulan",
+    "track": "utbk",
     "pillar": "Language & Reading",
     "title": "Simpulan yang Didukung Bacaan",
     "level": "UTBK-SNBT 2027",
@@ -1091,6 +1102,7 @@ export const CURRICULUM = [
   },
   {
     "id": "utbk-pbm-gagasan",
+    "track": "utbk",
     "pillar": "Language & Reading",
     "title": "Gagasan Utama, Simpulan, dan Kalimat Penjelas",
     "level": "UTBK-SNBT 2027",
@@ -1156,6 +1168,7 @@ export const CURRICULUM = [
   },
   {
     "id": "utbk-pbm-susunan",
+    "track": "utbk",
     "pillar": "Language & Reading",
     "title": "Susunan Kalimat, Kohesi, dan Kalimat Efektif",
     "level": "UTBK-SNBT 2027",
@@ -1221,6 +1234,7 @@ export const CURRICULUM = [
   },
   {
     "id": "utbk-pbm-sunting",
+    "track": "utbk",
     "pillar": "Language & Reading",
     "title": "Ejaan, Diksi, dan Penyuntingan Kalimat",
     "level": "UTBK-SNBT 2027",
@@ -1286,6 +1300,7 @@ export const CURRICULUM = [
   },
   {
     "id": "utbk-pk-bilangan",
+    "track": "utbk",
     "pillar": "Quantitative Mastery",
     "title": "Bilangan: Aritmetika, Rasio, dan Persen",
     "level": "UTBK-SNBT 2027",
@@ -1361,6 +1376,7 @@ export const CURRICULUM = [
   },
   {
     "id": "utbk-pk-aljabar",
+    "track": "utbk",
     "pillar": "Quantitative Mastery",
     "title": "Aljabar: Persamaan, Fungsi, dan Sistem Persamaan",
     "level": "UTBK-SNBT 2027",
@@ -1436,6 +1452,7 @@ export const CURRICULUM = [
   },
   {
     "id": "utbk-pk-geometri",
+    "track": "utbk",
     "pillar": "Quantitative Mastery",
     "title": "Geometri: Keliling, Luas, dan Sifat Bangun",
     "level": "UTBK-SNBT 2027",
@@ -1510,6 +1527,7 @@ export const CURRICULUM = [
   },
   {
     "id": "utbk-pk-data",
+    "track": "utbk",
     "pillar": "Quantitative Mastery",
     "title": "Statistika dan Probabilitas",
     "level": "UTBK-SNBT 2027",
@@ -1585,6 +1603,7 @@ export const CURRICULUM = [
   },
   {
     "id": "utbk-lip-informasi",
+    "track": "utbk",
     "pillar": "Scientific Inquiry",
     "title": "Membaca Bukti dalam Teks Sains",
     "level": "UTBK-SNBT 2027",
@@ -1650,6 +1669,7 @@ export const CURRICULUM = [
   },
   {
     "id": "utbk-lip-inferensi",
+    "track": "utbk",
     "pillar": "Scientific Inquiry",
     "title": "Inferensi dalam Teks Sosial-Humaniora",
     "level": "UTBK-SNBT 2027",
@@ -1715,6 +1735,7 @@ export const CURRICULUM = [
   },
   {
     "id": "utbk-lip-evaluasi",
+    "track": "utbk",
     "pillar": "Scientific Inquiry",
     "title": "Evaluasi Kredibilitas, Argumen, dan Refleksi",
     "level": "UTBK-SNBT 2027",
@@ -1780,6 +1801,7 @@ export const CURRICULUM = [
   },
   {
     "id": "utbk-lbe-main-idea",
+    "track": "utbk",
     "pillar": "Language & Reading",
     "title": "Main Idea and Text Structure",
     "level": "UTBK-SNBT 2027",
@@ -1841,6 +1863,7 @@ export const CURRICULUM = [
   },
   {
     "id": "utbk-lbe-inference",
+    "track": "utbk",
     "pillar": "Language & Reading",
     "title": "Inference and Context Vocabulary",
     "level": "UTBK-SNBT 2027",
@@ -1906,6 +1929,7 @@ export const CURRICULUM = [
   },
   {
     "id": "utbk-lbe-evidence",
+    "track": "utbk",
     "pillar": "Language & Reading",
     "title": "Evidence, Author's Purpose, and Argument",
     "level": "UTBK-SNBT 2027",
@@ -1971,6 +1995,7 @@ export const CURRICULUM = [
   },
   {
     "id": "utbk-pm-model",
+    "track": "utbk",
     "pillar": "Quantitative Mastery",
     "title": "Memodelkan Situasi Nyata",
     "level": "UTBK-SNBT 2027",
@@ -2045,6 +2070,7 @@ export const CURRICULUM = [
   },
   {
     "id": "utbk-pm-terapkan",
+    "track": "utbk",
     "pillar": "Quantitative Mastery",
     "title": "Menerapkan Proporsi, Aljabar, Geometri, dan Data",
     "level": "UTBK-SNBT 2027",
@@ -2119,6 +2145,7 @@ export const CURRICULUM = [
   },
   {
     "id": "utbk-pm-evaluasi",
+    "track": "utbk",
     "pillar": "Quantitative Mastery",
     "title": "Menafsirkan Satuan, Hasil, dan Keputusan",
     "level": "UTBK-SNBT 2027",
@@ -2190,6 +2217,1056 @@ export const CURRICULUM = [
       ],
       "correctIndex": 3,
       "explanation": "Langkah 1: 0,75 × 100 = 75. Langkah 2: hasilnya 75. Hasilnya 75."
+    }
+  },
+  {
+    "id": "utbk-logika",
+    "track": "utbk",
+    "pillar": "UTBK-SNBT • Penalaran Umum",
+    "title": "Logika Deduktif, Silogisme & Kontraposisi Anti-Jebakan",
+    "level": "Wajib Kuasai",
+    "readTime": "16 menit",
+    "exams": [
+      "UTBK-SNBT",
+      "CPNS TIU",
+      "Sekolah Kedinasan"
+    ],
+    "summary": "Ubah kalimat bahasa Indonesia yang berbelit-belit menjadi panah logika formal agar 100% kebal dari jebakan opsi pengecoh di UTBK & TIU.",
+    "mentalModel": "Otak manusia sering tertipu kalimat logika yang terdengar masuk akal di dunia nyata padahal secara premis TIDAK SAH. Ubah setiap kalimat syarat menjadi panah P → Q. Hanya ada SATU kesimpulan balik yang selalu sah: balik dan negasikan keduanya (~Q → ~P).",
+    "howToSteps": [
+      {
+        "title": "Terjemahkan Kata Kunci ke Panah (→)",
+        "body": "'Jika A maka B', 'Semua A adalah B', 'Setiap A pasti B' semuanya berarti A → B. 'A hanya jika B' juga berarti A → B."
+      },
+      {
+        "title": "Gunakan Silogisme Berantai",
+        "body": "Dari P → Q dan Q → R, rangkai menjadi P → R. Jika diketahui ~R, maka otomatis ~P."
+      },
+      {
+        "title": "Ingat Hukum Negasi Kuantor",
+        "body": "Ingkaran dari 'Semua siswa lulus' adalah 'Ada (sebagian) siswa yang tidak lulus', BUKAN 'Tidak ada siswa yang lulus'."
+      },
+      {
+        "title": "Cek Jebakan Konvers & Invers",
+        "body": "Dari P → Q, jangan pernah menyimpulkan Q → P atau ~P → ~Q!"
+      }
+    ],
+    "formulas": [
+      {
+        "name": "Kontraposisi (SAH)",
+        "expr": "(P → Q)  ≡  (~Q → ~P)",
+        "note": "Balik posisi DAN negasikan keduanya"
+      },
+      {
+        "name": "Modus Ponens & Tollens",
+        "expr": "P→Q, P ⊢ Q  |  P→Q, ~Q ⊢ ~P",
+        "note": "Dua mesin penarikan kesimpulan utama"
+      },
+      {
+        "name": "Hukum De Morgan",
+        "expr": "~(P ∧ Q) ≡ ~P ∨ ~Q",
+        "note": "Negasi 'DAN' berubah jadi 'ATAU'"
+      },
+      {
+        "name": "Negasi Implikasi",
+        "expr": "~(P → Q)  ≡  P ∧ ~Q",
+        "note": "P terjadi TETAPI Q tidak terjadi"
+      }
+    ],
+    "workedExample": {
+      "problem": "Premis 1: Jika siswa rutin tryout, skor UTBK meningkat. Premis 2: Jika skor UTBK meningkat, peluang lolos PTN besar. Fakta: Peluang Andi lolos PTN tidak besar. Simpulan sah?",
+      "steps": [
+        "Simbolkan: Rutin (R) → SkorNaik (S) → PeluangBesar (P).",
+        "Rangkai menjadi R → P, lalu ambil kontraposisi: ~P → ~R.",
+        "Karena fakta = ~P, maka sah disimpulkan ~R (Andi tidak rutin tryout)."
+      ],
+      "trap": "Jangan pilih 'Andi pasti tidak lolos PTN' karena premis hanya membahas 'peluang besar'.",
+      "answer": "Andi tidak rutin tryout."
+    },
+    "proTips": [
+      "Kata 'Sebagian' dalam logika formal berarti 'minimal satu (bisa saja semua)'.",
+      "Jangan masukkan pengetahuan umum di luar premis saat menjawab silogisme murni."
+    ],
+    "quickCheck": {
+      "question": "Premis: 'Semua peserta STAN wajib ikut SKD, dan sebagian peserta SKD berasal dari luar Jawa.' Simpulan yang PASTI benar adalah...",
+      "options": [
+        "Semua peserta dari luar Jawa mendaftar STAN",
+        "Sebagian peserta STAN berasal dari luar Jawa",
+        "Jika seseorang tidak mengikuti SKD, maka ia bukan peserta STAN",
+        "Tidak ada peserta STAN yang berasal dari Jawa"
+      ],
+      "correctIndex": 2,
+      "explanation": "STAN → SKD memiliki kontraposisi sah: ~SKD → ~STAN."
+    }
+  },
+  {
+    "id": "utbk-kuantitatif",
+    "track": "utbk",
+    "pillar": "UTBK-SNBT • Pengetahuan Kuantitatif",
+    "title": "Fungsi Kuadrat, Kecukupan Data & Aritmatika Cepat",
+    "level": "Menengah → HOTS",
+    "readTime": "18 menit",
+    "exams": [
+      "UTBK-SNBT",
+      "Sekolah Kedinasan (STIS/STAN)",
+      "SMA Unggulan"
+    ],
+    "summary": "Bedah tuntas rumus Vieta, diskriminan, fungsi komposisi, serta algoritma jitu menaklukkan soal Kecukupan Data (Pernyataan 1 & 2).",
+    "mentalModel": "Saat menghadapi soal Kecukupan Data, kamu TIDAK wajib menghitung nilai akhir sampai tuntas—cukup pastikan apakah jawabannya TUNGGAL (unik) atau memiliki lebih dari satu kemungkinan.",
+    "howToSteps": [
+      {
+        "title": "Diskriminan untuk Titik Singgung",
+        "body": "Garis menyinggung parabola = tepat 1 solusi → samakan y₁ = y₂ lalu pasang Δ = b² - 4ac = 0."
+      },
+      {
+        "title": "Rumus Vieta Tanpa Mencari Akar",
+        "body": "Ubah x₁² + x₂² menjadi (x₁ + x₂)² - 2x₁x₂ menggunakan x₁+x₂ = -b/a dan x₁·x₂ = c/a."
+      },
+      {
+        "title": "Algoritma Uji Kecukupan Data",
+        "body": "Uji Pernyataan (1) sendirian dulu, lalu Pernyataan (2) sendirian. Gabungkan keduanya hanya jika masing-masing gagal sendirian."
+      },
+      {
+        "title": "Uji Bilangan Ekstrem pada P vs Q",
+        "body": "Uji x = 0, x = -1, dan pecahan x = 1/2 sebelum menyimpulkan P > Q atau Q > P."
+      }
+    ],
+    "formulas": [
+      {
+        "name": "Rumus Vieta Kuadrat",
+        "expr": "x₁ + x₂ = -b/a  |  x₁·x₂ = c/a",
+        "note": "Untuk ax² + bx + c = 0"
+      },
+      {
+        "name": "Jumlah Kuadrat Akar",
+        "expr": "x₁² + x₂² = (x₁ + x₂)² - 2x₁x₂",
+        "note": "Hemat 2 menit dibanding rumus ABC"
+      },
+      {
+        "name": "Persen Beruntun",
+        "expr": "Akhir = Awal × (1 + r₁)(1 + r₂)",
+        "note": "Naik 25% lalu diskon 20% = 1,25×0,8 = 1,00"
+      },
+      {
+        "name": "Sumbu Simetri Parabola",
+        "expr": "x_puncak = -b / (2a) = (x₁ + x₂)/2",
+        "note": "Titik tengah dua titik setinggi y sama"
+      }
+    ],
+    "workedExample": {
+      "problem": "Apakah bilangan bulat n habis dibagi 6? (1) n habis dibagi 3. (2) n² adalah bilangan genap.",
+      "steps": [
+        "Syarat habis dibagi 6 = habis dibagi 2 DAN habis dibagi 3.",
+        "(1) saja: n=3 (Tidak), n=6 (Ya) → Tidak cukup.",
+        "(2) saja: n bulat & n² genap ⇒ n genap. Uji n=2 (Tidak), n=6 (Ya) → Tidak cukup.",
+        "Gabungan (1)+(2): n kelipatan 3 DAN genap ⇒ PASTI kelipatan 6. Cukup bersama-sama!"
+      ],
+      "trap": "Kunci kata 'bilangan bulat' menggugurkan √2 pada pernyataan (2).",
+      "answer": "DUA pernyataan BERSAMA-SAMA cukup, SATU pernyataan saja tidak cukup."
+    },
+    "proTips": [
+      "Untuk soal rata-rata gabungan, selisih rata-rata berbanding terbalik dengan jumlah orang tiap kelompok."
+    ],
+    "quickCheck": {
+      "question": "Jika x₁ dan x₂ adalah akar dari 2x² - 10x + 6 = 0, berapakah nilai x₁² + x₂²?",
+      "options": [
+        "19",
+        "22",
+        "25",
+        "31"
+      ],
+      "correctIndex": 0,
+      "explanation": "x₁+x₂ = 5 dan x₁·x₂ = 3. Maka x₁² + x₂² = 5² - 2(3) = 25 - 6 = 19."
+    }
+  },
+  {
+    "id": "utbk-literasi",
+    "track": "utbk",
+    "pillar": "Literasi & Bacaan (UTBK / SMA / SMP)",
+    "title": "Bedah Teks Cepat: Ide Pokok, Inferensi & Kalimat Efektif",
+    "level": "Lintas Jenjang",
+    "readTime": "14 menit",
+    "exams": [
+      "UTBK-SNBT",
+      "Masuk SMA",
+      "Masuk SMP",
+      "CPNS TWK"
+    ],
+    "summary": "Teknik membaca taktis tanpa kehabisan waktu untuk menaklukkan paragraf panjang Literasi B. Indonesia, B. Inggris, dan EYD V.",
+    "mentalModel": "Baca PERTANYAANNYA dulu agar otak menyalakan radar kata kunci, lalu pindai kalimat pertama, terakhir, dan kalimat setelah konjungsi pertentangan ('Namun', 'Akan tetapi', 'However', 'Yet').",
+    "howToSteps": [
+      {
+        "title": "Baca Pertanyaan Sebelum Teks",
+        "body": "Kenali targetnya: Ide Pokok, Simpulan Tersirat, Makna Kata, atau Kalimat Tidak Efektif."
+      },
+      {
+        "title": "Tangkap Konjungsi Pivot",
+        "body": "Teks akademik sering membuka dengan pendapat lama lalu berbalik di kata 'Namun/Yet/However'. Di sanalah tesis penulis berada."
+      },
+      {
+        "title": "Eliminasi Opsi Ekstrem",
+        "body": "Coret pilihan yang memakai kata mutlak ('selalu', 'satu-satunya', 'pasti seluruhnya') tanpa bukti teks."
+      },
+      {
+        "title": "Cek Struktur S-P (EYD V)",
+        "body": "Kalimat yang diawali preposisi ('Dalam rapat ini membahas...') kehilangan Subjek!"
+      }
+    ],
+    "formulas": [
+      {
+        "name": "Syarat Kalimat Efektif",
+        "expr": "Minimal S + P jelas, hemat kata, sejajar",
+        "note": "Hindari 'agar supaya', 'para siswa-siswa'"
+      },
+      {
+        "name": "Penulisan 'di' (EYD V)",
+        "expr": "di + tempat (pisah) | di + kata kerja (gabung)",
+        "note": "di rumah (pisah) vs ditulis (gabung)"
+      },
+      {
+        "name": "Inferensi Aman",
+        "expr": "Didukung bukti teks, bukan asumsi pribadi",
+        "note": "Pilih bahasa terukur: 'menunjukkan', 'cenderung'"
+      }
+    ],
+    "workedExample": {
+      "problem": "Perbaiki kalimat tidak efektif: 'Dalam rapat koordinasi tersebut membahas strategi penanganan banjir.'",
+      "steps": [
+        "'Dalam rapat koordinasi tersebut' adalah Keterangan (ada preposisi 'Dalam'), sehingga kalimat tidak punya Subjek.",
+        "Perbaikan: hapus 'Dalam' → 'Rapat koordinasi tersebut membahas strategi penanganan banjir.'"
+      ],
+      "trap": "Kalimat ini terasa wajar secara lisan, padahal salah secara tata bahasa baku.",
+      "answer": "Hapus kata depan 'Dalam' di awal kalimat."
+    },
+    "proTips": [
+      "Di Literasi B. Inggris, cari rujukan kata ganti (it/they/these) tepat 1 kalimat sebelumnya."
+    ],
+    "quickCheck": {
+      "question": "Manakah penulisan kata baku & preposisi yang TEPAT sesuai EYD V?",
+      "options": [
+        "Aktifitas belajar dirumah perlu di tingkatkan",
+        "Aktivitas belajar di rumah perlu ditingkatkan",
+        "Aktivitas belajar dirumah perlu ditingkatkan",
+        "Aktifitas belajar di rumah perlu di tingkatkan"
+      ],
+      "correctIndex": 1,
+      "explanation": "Baku: 'aktivitas', 'di rumah' dipisah (tempat), dan 'ditingkatkan' digabung (imbuhan pasif)."
+    }
+  },
+  {
+    "id": "cpns-twk",
+    "track": "cpns",
+    "pillar": "CPNS & Sekolah Kedinasan • TWK",
+    "title": "TWK HOTS: Pilar Negara, Integritas & Bela Negara",
+    "level": "Passing Grade ≥ 65",
+    "readTime": "17 menit",
+    "exams": [
+      "CPNS SKD",
+      "PKN STAN",
+      "STIS",
+      "IPDN",
+      "STIN"
+    ],
+    "summary": "Pahami perbedaan tajam Nasionalisme vs Patriotisme vs Bela Negara, pengamalan 5 Sila Pancasila, serta wewenang lembaga negara UUD 1945.",
+    "mentalModel": "TWK modern menyajikan studi kasus ASN/warga negara. Bedakan 3 inti: Nasionalisme (cinta identitas/persatuan bangsa), Bela Negara (aksi nyata mempertahankan kedaulatan & profesi), Integritas (jujur, anti-suap, konsisten ucapan & tindakan).",
+    "howToSteps": [
+      {
+        "title": "Peta 5 Sila pada Kasus Nyata",
+        "body": "Sila 1: toleransi; Sila 2: kemanusiaan/HAM; Sila 3: persatuan di atas golongan; Sila 4: musyawarah mufakat; Sila 5: keadilan distribusi hak-kewajiban."
+      },
+      {
+        "title": "Pasal Kunci UUD 1945",
+        "body": "Pasal 27(3) Bela Negara, 28A–28J HAM, 29 Agama, 30 Hankam, 31 Pendidikan, 33 Ekonomi, 34 Fakir Miskin."
+      },
+      {
+        "title": "Bedakan Integritas vs Profesionalisme",
+        "body": "Menolak gratifikasi = Integritas. Menyelesaikan target sesuai SOP = Profesionalisme."
+      },
+      {
+        "title": "Uji Materi Lembaga Peradilan",
+        "body": "MK menguji UU terhadap UUD 1945; MA menguji peraturan di bawah UU (PP/Perpres/Perda) terhadap UU."
+      }
+    ],
+    "formulas": [
+      {
+        "name": "Passing Grade TWK 2026",
+        "expr": "Minimal 65 / 150 (≥ 13 benar dari 30 soal)",
+        "note": "Target aman bersaing: ≥ 100"
+      },
+      {
+        "name": "Judicial Review",
+        "expr": "UU vs UUD → MK  |  PP/Perda vs UU → MA",
+        "note": "Langganan soal TWK Pilar Negara"
+      },
+      {
+        "name": "4 Pilar Kebangsaan",
+        "expr": "Pancasila, UUD 1945, NKRI, Bhinneka Tunggal Ika",
+        "note": "Pembukaan UUD 1945 tidak pernah diamandemen"
+      }
+    ],
+    "workedExample": {
+      "problem": "Pejabat pengadaan menolak komisi vendor pemenang tender meski lelang sudah transparan. Nilai apa yang paling menonjol?",
+      "steps": [
+        "Menolak gratifikasi dan menjaga netralitas moral jabatan adalah inti nilai Integritas."
+      ],
+      "trap": "Jangan tertukar dengan Keadilan Sosial atau Nasionalisme.",
+      "answer": "Integritas"
+    },
+    "proTips": [
+      "Amandemen UUD 1945 terjadi 4 kali (1999, 2000, 2001, 2002)."
+    ],
+    "quickCheck": {
+      "question": "Lembaga yang berwenang memutus sengketa hasil Pemilu dan menguji UU terhadap UUD 1945 adalah...",
+      "options": [
+        "Mahkamah Agung (MA)",
+        "Mahkamah Konstitusi (MK)",
+        "Komisi Yudisial (KY)",
+        "DPR"
+      ],
+      "correctIndex": 1,
+      "explanation": "Pasal 24C UUD 1945 memberikan kewenangan tersebut kepada Mahkamah Konstitusi (MK)."
+    }
+  },
+  {
+    "id": "cpns-tiu",
+    "track": "cpns",
+    "pillar": "CPNS & Sekolah Kedinasan • TIU",
+    "title": "TIU Speed Mastery: Deret, Perbandingan & Analitis",
+    "level": "Passing Grade ≥ 80",
+    "readTime": "16 menit",
+    "exams": [
+      "CPNS SKD",
+      "Sekolah Kedinasan",
+      "UTBK-SNBT"
+    ],
+    "summary": "Pola cepat mendeteksi deret 2 larik, perbandingan berbalik nilai (pekerja-hari), serta tabel analitis dalam < 50 detik.",
+    "mentalModel": "TIU adalah ladang poin paling objektif di SKD (target 140–165/175). Kuasai 4 template wajib: Deret Lompat, Berbalik Nilai Proyek, Silogisme, dan Penalaran Analitis.",
+    "howToSteps": [
+      {
+        "title": "Triage Deret Angka (10 Detik)",
+        "body": "Uji urut: selisih bertingkat → pola loncat 1 (2 larik) → perkalian + offset."
+      },
+      {
+        "title": "Rumus Pekerja-Hari Berbalik Nilai",
+        "body": "Sisa Beban = Pekerja_awal × Sisa_hari_rencana = Pekerja_baru × Sisa_hari_efektif."
+      },
+      {
+        "title": "Kunci Soal Duduk Analitis",
+        "body": "Tempatkan syarat paling kaku dulu (ujung/berhadapan langsung), baru syarat relatif."
+      },
+      {
+        "title": "Pecahan Istimewa Berhitung Cepat",
+        "body": "12,5% = 1/8, 16,67% = 1/6, 33,33% = 1/3, 37,5% = 3/8."
+      }
+    ],
+    "formulas": [
+      {
+        "name": "Passing Grade TIU 2026",
+        "expr": "Umum ≥ 80 | Cumlaude ≥ 85 | Disabilitas ≥ 60",
+        "note": "Target kompetitif: ≥ 135"
+      },
+      {
+        "name": "Berbalik Nilai",
+        "expr": "P₁ × H₁ = P₂ × H₂",
+        "note": "Cek apakah ditanya TOTAL atau TAMBAHAN pekerja!"
+      },
+      {
+        "name": "Berpapasan & Menyusul",
+        "expr": "t_papas = J/(v₁+v₂)  |  t_susul = ΔJ/(v₁-v₂)",
+        "note": "Samakan waktu berangkat terlebih dahulu"
+      }
+    ],
+    "workedExample": {
+      "problem": "Proyek 30 hari oleh 12 pekerja. Setelah 10 hari, berhenti 4 hari. Berapa TAMBAHAN pekerja agar tepat waktu?",
+      "steps": [
+        "Sisa rencana = 20 hari (12 pekerja); sisa efektif = 16 hari.",
+        "12 × 20 = P_baru × 16 → P_baru = 15 pekerja.",
+        "Tambahan pekerja = 15 - 12 = 3 orang."
+      ],
+      "trap": "Jangan menjawab 15—soal meminta TAMBAHAN pekerja!",
+      "answer": "3 tambahan pekerja"
+    },
+    "proTips": [
+      "Hafal kuadrat 1–25 dan pangkat tiga 1–10 untuk soal deret dan akar."
+    ],
+    "quickCheck": {
+      "question": "Angka selanjutnya dari deret: 4, 9, 19, 39, 79, ...",
+      "options": [
+        "119",
+        "149",
+        "159",
+        "169"
+      ],
+      "correctIndex": 2,
+      "explanation": "Polanya ×2 + 1 setiap langkah → 79×2 + 1 = 159."
+    }
+  },
+  {
+    "id": "cpns-tkp",
+    "track": "cpns",
+    "pillar": "CPNS & Sekolah Kedinasan • TKP",
+    "title": "Strategi Poin 5 TKP: 6 Aspek Inti & Kata Kunci ASN",
+    "level": "Passing Grade ≥ 166",
+    "readTime": "12 menit",
+    "exams": [
+      "CPNS SKD",
+      "Semua Sekolah Kedinasan"
+    ],
+    "summary": "Kenali matriks 6 aspek TKP agar konsisten memanen skor 185–205+ tanpa menebak berdasarkan perasaan semata.",
+    "mentalModel": "Posisikan dirimu sebagai ASN ideal: tenang, proaktif memberi solusi konkret, taat SOP tanpa jalan pintas, kolaboratif memberdayakan tim, dan adaptif teknologi.",
+    "howToSteps": [
+      {
+        "title": "Kenali 6 Aspek TKP",
+        "body": "Pelayanan Publik, Jejaring Kerja, Sosial Budaya, TIK, Profesionalisme, Anti-Radikalisme."
+      },
+      {
+        "title": "Pilih Aksi Konkret yang Memberdayakan",
+        "body": "Opsi poin 5 selalu aktif menyelesaikan akar masalah (misal membimbing rekan memakai aplikasi, bukan sekadar mengerjakan tugasnya)."
+      },
+      {
+        "title": "Prinsip Anti-Radikalisme",
+        "body": "Tegas menolak intoleransi/hoaks melalui edukasi & prosedur resmi, tidak main hakim sendiri."
+      }
+    ],
+    "formulas": [
+      {
+        "name": "Passing Grade TKP 2026",
+        "expr": "Minimal 166 / 225 (Rata-rata ≥ 3,7 / soal)",
+        "note": "Target kompetitif: ≥ 190"
+      },
+      {
+        "name": "Rumus Poin 5 Pelayanan",
+        "expr": "Ramah + Cepat + Solutif + Taat SOP",
+        "note": "Jangan langgar SOP demi kecepatan semu"
+      },
+      {
+        "name": "Rumus Poin 5 TIK",
+        "expr": "Adaptasi + Edukasi Tim + Efisiensi Digital",
+        "note": "Tolak kembali ke sistem manual"
+      }
+    ],
+    "workedExample": {
+      "problem": "Kantor menerapkan aplikasi pelaporan baru, rekan senior kesulitan sehingga tim melambat. Sikap poin 5?",
+      "steps": [
+        "Aspek TIK + Jejaring Kerja: bantu rekan beradaptasi agar mandiri, bukan mengambil alih tugasnya terus-menerus."
+      ],
+      "trap": "Mengerjakan semua tugas rekan senior sendirian hanya bernilai 3–4.",
+      "answer": "Membimbing rekan senior dengan sabar dan membuat panduan ringkas agar mandiri."
+    },
+    "proTips": [
+      "Pilih opsi dengan dampak positif paling luas bagi masyarakat/organisasi."
+    ],
+    "quickCheck": {
+      "question": "Seorang warga lansia bingung mengurus berkas saat loket padat. Sikap poin 5 adalah...",
+      "options": [
+        "Memintanya pulang dan kembali besok",
+        "Menyuruhnya membaca papan informasi sendiri",
+        "Menyapa ramah, menjelaskan syarat secara jelas & mengarahkannya sesuai SOP layanan",
+        "Meloloskan berkas tanpa verifikasi agar cepat selesai"
+      ],
+      "correctIndex": 2,
+      "explanation": "Ramah, solutif, sekaligus tetap patuh SOP verifikasi."
+    }
+  },
+  {
+    "id": "sma-aljabar-geometri",
+    "track": "sma",
+    "pillar": "Seleksi Masuk SMA Unggulan • Matematika",
+    "title": "Aljabar Pemfaktoran, Kesebangunan & Tripel Pythagoras",
+    "level": "SMP → SMA Favorit",
+    "readTime": "15 menit",
+    "exams": [
+      "MAN Insan Cendekia",
+      "SMA Taruna Nusantara",
+      "Labschool",
+      "Pradita Dirgantara"
+    ],
+    "summary": "Kuasai identitas aljabar simetris, kesebangunan segitiga, dan sudut lingkaran yang menjadi tulang punggung tes masuk SMA unggulan.",
+    "mentalModel": "Soal masuk SMA favorit menggabungkan 2 konsep SMP menjadi 1 soal—cari struktur pemfaktoran sebelum menghitung angka besar.",
+    "howToSteps": [
+      {
+        "title": "Identitas Aljabar Emas",
+        "body": "a² - b² = (a-b)(a+b), (a+b)² = a² + 2ab + b². Ubah 2026² - 2025² langsung menjadi 2026 + 2025 = 4051."
+      },
+      {
+        "title": "Tandai Sudut Sama di Kesebangunan",
+        "body": "Bandingkan sisi di depan sudut yang sama besar secara konsisten."
+      },
+      {
+        "title": "Gunakan Tripel Pythagoras",
+        "body": "Hafal (3,4,5), (5,12,13), (7,24,25), (8,15,17) beserta kelipatannya."
+      }
+    ],
+    "formulas": [
+      {
+        "name": "Selisih Kuadrat",
+        "expr": "a² - b² = (a - b)(a + b)",
+        "note": "Trik wajib hitung cepat tes masuk SMA"
+      },
+      {
+        "name": "Tripel Pythagoras",
+        "expr": "(3,4,5) • (5,12,13) • (7,24,25) • (8,15,17)",
+        "note": "Hemat waktu tanpa hitung akar manual"
+      },
+      {
+        "name": "Sudut Lingkaran",
+        "expr": "Sudut Pusat = 2 × Sudut Keliling",
+        "note": "Menghadap busur yang sama"
+      }
+    ],
+    "workedExample": {
+      "problem": "Hitung nilai (2026² - 2024²) / 4 tanpa kalkulator!",
+      "steps": [
+        "(2026 - 2024)(2026 + 2024) / 4 = (2 × 4050) / 4 = 2025."
+      ],
+      "trap": "Jangan kuadratkan manual.",
+      "answer": "2025"
+    },
+    "proTips": [
+      "Jumlah sudut dalam segi-n adalah (n - 2) × 180°."
+    ],
+    "quickCheck": {
+      "question": "Sebuah tangga 13 m bersandar ke dinding dengan jarak kaki 5 m dari dinding. Tinggi ujung atas tangga adalah...",
+      "options": [
+        "8 m",
+        "10 m",
+        "12 m",
+        "14 m"
+      ],
+      "correctIndex": 2,
+      "explanation": "Tripel Pythagoras (5, 12, 13) → tinggi = 12 m."
+    }
+  },
+  {
+    "id": "sma-ipa-fisika",
+    "track": "sma",
+    "pillar": "Seleksi Masuk SMA Unggulan • IPA Terpadu",
+    "title": "Fisika & Biologi HOTS: Energi, Listrik Dinamis & Genetika",
+    "level": "SMP → SMA Favorit",
+    "readTime": "16 menit",
+    "exams": [
+      "MAN Insan Cendekia",
+      "SMA Taruna Nusantara",
+      "Pradita Dirgantara",
+      "MH Thamrin"
+    ],
+    "summary": "Bedah hukum kekekalan energi mekanik, rangkaian listrik seri-paralel, hukum Mendel persilangan, dan fungsi organel sel.",
+    "mentalModel": "Di Fisika SMP lanjutan, pahami aliran energi (Ep ↔ Ek) dan aliran arus (seri: arus sama; paralel: tegangan sama). Di Biologi, pahami mekanisme organel dan rasio fenotipe Mendel.",
+    "howToSteps": [
+      {
+        "title": "Kekekalan Energi Mekanik",
+        "body": "Di lintasan licin, Ep_awal + Ek_awal = Ep_akhir + Ek_akhir. Untuk jatuh bebas dari diam, v = √(2gh) tidak bergantung pada massa."
+      },
+      {
+        "title": "Rangkaian Listrik Cepat",
+        "body": "Seri: R_tot = R₁ + R₂ (arus sama). Paralel 2 resistor: R_p = (R₁×R₂)/(R₁+R₂) (tegangan sama)."
+      },
+      {
+        "title": "Rasio Persilangan Mendel",
+        "body": "Monohibrid dominan penuh (Aa × Aa) → fenotipe 3 : 1, genotipe 1 : 2 : 1. Dihibrid (AaBb × AaBb) → fenotipe 9 : 3 : 3 : 1."
+      }
+    ],
+    "formulas": [
+      {
+        "name": "Hukum Ohm & Daya",
+        "expr": "V = I · R   |   P = V · I = I²R",
+        "note": "Energi listrik W = P · t"
+      },
+      {
+        "name": "Resistor Paralel (2 buah)",
+        "expr": "R_p = (R₁ × R₂) / (R₁ + R₂)",
+        "note": "Hasil selalu lebih kecil dari resistor terkecil"
+      },
+      {
+        "name": "Kecepatan Jatuh Bebas",
+        "expr": "v = √(2 · g · h)",
+        "note": "Massa benda saling meniadakan"
+      }
+    ],
+    "workedExample": {
+      "problem": "Resistor 6 Ω dan 3 Ω dirangkai paralel pada sumber 12 V. Berapa arus totalnya?",
+      "steps": [
+        "R_p = (6 × 3) / (6 + 3) = 18 / 9 = 2 Ω.",
+        "I = V / R_p = 12 / 2 = 6 A."
+      ],
+      "trap": "Jangan menjumlahkan 6 + 3 = 9 Ω karena soal menyebut paralel.",
+      "answer": "6 Ampere"
+    },
+    "proTips": [
+      "Mitokondria = respirasi/ATP; Ribosom = sintesis protein; Kloroplas = fotosintesis."
+    ],
+    "quickCheck": {
+      "question": "Persilangan monohibrid dominan penuh antara dua individu heterozigot (Aa × Aa) menghasilkan perbandingan fenotipe...",
+      "options": [
+        "1 : 1",
+        "1 : 2 : 1",
+        "3 : 1",
+        "9 : 3 : 3 : 1"
+      ],
+      "correctIndex": 2,
+      "explanation": "Genotipenya AA : Aa : aa = 1 : 2 : 1, sehingga fenotipe dominan (AA, Aa) : resesif (aa) = 3 : 1."
+    }
+  },
+  {
+    "id": "smp-numerasi-fondasi",
+    "track": "smp",
+    "pillar": "Seleksi Masuk SMP Unggulan",
+    "title": "Fondasi Numerasi SD→SMP: FPB/KPK, Skala & Jarak-Kecepatan",
+    "level": "SD Kelas 6 → SMP",
+    "readTime": "12 menit",
+    "exams": [
+      "Masuk SMP Unggulan",
+      "SMP Labschool",
+      "SPMB Jalur Prestasi"
+    ],
+    "summary": "Kuasai kata kunci membedakan FPB vs KPK dalam soal cerita, trik cepat skala peta, serta segitiga J-K-W.",
+    "mentalModel": "Kenali kata kunci soal cerita: 'dibagi sama banyak ke beberapa paket' = FPB; 'bertemu bersama lagi / menyala bersamaan lagi' = KPK.",
+    "howToSteps": [
+      {
+        "title": "Deteksi FPB vs KPK",
+        "body": "FPB membagi sama rata (hasil ≤ bilangan soal). KPK mencari jadwal bertemu bersamaan lagi (hasil ≥ bilangan soal)."
+      },
+      {
+        "title": "Segitiga J-K-W",
+        "body": "Jarak = Kecepatan × Waktu. Pastikan menit sudah diubah ke jam (30 menit = 0,5 jam, bukan 0,3 jam!)."
+      },
+      {
+        "title": "Trik Coret 5 Nol Skala",
+        "body": "1 km = 100.000 cm → coret 5 nol pada penyebut skala untuk langsung mendapatkan km per 1 cm peta."
+      }
+    ],
+    "formulas": [
+      {
+        "name": "Segitiga J-K-W",
+        "expr": "J = K × W  |  K = J / W  |  W = J / K",
+        "note": "Samakan satuan sebelum menghitung"
+      },
+      {
+        "name": "Skala Peta",
+        "expr": "Jarak Sebenarnya = Jarak Peta × Skala",
+        "note": "1 km = 100.000 cm (5 nol)"
+      },
+      {
+        "name": "Diskon Cepat",
+        "expr": "Bayar = (100% - Diskon%) × Harga Awal",
+        "note": "Diskon 25% berarti bayar 3/4 harga"
+      }
+    ],
+    "workedExample": {
+      "problem": "Lampu A menyala tiap 6 menit, Lampu B tiap 8 menit. Menyala bersamaan pukul 07.15, kapan bersamaan lagi?",
+      "steps": [
+        "KPK dari 6 dan 8 adalah 24 menit.",
+        "07.15 + 24 menit = 07.39."
+      ],
+      "trap": "Jangan menjumlahkan 6 + 8 = 14 menit.",
+      "answer": "Pukul 07.39"
+    },
+    "proTips": [
+      "Untuk soal rata-rata tambahan: Total Baru = Rata-rata Baru × Jumlah Siswa Baru."
+    ],
+    "quickCheck": {
+      "question": "Sebuah mobil menempuh 150 km dalam 2 jam 30 menit. Kecepatan rata-ratanya adalah...",
+      "options": [
+        "50 km/jam",
+        "60 km/jam",
+        "65 km/jam",
+        "75 km/jam"
+      ],
+      "correctIndex": 1,
+      "explanation": "2 jam 30 menit = 2,5 jam → 150 / 2,5 = 60 km/jam."
+    }
+  },
+  {
+    "id": "kedinasan-kalkulus-stis",
+    "track": "kedinasan",
+    "pillar": "Sekolah Kedinasan • Matematika STIS",
+    "title": "Kalkulus STIS: Limit, Turunan & Integral Dasar",
+    "level": "HOTS STIS / STAN",
+    "readTime": "16 menit",
+    "exams": [
+      "Polstat STIS",
+      "PKN STAN",
+      "STMKG"
+    ],
+    "summary": "Kuasai limit trigonometri, turunan suku banyak, dan integral tentu yang paling sering muncul di seleksi Matematika STIS.",
+    "mentalModel": "Kalkulus STIS menekankan pola cepat: limit sin/tan = rasio koefisien, turunan = aturan daya, integral tentu = antiturunan lalu substitusi batas.",
+    "howToSteps": [
+      {
+        "title": "Kenali bentuk limit tak tentu",
+        "body": "Jika substitusi memberi 0/0, gunakan identitas atau aproksimasi. Untuk x→0: sin(ax) ≈ ax, 1 − cos(ax) ≈ a²x²/2."
+      },
+      {
+        "title": "Turunkan suku demi suku",
+        "body": "Gunakan d(axⁿ) = n·a·xⁿ⁻¹ dan turunan konstanta = 0. Sederhanakan sebelum substitusi."
+      },
+      {
+        "title": "Integral tentu: antiturunan + batas",
+        "body": "Cari F(x), lalu hitung F(b) − F(a). Periksa tanda dan satuan."
+      }
+    ],
+    "formulas": [
+      {
+        "name": "Limit trigonometri",
+        "expr": "$\\lim_{x\\to 0}\\frac{\\sin ax}{bx}=\\frac{a}{b}$",
+        "note": "Berlaku untuk sin dan tan"
+      },
+      {
+        "name": "Aproksimasi cos",
+        "expr": "$1-\\cos(ax)\\approx \\frac{a^2x^2}{2}$",
+        "note": "Saat x → 0"
+      },
+      {
+        "name": "Aturan daya",
+        "expr": "$\\frac{d}{dx}(ax^n)=nax^{n-1}$",
+        "note": "Turunkan per suku"
+      },
+      {
+        "name": "Integral tentu",
+        "expr": "$\\int_a^b f(x)\\,dx = F(b)-F(a)$",
+        "note": "F antiturunan f"
+      }
+    ],
+    "workedExample": {
+      "problem": "Hitung lim(x→0) (1 − cos 4x)/(2x²).",
+      "steps": [
+        "Gunakan 1 − cos 4x ≈ (4x)²/2 = 8x².",
+        "Substitusi: 8x²/(2x²) = 4."
+      ],
+      "trap": "Lupa faktor ½ pada aproksimasi 1 − cos θ.",
+      "answer": "4"
+    },
+    "proTips": [
+      "Hafal turunan sin, cos, dan integralnya untuk soal STIS.",
+      "Limit sin(ax)/(bx) = a/b hanya jika x→0 dan sudut dalam radian."
+    ],
+    "quickCheck": {
+      "question": "Nilai lim(x→0) sin(8x)/(4x) adalah ...",
+      "options": [
+        "1/2",
+        "1",
+        "2",
+        "4"
+      ],
+      "correctIndex": 2,
+      "explanation": "Rasio koefisien: 8/4 = 2."
+    }
+  },
+  {
+    "id": "cpns-tiu-figural",
+    "track": "cpns",
+    "pillar": "CPNS • TIU Figural & Spasial",
+    "title": "TIU Figural: Rotasi, Pencerminan & Pola Spasial",
+    "level": "HOTS TIU",
+    "readTime": "12 menit",
+    "exams": [
+      "CPNS SKD",
+      "Sekolah Kedinasan"
+    ],
+    "summary": "Strategi membaca soal figural TIU: rotasi, pencerminan, jaring-jaring, dan pola jumlah sisi tanpa terkecoh.",
+    "mentalModel": "Jangan menghafal gambar; lacak dua sifat saja: posisi/arah dan jumlah/rotasi. Gambar ulang cepat di coretan untuk tiap opsi.",
+    "howToSteps": [
+      {
+        "title": "Lacak arah & sudut rotasi",
+        "body": "Rotasi 90° searah jarum jam mengubah atas → kanan. Tandai satu titik jangkar pada bangun."
+      },
+      {
+        "title": "Bedakan pencerminan vs rotasi",
+        "body": "Pencerminan membalik orientasi (sisi kiri-kanan tertukar); rotasi mempertahankan orientasi."
+      },
+      {
+        "title": "Uji jaring-jaring kubus",
+        "body": "Jaring-jaring kubus punya 6 persegi; sisi berseberangan tidak pernah bersebelahan pada jaring-jaring lurus 4."
+      },
+      {
+        "title": "Hitung pola jumlah sisi/gelap",
+        "body": "Jika gambar berubah cepat, hitung jumlah sisi atau arsiran; sering membentuk deret sederhana."
+      }
+    ],
+    "formulas": [
+      {
+        "name": "Rotasi 90° searah jarum jam",
+        "expr": "$(x,y)\\to(y,-x)$",
+        "note": "Berlawanan: (−y,x)"
+      },
+      {
+        "name": "Pencerminan sumbu-x",
+        "expr": "$(x,y)\\to(x,-y)$",
+        "note": "Orientasi berbalik"
+      }
+    ],
+    "workedExample": {
+      "problem": "Sebuah bangun L diputar 90° searah jarum jam. Bagaimana arah kaki pendeknya jika semula menunjuk ke atas?",
+      "steps": [
+        "Atas diputar 90° searah jarum jam menjadi kanan.",
+        "Maka kaki pendek menunjuk ke kanan."
+      ],
+      "trap": "Tertukar dengan putaran berlawanan arah jarum jam (menjadi kiri).",
+      "answer": "Menunjuk ke kanan"
+    },
+    "proTips": [
+      "Gunakan coretan untuk menggambar ulang dua opsi tersisa.",
+      "Jangan habiskan >45 detik di satu soal figural."
+    ],
+    "quickCheck": {
+      "question": "Titik (2, 3) diputar 90° searah jarum jam terhadap titik asal menjadi ...",
+      "options": [
+        "(3, −2)",
+        "(−3, 2)",
+        "(−2, 3)",
+        "(2, −3)"
+      ],
+      "correctIndex": 0,
+      "explanation": "(x,y) → (y,−x) → (3,−2)."
+    }
+  },
+  {
+    "id": "cpns-twk-sejarah",
+    "track": "cpns",
+    "pillar": "CPNS • TWK Sejarah & Pilar Negara",
+    "title": "Sejarah TWK: Tonggak Pergerakan & Konstitusi",
+    "level": "Hafalan Terarah",
+    "readTime": "14 menit",
+    "exams": [
+      "CPNS SKD",
+      "Sekolah Kedinasan"
+    ],
+    "summary": "Peta garis waktu pergerakan nasional, sidang BPUPKI/PPKI, dan pasal kunci UUD 1945 untuk TWK HOTS.",
+    "mentalModel": "Kelompokkan sejarah menjadi tiga sumbu: tonggak pergerakan (1908–1945), kelahiran dasar negara (1945), dan amandemen (1999–2002).",
+    "howToSteps": [
+      {
+        "title": "Garis waktu utama",
+        "body": "Budi Utomo 1908, Sumpah Pemuda 1928, BPUPKI 1945 (29 Mei–1 Juni), PPKI 18 Agustus 1945."
+      },
+      {
+        "title": "Sidang BPUPKI & Piagam Jakarta",
+        "body": "Piagam Jakarta 22 Juni 1945 memuat tujuh kata yang diubah pada 18 Agustus 1945 sebelum UUD disahkan."
+      },
+      {
+        "title": "Peta pasal kunci",
+        "body": "Pasal 1 (bentuk negara), 27(3) bela negara, 28A–J HAM, 29 agama, 30 hankam, 31 pendidikan, 33 ekonomi, 34 fakir miskin."
+      },
+      {
+        "title": "Amandemen",
+        "body": "4 kali (1999, 2000, 2001, 2002); Pembukaan UUD 1945 tidak berubah."
+      }
+    ],
+    "formulas": [
+      {
+        "name": "Urutan amandemen",
+        "expr": "1999 • 2000 • 2001 • 2002",
+        "note": "Pembukaan tetap"
+      }
+    ],
+    "workedExample": {
+      "problem": "Kapan rumusan Pancasila dalam Jakarta Charter disepakati?",
+      "steps": [
+        "Piagam Jakarta dirumuskan Panitia Sembilan dan disepakati 22 Juni 1945.",
+        "Silanya kemudian diubah pada 18 Agustus 1945."
+      ],
+      "trap": "Jangan tertukar dengan tanggal pengesahan UUD 18 Agustus 1945.",
+      "answer": "22 Juni 1945"
+    },
+    "proTips": [
+      "Bedakan tanggal perumusan, pengesahan, dan amandemen.",
+      "Pembukaan UUD 1945 tidak pernah diamandemen."
+    ],
+    "quickCheck": {
+      "question": "UUD 1945 disahkan oleh PPKI pada tanggal ...",
+      "options": [
+        "29 Mei 1945",
+        "1 Juni 1945",
+        "22 Juni 1945",
+        "18 Agustus 1945"
+      ],
+      "correctIndex": 3,
+      "explanation": "PPKI mengesahkan UUD 1945 pada 18 Agustus 1945."
+    }
+  },
+  {
+    "id": "smp-ipa-terpadu",
+    "track": "smp",
+    "pillar": "Masuk SMP • IPA Terpadu",
+    "title": "IPA SMP Lanjutan: Wujud Zat, Rantai Makanan & Tata Surya",
+    "level": "SD → SMP",
+    "readTime": "13 menit",
+    "exams": [
+      "Masuk SMP Unggulan",
+      "SPMB"
+    ],
+    "summary": "Ringkas perubahan wujud, peran konsumen dalam rantai makanan, dan ciri planet untuk soal IPA dasar seleksi SMP.",
+    "mentalModel": "Gunakan pasangan berlawanan: cair→gas menguap dan gas→cair mengembun; produsen→konsumen I→II; planet terdekat Merkurius.",
+    "howToSteps": [
+      {
+        "title": "Peta perubahan wujud",
+        "body": "Padat→cair mencair; cair→padat membeku; cair→gas menguap; gas→cair mengembun; padat→gas menyublim; gas→padat mengkristal."
+      },
+      {
+        "title": "Rantai makanan",
+        "body": "Produsen = tumbuhan; konsumen I = herbivora pemakan produsen; konsumen II = pemakan konsumen I; pengurai = jamur/bakteri."
+      },
+      {
+        "title": "Tata surya cepat",
+        "body": "Urutan dari Matahari: Merkurius, Venus, Bumi, Mars, Jupiter, Saturnus, Uranus, Neptunus."
+      }
+    ],
+    "formulas": [
+      {
+        "name": "Urutan planet",
+        "expr": "Merkurius → Venus → Bumi → Mars → Jupiter → Saturnus → Uranus → Neptunus",
+        "note": "Venus terpanas, Merkurius terdekat"
+      }
+    ],
+    "workedExample": {
+      "problem": "Pada rantai padi → belalang → katak → ular, siapa konsumen tingkat II?",
+      "steps": [
+        "Padi = produsen.",
+        "Belalang = konsumen I.",
+        "Katak = pemakan belalang = konsumen II."
+      ],
+      "trap": "Menganggap ular konsumen II; ular adalah konsumen III.",
+      "answer": "Katak"
+    },
+    "proTips": [
+      "Hafal urutan planet dengan jembatan keledai.",
+      "Perhatikan arah panah pada rantai makanan menunjuk ke pemakan."
+    ],
+    "quickCheck": {
+      "question": "Perubahan wujud gas menjadi padat disebut ...",
+      "options": [
+        "Menyublim",
+        "Menguap",
+        "Mengkristal (deposisi)",
+        "Membeku"
+      ],
+      "correctIndex": 2,
+      "explanation": "Gas → padat = mengkristal/deposisi."
+    }
+  },
+  {
+    "id": "sma-bahasa-inggris",
+    "track": "sma",
+    "pillar": "Masuk SMA • Bahasa Inggris",
+    "title": "Bahasa Inggris SMA: Grammar Inti & Reading Cepat",
+    "level": "SMP → SMA Favorit",
+    "readTime": "14 menit",
+    "exams": [
+      "MAN Insan Cendekia",
+      "SMA Taruna Nusantara",
+      "Labschool"
+    ],
+    "summary": "Pola tenses, between/among, conditional, dan strategi skimming ide pokok untuk tes Bahasa Inggris masuk SMA.",
+    "mentalModel": "Grammar diuji lewat pola: does/doesn’t + V1, if + past perfect → would have + V3, between untuk dua, among untuk kelompok.",
+    "howToSteps": [
+      {
+        "title": "Cek subjek–kata kerja",
+        "body": "He/She/It memakai -s pada present atau doesn’t + V1 pada negatif. They/We memakai do/doesn’t sesuai subjek."
+      },
+      {
+        "title": "Conditional Type 3",
+        "body": "If + had + V3, S + would have + V3."
+      },
+      {
+        "title": "Preposisi & relative pronoun",
+        "body": "between dua; among banyak. who untuk orang, which untuk benda, where untuk tempat."
+      },
+      {
+        "title": "Reading: baca pertanyaan dulu",
+        "body": "Cari kata kunci, pindai kalimat topik dan kalimat setelah namun/however."
+      }
+    ],
+    "formulas": [
+      {
+        "name": "Conditional Type 3",
+        "expr": "If + had + V3 → would have + V3",
+        "note": "Fakta berlawanan di masa lalu"
+      }
+    ],
+    "workedExample": {
+      "problem": "Choose: She _____ like studying at night. (don’t / doesn’t / didn’t liked)",
+      "steps": [
+        "Subjek She orang ketiga tunggal → doesn’t.",
+        "Bentuk setelah doesn’t = V1 like → doesn’t like."
+      ],
+      "trap": "Menambahkan -s setelah doesn’t (doesn’t likes).",
+      "answer": "doesn’t like"
+    },
+    "proTips": [
+      "Baca pertanyaan lebih dulu agar radar teks terarah.",
+      "Coret opsi dengan kata selalu/never tanpa dukungan teks."
+    ],
+    "quickCheck": {
+      "question": "The library is located _____ the post office and the bank.",
+      "options": [
+        "among",
+        "between",
+        "through",
+        "across"
+      ],
+      "correctIndex": 1,
+      "explanation": "Dua posisi jelas → between."
+    }
+  },
+  {
+    "id": "utbk-2026-format",
+    "track": "utbk",
+    "pillar": "UTBK-SNBT 2026 • Format Majemuk & Isian",
+    "title": "Format UTBK 2026: Pilihan Majemuk Kompleks & Isian Singkat",
+    "level": "Wajib Kuasai",
+    "readTime": "10 menit",
+    "exams": [
+      "UTBK-SNBT"
+    ],
+    "summary": "Kenali aturan main soal UTBK 2026: tabel Benar/Salah (pilihan majemuk kompleks) dan isian singkat, plus strategi waktu dan pengecekan.",
+    "mentalModel": "Pilihan majemuk kompleks bukan pilihan ganda biasa — kamu menilai setiap pernyataan secara mandiri. Isian singkat menuntut angka final yang presisi tanpa satuan.",
+    "howToSteps": [
+      {
+        "title": "Tabel Benar/Salah",
+        "body": "Untuk setiap baris, cari bukti langsung di teks/premis. Jangan memakai pola \"semua benar\" atau \"semua salah\" dari baris sebelumnya."
+      },
+      {
+        "title": "Isian singkat",
+        "body": "Masukkan angka/desimal tanpa teks atau satuan. Cek tanda, pembulatan, dan apakah diminta dalam satuan tertentu."
+      },
+      {
+        "title": "Alokasi waktu",
+        "body": "Jangan lebih dari 90–110 detik pada satu soal kompleks. Tandai lalu kembali di akhir subtes."
+      }
+    ],
+    "formulas": [
+      {
+        "name": "Definisi kompleks",
+        "expr": "4 pernyataan × (Benar | Salah)",
+        "note": "Nilai tiap pernyataan terpisah"
+      },
+      {
+        "name": "Isian singkat",
+        "expr": "jawaban numerik saja: 204000 (bukan Rp204.000)",
+        "note": "Tanpa spasi atau satuan"
+      }
+    ],
+    "workedExample": {
+      "problem": "Teks: \"Metode A memperbaiki nilai 7 poin, metode B 3 poin. Namun, metode B lebih mudah diterapkan.\" Pernyataan: \"Metode A selalu lebih baik dalam segala kondisi.\" Benar atau salah?",
+      "steps": [
+        "Kata \"selalu\" tidak didukung teks; teks justru menyebut kelebihan praktis metode B.",
+        "Maka pernyataan salah."
+      ],
+      "trap": "Menyimpulkan dari angka 7 > 3 tanpa membaca kalimat \"Namun\".",
+      "answer": "Salah"
+    },
+    "proTips": [
+      "Isian singkat: tulis angka lalu baca ulang pertanyaan untuk memastikan yang diminta.",
+      "Tabel Benar/Salah: tandai bukti di teks tiap baris."
+    ],
+    "quickCheck": {
+      "question": "Pada soal pilihan majemuk kompleks UTBK 2026, jawaban berupa ...",
+      "options": [
+        "Satu opsi A–E",
+        "Pasangan Benar/Salah untuk tiap pernyataan",
+        "Pilihan ganda 2 jawaban benar",
+        "Esai singkat"
+      ],
+      "correctIndex": 1,
+      "explanation": "Pilihan majemuk kompleks memakai tabel Benar/Salah untuk setiap pernyataan."
     }
   }
 ];

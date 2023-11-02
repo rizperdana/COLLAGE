@@ -1,0 +1,612 @@
+[
+ {
+  "id": "base-sekdin-1",
+  "track": "kedinasan",
+  "type": "single",
+  "subtest": "TPA STAN / STIS",
+  "difficulty": "Advanced",
+  "timeTargetSec": 75,
+  "stem": "Dari 5 mahasiswa tingkat III dan 3 mahasiswa tingkat II, dibentuk tim 4 orang yang minimal memuat 1 mahasiswa tingkat II. Banyak cara membentuk tim adalah...",
+  "options": [
+   "55",
+   "60",
+   "65",
+   "70",
+   "105"
+  ],
+  "correctIndex": 2,
+  "stepByStep": [
+   "Total cara = C(8,4) = 70.",
+   "Terlarang (0 tingkat II) = C(5,4) = 5.",
+   "Valid = 70 - 5 = 65."
+  ],
+  "distractorAnalysis": "C(3,1)×C(7,3) = 105 salah karena menghitung ganda.",
+  "keyTakeaway": "Kata 'minimal satu' → selalu pakai Komplemen (Total - Terlarang)."
+ },
+ {
+  "id": "base-sekdin-2",
+  "track": "kedinasan",
+  "type": "single",
+  "subtest": "Matematika STIS",
+  "difficulty": "Advanced",
+  "timeTargetSec": 85,
+  "stem": "Dua kejadian independen A dan B memiliki P(A) = 0,4 dan P(A ∪ B) = 0,7. Berapakah P(B)?",
+  "options": [
+   "0,30",
+   "0,40",
+   "0,50",
+   "0,55",
+   "0,60"
+  ],
+  "correctIndex": 2,
+  "stepByStep": [
+   "0,7 = 0,4 + P(B) - 0,4·P(B) → 0,3 = 0,6·P(B) → P(B) = 0,50."
+  ],
+  "distractorAnalysis": "0,30 salah menganggap A dan B saling lepas.",
+  "keyTakeaway": "Independen berarti P(A ∩ B) = P(A)·P(B)."
+ },
+ {
+  "id": "base-sekdin-3",
+  "track": "kedinasan",
+  "type": "single",
+  "subtest": "TWK",
+  "difficulty": "Standard",
+  "timeTargetSec": 50,
+  "stem": "Pasal dalam UUD 1945 yang secara eksplisit mengatur hak dan kewajiban warga negara dalam upaya pembelaan negara adalah...",
+  "options": [
+   "Pasal 27 ayat (1)",
+   "Pasal 27 ayat (3)",
+   "Pasal 28A",
+   "Pasal 30 ayat (1)",
+   "Pasal 31 ayat (1)"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Pasal 27(3) = Bela Negara; Pasal 30(1) = Pertahanan & Keamanan."
+  ],
+  "distractorAnalysis": "Sering tertukar dengan Pasal 30(1).",
+  "keyTakeaway": "27(3) Bela Negara; 30(1) Hankam."
+ },
+ {
+  "id": "base-sekdin-4",
+  "track": "kedinasan",
+  "type": "single",
+  "subtest": "TBI STAN / STMKG",
+  "difficulty": "Standard",
+  "timeTargetSec": 55,
+  "stem": "Had the meteorological team received the satellite alert ten minutes earlier, they _____ the coastal evacuation immediately.",
+  "options": [
+   "will initiate",
+   "would initiate",
+   "would have initiated",
+   "initiated",
+   "had initiated"
+  ],
+  "correctIndex": 2,
+  "stepByStep": [
+   "Inversi Conditional Type 3 (Had + S + V3) berpasangan dengan 'would have + V3'."
+  ],
+  "distractorAnalysis": "'would initiate' adalah untuk Type 2.",
+  "keyTakeaway": "Had + S + V3 ↔ S + would have + V3."
+ },
+ {
+  "id": "base-sekdin-5",
+  "track": "kedinasan",
+  "type": "single",
+  "subtest": "Matematika STIS",
+  "difficulty": "Advanced",
+  "timeTargetSec": 90,
+  "stem": "Tentukan nilai limit: lim (x → 0) [ (sin 4x) / (2x) ]",
+  "options": [
+   "1/2",
+   "1",
+   "2",
+   "4",
+   "8"
+  ],
+  "correctIndex": 2,
+  "stepByStep": [
+   "Sifat limit trigonometri dasar: lim(x→0) sin(ax)/(bx) = a/b.",
+   "Maka 4 / 2 = 2."
+  ],
+  "distractorAnalysis": "Jangan lupa membagi koefisien pembilang dengan penyebut.",
+  "keyTakeaway": "lim(x→0) sin(ax)/(bx) = a/b."
+ },
+ {
+  "id": "base-sekdin-6",
+  "track": "kedinasan",
+  "type": "single",
+  "subtest": "TIU",
+  "difficulty": "Standard",
+  "timeTargetSec": 70,
+  "stem": "Lima taruna (A, B, C, D, E) berbaris lurus. A selalu di paling depan. C berada tepat di antara B dan D. E tidak pernah di urutan paling belakang. Jika B berada di urutan ke-3, siapakah yang berada di urutan paling belakang (ke-5)?",
+  "options": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E"
+  ],
+  "correctIndex": 3,
+  "stepByStep": [
+   "Urutan 1 = A. Urutan 3 = B.",
+   "Karena E tidak di urutan 5, maka E harus di urutan 2.",
+   "C tepat di antara B(3) dan D → C di urutan 4 dan D di urutan 5."
+  ],
+  "distractorAnalysis": "Pastikan urutan 'di antara' mengisi slot berdekatan 3-4-5.",
+  "keyTakeaway": "Isi posisi pasti dulu (1=A, 3=B), lalu gunakan syarat larangan (E≠5)."
+ },
+ {
+  "id": "kedinasan-hots-01",
+  "track": "kedinasan",
+  "type": "single",
+  "subtest": "Matematika STIS",
+  "difficulty": "Advanced",
+  "timeTargetSec": 90,
+  "stem": "Tentukan turunan pertama dari f(x) = 3x⁴ − 5x² + 7x − 2.",
+  "options": [
+   "12x³ − 10x + 7",
+   "12x³ − 5x + 7",
+   "12x⁴ − 10x² + 7",
+   "3x³ − 10x + 7",
+   "12x³ − 10x − 7"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Turunkan tiap suku: d(3x⁴) = 12x³, d(−5x²) = −10x, d(7x) = 7, d(−2) = 0.",
+   "f′(x) = 12x³ − 10x + 7."
+  ],
+  "distractorAnalysis": "Lupa menurunkan pangkat pada suku −5x² atau salah tanda konstanta turunan 7x.",
+  "keyTakeaway": "Aturan daya: d(axⁿ) = n·a·xⁿ⁻¹."
+ },
+ {
+  "id": "kedinasan-hots-02",
+  "track": "kedinasan",
+  "type": "single",
+  "subtest": "Matematika STIS",
+  "difficulty": "Advanced",
+  "timeTargetSec": 90,
+  "stem": "Nilai dari ∫₀² (3x² + 2x) dx adalah ...",
+  "options": [
+   "8",
+   "10",
+   "12",
+   "14",
+   "16"
+  ],
+  "correctIndex": 2,
+  "stepByStep": [
+   "Antiturunan: x³ + x².",
+   "Evaluasi 0→2: (8 + 4) − 0 = 12."
+  ],
+  "distractorAnalysis": "Menghitung x³ + x² tetapi lupa substitusi batas bawah (0 tidak berpengaruh).",
+  "keyTakeaway": "Integral tentu: cari antiturunan lalu kurangi nilai batas atas dan bawah."
+ },
+ {
+  "id": "kedinasan-hots-03",
+  "track": "kedinasan",
+  "type": "single",
+  "subtest": "Matematika STIS",
+  "difficulty": "Advanced",
+  "timeTargetSec": 85,
+  "stem": "Diketahui matriks A = [[2, 1], [3, 4]]. Determinant A adalah ...",
+  "options": [
+   "5",
+   "7",
+   "8",
+   "10",
+   "11"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "det(A) = 2×4 − 1×3 = 8 − 3 = 5."
+  ],
+  "distractorAnalysis": "Menjumlahkan elemen diagonal atau mengalikan semua elemen.",
+  "keyTakeaway": "Untuk 2×2: det = ad − bc."
+ },
+ {
+  "id": "kedinasan-hots-04",
+  "track": "kedinasan",
+  "type": "single",
+  "subtest": "Matematika STIS",
+  "difficulty": "Standard",
+  "timeTargetSec": 75,
+  "stem": "Dari 7 orang akan dipilih 3 orang untuk menjadi ketua, sekretaris, dan bendahara. Banyak susunan yang mungkin adalah ...",
+  "options": [
+   "35",
+   "105",
+   "210",
+   "420",
+   "840"
+  ],
+  "correctIndex": 2,
+  "stepByStep": [
+   "Urutan jabatan penting → permutasi P(7,3) = 7×6×5 = 210."
+  ],
+  "distractorAnalysis": "35 adalah kombinasi C(7,3) yang mengabaikan urutan.",
+  "keyTakeaway": "Jabatan berbeda = permutasi; kelompok tanpa urutan = kombinasi."
+ },
+ {
+  "id": "kedinasan-hots-05",
+  "track": "kedinasan",
+  "type": "single",
+  "subtest": "Matematika STIS",
+  "difficulty": "Standard",
+  "timeTargetSec": 75,
+  "stem": "Nilai jumlah 10 suku pertama deret aritmetika 5 + 9 + 13 + ... adalah ...",
+  "options": [
+   "230",
+   "240",
+   "250",
+   "260",
+   "270"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "a = 5, b = 4. U₁₀ = 5 + 9·4 = 41.",
+   "S₁₀ = 10/2 (5 + 41) = 5 × 46 = 230."
+  ],
+  "distractorAnalysis": "Menghitung U₁₀ × 10 / 2 tanpa menambahkan a.",
+  "keyTakeaway": "Sₙ = n/2 (a + Uₙ)."
+ },
+ {
+  "id": "kedinasan-hots-06",
+  "track": "kedinasan",
+  "type": "single",
+  "subtest": "Matematika STIS",
+  "difficulty": "Advanced",
+  "timeTargetSec": 90,
+  "stem": "Dua dadu dilempar sekali. Peluang jumlah kedua mata dadu sama dengan 9 adalah ...",
+  "options": [
+   "1/18",
+   "1/12",
+   "1/9",
+   "5/36",
+   "1/6"
+  ],
+  "correctIndex": 2,
+  "stepByStep": [
+   "Pasangan berjumlah 9: (3,6), (4,5), (5,4), (6,3) → 4 dari 36.",
+   "4/36 = 1/9."
+  ],
+  "distractorAnalysis": "5/36 salah menghitung pasangan (2,7) yang tidak ada pada dadu.",
+  "keyTakeaway": "Enumerasi pasangan dadu dengan hati-hati; sederhanakan pecahan."
+ },
+ {
+  "id": "kedinasan-hots-07",
+  "track": "kedinasan",
+  "type": "single",
+  "subtest": "Matematika STIS",
+  "difficulty": "Advanced",
+  "timeTargetSec": 90,
+  "stem": "Nilai lim(x→0) (1 − cos 4x) / (2x²) adalah ...",
+  "options": [
+   "1",
+   "2",
+   "4",
+   "8",
+   "16"
+  ],
+  "correctIndex": 2,
+  "stepByStep": [
+   "Gunakan identitas 1 − cos θ ≈ θ²/2 untuk θ = 4x → 1 − cos 4x ≈ 8x².",
+   "Limit = 8x² / 2x² = 4."
+  ],
+  "distractorAnalysis": "Lupa faktor 1/2 pada aproksimasi 1 − cos θ ≈ θ²/2.",
+  "keyTakeaway": "1 − cos(ax) ≈ a²x²/2 saat x→0."
+ },
+ {
+  "id": "kedinasan-hots-08",
+  "track": "kedinasan",
+  "type": "single",
+  "subtest": "Matematika STIS",
+  "difficulty": "Standard",
+  "timeTargetSec": 75,
+  "stem": "Diketahui barisan geometri dengan suku pertama 3 dan rasio 2. Suku ke-6 adalah ...",
+  "options": [
+   "48",
+   "64",
+   "96",
+   "144",
+   "192"
+  ],
+  "correctIndex": 2,
+  "stepByStep": [
+   "Uₙ = a·rⁿ⁻¹ → U₆ = 3 × 2⁵ = 3 × 32 = 96."
+  ],
+  "distractorAnalysis": "Menggunakan r⁶ = 64 → 192.",
+  "keyTakeaway": "Barisan geometri: Uₙ = a·rⁿ⁻¹."
+ },
+ {
+  "id": "kedinasan-hots-09",
+  "track": "kedinasan",
+  "type": "single",
+  "subtest": "TWK",
+  "difficulty": "Standard",
+  "timeTargetSec": 50,
+  "stem": "Nilai dasar yang paling relevan bagi taruna sekolah kedinasan ketika menerima tugas pengamanan upacara kenegaraan adalah ...",
+  "options": [
+   "Bela Negara",
+   "Kebebasan akademik",
+   "Otonomi daerah",
+   "Kebebasan pers",
+   "Netralitas politik"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Pengabdian menjaga keamanan dan upacara kenegaraan merupakan wujud bela negara non-fisik."
+  ],
+  "distractorAnalysis": "Opsi lain tidak berkaitan langsung dengan pengamanan kenegaraan.",
+  "keyTakeaway": "Bela negara mencakup tugas menjaga kehormatan dan keamanan negara."
+ },
+ {
+  "id": "kedinasan-hots-10",
+  "track": "kedinasan",
+  "type": "single",
+  "subtest": "TWK",
+  "difficulty": "Standard",
+  "timeTargetSec": 50,
+  "stem": "Sikap yang sesuai dengan semangat kebangsaan di lingkungan sekolah kedinasan adalah ...",
+  "options": [
+   "Hanya bergaul dengan teman satu daerah",
+   "Menghargai perbedaan daerah dan bersama-sama menjalankan disiplin lembaga",
+   "Menolak aturan yang tidak sesuai kebiasaan daerah",
+   "Mengutamakan kepentingan kelompok asal",
+   "Menjauhi kegiatan bersama"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Nasionalisme diwujudkan melalui persatuan dalam perbedaan dan disiplin bersama."
+  ],
+  "distractorAnalysis": "Opsi lain menekankan primordialisme atau mengabaikan aturan.",
+  "keyTakeaway": "Persatuan dalam perbedaan = nasionalisme sehari-hari."
+ },
+ {
+  "id": "kedinasan-hots-11",
+  "track": "kedinasan",
+  "type": "single",
+  "subtest": "TWK",
+  "difficulty": "Standard",
+  "timeTargetSec": 50,
+  "stem": "Pancasila sebagai dasar negara berfungsi sebagai ...",
+  "options": [
+   "Sumber dari segala sumber hukum di Indonesia",
+   "Dokumen rahasia lembaga negara",
+   "Aturan yang hanya berlaku bagi ASN",
+   "Simbol politik partai tertentu",
+   "Pedoman yang dapat diubah setiap tahun"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Pancasila adalah sumber dari segala sumber hukum negara Indonesia."
+  ],
+  "distractorAnalysis": "Pancasila bukan dokumen rahasia atau aturan khusus ASN.",
+  "keyTakeaway": "Pancasila = sumber segala sumber hukum."
+ },
+ {
+  "id": "kedinasan-hots-12",
+  "track": "kedinasan",
+  "type": "single",
+  "subtest": "TBI STAN / STMKG",
+  "difficulty": "Standard",
+  "timeTargetSec": 55,
+  "stem": "The new policy requires all applicants _____ their documents before the deadline.",
+  "options": [
+   "to submit",
+   "submits",
+   "submitted",
+   "submitting",
+   "submit"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Pola require + object + to-infinitive: require all applicants to submit."
+  ],
+  "distractorAnalysis": "Tanpa \"to\", bentuk yang tepat adalah subjunctive \"submit\", tetapi opsi yang lazim adalah \"to submit\".",
+  "keyTakeaway": "require + object + to + verb1"
+ },
+ {
+  "id": "kedinasan-hots-13",
+  "track": "kedinasan",
+  "type": "single",
+  "subtest": "TBI STAN / STMKG",
+  "difficulty": "Standard",
+  "timeTargetSec": 55,
+  "stem": "If the committee _____ the proposal earlier, the funding would have been approved.",
+  "options": [
+   "submitted",
+   "had submitted",
+   "would submit",
+   "has submitted",
+   "submit"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Conditional Type 3: If + past perfect → would have + V3.",
+   "Klausa \"if\" memakai had + V3 → had submitted."
+  ],
+  "distractorAnalysis": "\"submitted\" adalah simple past (Type 2).",
+  "keyTakeaway": "Type 3: If + had + V3 → would have + V3."
+ },
+ {
+  "id": "kedinasan-hots-14",
+  "track": "kedinasan",
+  "type": "single",
+  "subtest": "TBI STAN / STMKG",
+  "difficulty": "Standard",
+  "timeTargetSec": 55,
+  "stem": "The report, _____ was prepared by the research team, has been submitted to the ministry.",
+  "options": [
+   "who",
+   "which",
+   "where",
+   "whom",
+   "whose"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Antecedent \"The report\" adalah benda → relative pronoun \"which\"."
+  ],
+  "distractorAnalysis": "\"who/whom\" untuk orang; \"where\" untuk tempat.",
+  "keyTakeaway": "Relative pronoun: which untuk benda, who/whom untuk orang."
+ },
+ {
+  "id": "kedinasan-hots-15",
+  "track": "kedinasan",
+  "type": "single",
+  "subtest": "TBI STAN / STMKG",
+  "difficulty": "Advanced",
+  "timeTargetSec": 60,
+  "stem": "No sooner _____ the results than the committee announced a re-evaluation.",
+  "options": [
+   "they had published",
+   "had they published",
+   "did they publish",
+   "they published",
+   "were they published"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "No sooner + auxiliary had + subject + V3 (inversi).",
+   "\"No sooner had they published the results than...\""
+  ],
+  "distractorAnalysis": "Tanpa inversi setelah \"No sooner\" salah dalam struktur formal.",
+  "keyTakeaway": "Inversi negatif: No sooner had + S + V3 than ..."
+ },
+ {
+  "id": "kedinasan-hots-16",
+  "track": "kedinasan",
+  "type": "single",
+  "subtest": "TPA STAN / STIS",
+  "difficulty": "Advanced",
+  "timeTargetSec": 85,
+  "stem": "Dalam sebuah kotak terdapat 5 bola merah dan 4 bola biru. Jika diambil 2 bola satu per satu tanpa pengembalian, peluang keduanya berwarna merah adalah ...",
+  "options": [
+   "5/18",
+   "5/36",
+   "10/81",
+   "4/9",
+   "20/81"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "P(merah pertama) = 5/9, P(merah kedua | merah pertama) = 4/8 = 1/2.",
+   "P = 5/9 × 1/2 = 5/18."
+  ],
+  "distractorAnalysis": "5/36 salah mengkuadratkan 5/9 tanpa memperhitungkan pengurangan satu bola.",
+  "keyTakeaway": "Tanpa pengembalian: peluang kedua memakai sisa bola."
+ },
+ {
+  "id": "kedinasan-hots-17",
+  "track": "kedinasan",
+  "type": "single",
+  "subtest": "TPA STAN / STIS",
+  "difficulty": "Advanced",
+  "timeTargetSec": 85,
+  "stem": "Sebuah kata sandi terdiri atas 4 huruf berbeda yang dipilih dari huruf A, B, C, D, E. Banyak kata sandi yang dapat dibentuk adalah ...",
+  "options": [
+   "60",
+   "100",
+   "120",
+   "240",
+   "625"
+  ],
+  "correctIndex": 2,
+  "stepByStep": [
+   "Permutasi 4 dari 5: 5×4×3×2 = 120."
+  ],
+  "distractorAnalysis": "625 = 5⁴ mengizinkan pengulangan.",
+  "keyTakeaway": "Kata sandi dengan huruf berbeda = permutasi tanpa pengembalian."
+ },
+ {
+  "id": "kedinasan-hots-18",
+  "track": "kedinasan",
+  "type": "single",
+  "subtest": "TPA STAN / STIS",
+  "difficulty": "Advanced",
+  "timeTargetSec": 85,
+  "stem": "Diketahui P(A) = 0,5; P(B) = 0,4; dan P(A ∩ B) = 0,2. Nilai P(A ∪ B) adalah ...",
+  "options": [
+   "0,5",
+   "0,6",
+   "0,7",
+   "0,8",
+   "0,9"
+  ],
+  "correctIndex": 2,
+  "stepByStep": [
+   "P(A∪B) = P(A) + P(B) − P(A∩B) = 0,5 + 0,4 − 0,2 = 0,7."
+  ],
+  "distractorAnalysis": "Menjumlahkan 0,5 + 0,4 tanpa mengurangi irisan → 0,9.",
+  "keyTakeaway": "Aturan penjumlahan: P(A∪B) = P(A)+P(B)−P(A∩B)."
+ },
+ {
+  "id": "kedinasan-hots-19",
+  "track": "kedinasan",
+  "type": "single",
+  "subtest": "Matematika STIS",
+  "difficulty": "Advanced",
+  "timeTargetSec": 90,
+  "stem": "Gradien garis singgung kurva y = x² − 3x + 2 di titik x = 2 adalah ...",
+  "options": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "y′ = 2x − 3.",
+   "Di x = 2: y′ = 4 − 3 = 1."
+  ],
+  "distractorAnalysis": "Menghitung y(2) = 0 sebagai gradien.",
+  "keyTakeaway": "Gradien garis singgung = nilai turunan di titik tersebut."
+ },
+ {
+  "id": "kedinasan-hots-20",
+  "track": "kedinasan",
+  "type": "single",
+  "subtest": "Matematika STIS",
+  "difficulty": "Advanced",
+  "timeTargetSec": 90,
+  "stem": "Nilai rata-rata data 4, 6, 8, 10, 12 adalah ...",
+  "options": [
+   "7",
+   "8",
+   "9",
+   "10",
+   "11"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Jumlah = 40; banyak data = 5.",
+   "Rata-rata = 40/5 = 8."
+  ],
+  "distractorAnalysis": "Mengambil median 8 memang sama, tetapi rata-rata juga 8 karena simetris.",
+  "keyTakeaway": "Rata-rata = jumlah seluruh data / banyak data."
+ },
+ {
+  "id": "kedinasan-hots-21",
+  "track": "kedinasan",
+  "type": "single",
+  "subtest": "TIU",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Semua peserta seleksi sekolah kedinasan harus lulus SKD. Sebagian peserta yang lulus SKD mengikuti tes fisik. Jika Rina mengikuti tes fisik, simpulan yang mungkin benar adalah ...",
+  "options": [
+   "Rina pasti lulus SKD",
+   "Rina mungkin lulus SKD",
+   "Rina pasti tidak lulus SKD",
+   "Rina tidak ikut seleksi",
+   "Tidak ada simpulan yang benar"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Tes fisik hanya diikuti sebagian peserta yang lulus SKD. Bisa jadi Rina salah satunya, bisa juga peserta di luar itu.",
+   "Maka Rina MUNGKIN lulus SKD → opsi B."
+  ],
+  "distractorAnalysis": "Opsi A terlalu pasti karena peserta tes fisik belum tentu dari kelompok lulus SKD yang sama.",
+  "keyTakeaway": "Kata \"sebagian\" memberi hubungan mungkin, bukan pasti."
+ }
+]

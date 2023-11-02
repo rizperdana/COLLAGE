@@ -1,0 +1,14 @@
+Package {
+    name: "collage_engine"
+    version: "0.3.0"
+    entry: "collage_engine.main"
+    ffi: Ffi {
+        symbols: [
+            "score_skd_passing",
+            "estimate_utbk_irt",
+            "compute_national_percentile",
+            "rank_tier_code",
+            "score_reel_relevance"
+        ]
+    }
+}

@@ -1,15 +1,18 @@
-const STORAGE_KEY = "collage_global_prep_v2";
+const STORAGE_KEY = "collage_id_blood_v3";
 
 const DEFAULT_STATE = {
   theme: "dark",
-  targetExam: "sat",
-  targetDate: "",
-  dailyHours: 2,
+  focusTrack: "utbk",
+  userName: "Pejuang Ujian",
+  skdCategory: 0, // 0=Umum, 1=Cumlaude/Diaspora, 2=Disabilitas/Papua
   completedLessons: [],
-  bookmarkedExams: ["sat", "utbk"],
-  flashcardMastery: {}, // { [id]: 'again' | 'good' | 'mastered' }
-  quizHistory: [],      // [{ date, exam, mode, score, total, accuracy }]
-  answeredCorrectly: [],// question IDs mastered
+  quizHistory: [],
+  answeredCorrectly: [],
+  weakSubtests: {},
+  likedReels: [],
+  bookmarkedReels: [],
+  seenReels: [],
+  totalXp: 120,
   streakDays: 1,
   lastActiveDate: new Date().toISOString().slice(0, 10)
 };
@@ -18,16 +21,11 @@ function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return structuredClone(DEFAULT_STATE);
-    const parsed = JSON.parse(raw);
-    const merged = { ...structuredClone(DEFAULT_STATE), ...parsed };
-
-    // Update daily streak gracefully
+    const merged = { ...structuredClone(DEFAULT_STATE), ...JSON.parse(raw) };
     const today = new Date().toISOString().slice(0, 10);
     if (merged.lastActiveDate !== today) {
-      const prev = new Date(merged.lastActiveDate);
-      const curr = new Date(today);
-      const diffDays = Math.round((curr - prev) / (1000 * 60 * 60 * 24));
-      merged.streakDays = diffDays === 1 ? (merged.streakDays || 1) + 1 : 1;
+      const diff = Math.round((new Date(today) - new Date(merged.lastActiveDate)) / 86400000);
+      merged.streakDays = diff === 1 ? (merged.streakDays || 1) + 1 : 1;
       merged.lastActiveDate = today;
     }
     return merged;
@@ -38,80 +36,69 @@ function loadState() {
 
 export const store = {
   state: loadState(),
-  listeners: new Set(),
-
   save() {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(this.state));
-    } catch {
-      // Ignore quota errors in private browsing
-    }
-    this.listeners.forEach((fn) => fn(this.state));
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(this.state)); } catch {}
   },
-
-  subscribe(fn) {
-    this.listeners.add(fn);
-    return () => this.listeners.delete(fn);
-  },
-
   setTheme(theme) {
     this.state.theme = theme;
     document.documentElement.setAttribute("data-theme", theme);
     this.save();
   },
-
-  toggleTheme() {
-    this.setTheme(this.state.theme === "dark" ? "light" : "dark");
-  },
-
-  setTargetExam(examId) {
-    this.state.targetExam = examId;
-    this.save();
-  },
-
+  toggleTheme() { this.setTheme(this.state.theme === "dark" ? "light" : "dark"); },
+  setFocusTrack(trackId) { this.state.focusTrack = trackId; this.save(); },
+  setSkdCategory(cat) { this.state.skdCategory = Number(cat) || 0; this.save(); },
+  setUserName(name) { this.state.userName = (name || "Pejuang Ujian").trim().slice(0, 28); this.save(); },
+  addXp(points) { this.state.totalXp = Math.max(0, (this.state.totalXp || 0) + points); this.save(); },
   toggleLessonComplete(lessonId) {
     const idx = this.state.completedLessons.indexOf(lessonId);
-    if (idx === -1) this.state.completedLessons.push(lessonId);
+    if (idx === -1) { this.state.completedLessons.push(lessonId); this.addXp(60); }
     else this.state.completedLessons.splice(idx, 1);
     this.save();
   },
-
-  toggleBookmarkExam(examId) {
-    const idx = this.state.bookmarkedExams.indexOf(examId);
-    if (idx === -1) this.state.bookmarkedExams.push(examId);
-    else this.state.bookmarkedExams.splice(idx, 1);
-    this.save();
-  },
-
-  rateFlashcard(cardId, rating) {
-    this.state.flashcardMastery[cardId] = rating;
-    this.save();
-  },
-
-  recordQuizResult(result) {
-    this.state.quizHistory.unshift({
-      date: new Date().toISOString(),
-      ...result
+  recordQuizResult(res) {
+    this.state.quizHistory.unshift({ date: new Date().toISOString(), ...res });
+    if (this.state.quizHistory.length > 30) this.state.quizHistory.pop();
+    const mastered = new Set(this.state.answeredCorrectly);
+    (res.correctIds || []).forEach((id) => mastered.add(id));
+    this.state.answeredCorrectly = [...mastered];
+    (res.missedSubtests || []).forEach((sub) => {
+      this.state.weakSubtests[sub] = (this.state.weakSubtests[sub] || 0) + 1;
     });
-    if (this.state.quizHistory.length > 20) {
-      this.state.quizHistory.pop();
-    }
-    if (Array.isArray(result.correctIds)) {
-      const set = new Set(this.state.answeredCorrectly);
-      result.correctIds.forEach((id) => set.add(id));
-      this.state.answeredCorrectly = [...set];
-    }
+    const earnedXp = (res.score || 0) * 25 + (res.accuracy >= 80 ? 50 : 15);
+    this.addXp(earnedXp);
+    return earnedXp;
+  },
+  toggleReelLike(id) {
+    const idx = this.state.likedReels.indexOf(id);
+    if (idx === -1) { this.state.likedReels.push(id); this.addXp(5); }
+    else this.state.likedReels.splice(idx, 1);
     this.save();
   },
-
-  setPlannerPrefs({ targetExam, targetDate, dailyHours }) {
-    if (targetExam) this.state.targetExam = targetExam;
-    if (targetDate !== undefined) this.state.targetDate = targetDate;
-    if (dailyHours) this.state.dailyHours = Number(dailyHours);
+  toggleReelBookmark(id) {
+    const idx = this.state.bookmarkedReels.indexOf(id);
+    if (idx === -1) this.state.bookmarkedReels.push(id);
+    else this.state.bookmarkedReels.splice(idx, 1);
     this.save();
   },
-
-  resetProgress() {
+  markReelSeen(id) {
+    if (!this.state.seenReels.includes(id)) {
+      this.state.seenReels.push(id);
+      this.save();
+    }
+  },
+  exportJson() {
+    return JSON.stringify(this.state, null, 2);
+  },
+  importJson(jsonText) {
+    const parsed = JSON.parse(jsonText);
+    if (!parsed || typeof parsed !== "object" || typeof parsed.totalXp !== "number") {
+      throw new Error("Format backup tidak valid");
+    }
+    this.state = { ...structuredClone(DEFAULT_STATE), ...parsed };
+    document.documentElement.setAttribute("data-theme", this.state.theme);
+    this.save();
+  },
+  resetAll() {
     const keepTheme = this.state.theme;
     this.state = { ...structuredClone(DEFAULT_STATE), theme: keepTheme };
     this.save();

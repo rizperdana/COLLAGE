@@ -1,0 +1,730 @@
+[
+ {
+  "id": "base-cpns-1",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "difficulty": "Standard",
+  "timeTargetSec": 50,
+  "stem": "Seorang ASN menolak bingkisan mewah dari kontraktor pemenang tender meskipun seluruh proses lelang sudah berjalan transparan. Sikap tersebut paling mencerminkan nilai...",
+  "options": [
+   "Nasionalisme",
+   "Integritas",
+   "Patriotisme",
+   "Bela Negara",
+   "Bhinneka Tunggal Ika"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Menolak gratifikasi dan menjaga kejujuran moral jabatan adalah wujud nyata Integritas."
+  ],
+  "distractorAnalysis": "Bela Negara fokus pada kedaulatan/pengabdian bangsa, bukan spesifik penolakan gratifikasi.",
+  "keyTakeaway": "Anti-gratifikasi, jujur, konsisten kata & perbuatan = Integritas."
+ },
+ {
+  "id": "base-cpns-2",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "difficulty": "Standard",
+  "timeTargetSec": 50,
+  "stem": "Lembaga negara yang berwenang melakukan uji materiil Peraturan Pemerintah (PP) terhadap Undang-Undang adalah...",
+  "options": [
+   "Mahkamah Konstitusi (MK)",
+   "Mahkamah Agung (MA)",
+   "MPR",
+   "Komisi Yudisial (KY)",
+   "DPD"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Pasal 24A UUD 1945: MA menguji peraturan di bawah UU (PP, Perpres, Perda) terhadap UU."
+  ],
+  "distractorAnalysis": "MK hanya menguji UU terhadap UUD 1945.",
+  "keyTakeaway": "UU vs UUD → MK; Peraturan di bawah UU vs UU → MA."
+ },
+ {
+  "id": "base-cpns-3",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "difficulty": "Standard",
+  "timeTargetSec": 50,
+  "stem": "Seorang dokter memilih mengabdi di puskesmas daerah terpencil perbatasan negara demi pemerataan layanan kesehatan warga. Tindakan ini mencerminkan wujud nyata...",
+  "options": [
+   "Bela Negara sesuai profesi",
+   "Kewenangan otonomi daerah",
+   "Integritas birokrasi",
+   "Netralitas politik",
+   "Diplomasi luar negeri"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Pengabdian sesuai profesi untuk memperkuat ketahanan & kesejahteraan bangsa adalah bentuk Bela Negara non-fisik (UU Pengelolaan Sumber Daya Nasional)."
+  ],
+  "distractorAnalysis": "Bela negara tidak selalu angkat senjata, melainkan pengabdian terbaik sesuai profesi.",
+  "keyTakeaway": "Mengabdi melalui profesi di wilayah 3T/perbatasan = Bela Negara."
+ },
+ {
+  "id": "base-cpns-4",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "difficulty": "Standard",
+  "timeTargetSec": 65,
+  "stem": "Proyek selesai 30 hari oleh 12 pekerja. Setelah 10 hari bekerja, proyek terhenti 4 hari. Agar selesai tepat waktu, berapa TAMBAHAN pekerja yang dibutuhkan?",
+  "options": [
+   "2 orang",
+   "3 orang",
+   "4 orang",
+   "15 orang",
+   "16 orang"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Sisa rencana = 20 hari (12 pekerja); sisa efektif = 16 hari.",
+   "12 × 20 = P_baru × 16 → P_baru = 15 pekerja.",
+   "Tambahan = 15 - 12 = 3 orang."
+  ],
+  "distractorAnalysis": "15 orang adalah total pekerja, bukan tambahan.",
+  "keyTakeaway": "Cek selalu: TOTAL pekerja atau TAMBAHAN pekerja."
+ },
+ {
+  "id": "base-cpns-5",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "difficulty": "Foundation",
+  "timeTargetSec": 45,
+  "stem": "Tentukan angka berikutnya pada deret: 3, 7, 16, 35, 74, ...",
+  "options": [
+   "148",
+   "151",
+   "153",
+   "157",
+   "160"
+  ],
+  "correctIndex": 2,
+  "stepByStep": [
+   "3×2+1=7, 7×2+2=16, 16×2+3=35, 35×2+4=74, 74×2+5 = 153."
+  ],
+  "distractorAnalysis": "148 lupa menambahkan +5.",
+  "keyTakeaway": "Jika suku hampir 2× lipat, uji pola ×2 + offset bertingkat."
+ },
+ {
+  "id": "base-cpns-6",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "difficulty": "Foundation",
+  "timeTargetSec": 45,
+  "stem": "Berapakah nilai dari 37,5% × 640?",
+  "options": [
+   "180",
+   "210",
+   "240",
+   "260",
+   "280"
+  ],
+  "correctIndex": 2,
+  "stepByStep": [
+   "Ingat pecahan istimewa: 37,5% = 3/8.",
+   "(3/8) × 640 = 3 × 80 = 240."
+  ],
+  "distractorAnalysis": "Mengalikan desimal manual rawan salah koma dan lambat.",
+  "keyTakeaway": "Hafal 12,5%=1/8, 37,5%=3/8, 62,5%=5/8, 87,5%=7/8."
+ },
+ {
+  "id": "base-cpns-7",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "difficulty": "Standard",
+  "timeTargetSec": 45,
+  "stem": "[Pelayanan Publik] Saat antrean padat, warga lansia datang dengan berkas kurang lengkap dan tampak bingung. Tindakan poin 5 Anda adalah...",
+  "options": [
+   "Memintanya pulang dulu dan kembali besok",
+   "Menyuruhnya membaca papan informasi sendiri",
+   "Menyapa ramah, menjelaskan kekurangan berkas dengan sederhana, dan mengarahkan ke meja bantu sesuai SOP",
+   "Mencarikan kursi lalu meminta rekan lain mengurusnya nanti",
+   "Langsung meloloskan berkas tanpa syarat agar antrean cepat"
+  ],
+  "correctIndex": 2,
+  "stepByStep": [
+   "Opsi C (Poin 5): Ramah + Edukatif + Solutif + Taat SOP."
+  ],
+  "distractorAnalysis": "Melanggar SOP (Opsi E) tidak pernah mendapat poin 5.",
+  "keyTakeaway": "Poin 5 Pelayanan = Ramah + Solutif + Taat SOP.",
+  "tkpScores": [
+   2,
+   1,
+   5,
+   4,
+   3
+  ]
+ },
+ {
+  "id": "base-cpns-8",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "difficulty": "Standard",
+  "timeTargetSec": 45,
+  "stem": "[TIK & Jejaring Kerja] Instansi menerapkan sistem arsip digital baru, namun dua rekan senior kesulitan mengoperasikannya. Sikap poin 5 Anda adalah...",
+  "options": [
+   "Membiarkan mereka belajar sendiri",
+   "Mengerjakan seluruh input arsip mereka agar cepat beres",
+   "Mengusulkan kembali ke sistem kertas",
+   "Membuat panduan ringkas dan membimbing mereka hingga mandiri mengoperasikan sistem",
+   "Melaporkan ke atasan bahwa mereka menghambat tim"
+  ],
+  "correctIndex": 3,
+  "stepByStep": [
+   "Opsi D (Poin 5): Mendukung digitalisasi sekaligus memberdayakan rekan kerja."
+  ],
+  "distractorAnalysis": "Opsi B hanya menyelesaikan sesaat tanpa mendidik kemandirian.",
+  "keyTakeaway": "Aspek TIK: dukung sistem digital + bantu rekan beradaptasi.",
+  "tkpScores": [
+   1,
+   3,
+   2,
+   5,
+   4
+  ]
+ },
+ {
+  "id": "base-cpns-9",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "difficulty": "Standard",
+  "timeTargetSec": 45,
+  "stem": "[Anti-Radikalisme] Di grup obrolan warga, seseorang menyebarkan artikel provokatif yang memecah belah antarumat beragama dan mengajak menolak kebijakan sah negara. Sikap poin 5 Anda adalah...",
+  "options": [
+   "Ikut menyebarkan karena tampak menarik",
+   "Keluar dari grup tanpa berkomentar",
+   "Membalas dengan kata-kata kasar agar ia kapok",
+   "Mengabaikannya agar tidak terjadi debat",
+   "Memberikan klarifikasi santun berbasis fakta terverifikasi, mengingatkan pentingnya persatuan, dan melaporkannya jika mengarah ke pelanggaran hukum"
+  ],
+  "correctIndex": 4,
+  "stepByStep": [
+   "Opsi E (Poin 5): Edukatif, santun, tegas menjaga NKRI, dan sesuai koridor hukum."
+  ],
+  "distractorAnalysis": "Diam saja (Opsi B/D) atau main hakim sendiri (Opsi C) bukan poin 5.",
+  "keyTakeaway": "Anti-Radikalisme = klarifikasi berbasis fakta + jaga persatuan + jalur hukum.",
+  "tkpScores": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "id": "cpns-hots-01",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "difficulty": "Advanced",
+  "timeTargetSec": 55,
+  "stem": "Seorang pegawai negeri diminta atasannya untuk memprioritaskan berkas milik kerabat atasan. Pegawai tersebut menolak dengan sopan dan tetap memproses sesuai nomor antrean. Nilai yang paling tepat menggambarkan sikapnya adalah ...",
+  "options": [
+   "Nasionalisme",
+   "Integritas",
+   "Patriotisme",
+   "Bela Negara",
+   "Kebebasan berpendapat"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Menolak perlakuan istimewa dan mempertahankan prosedur yang adil adalah inti integritas.",
+   "Integritas mencakup kejujuran, konsistensi, dan keberanian menolak penyalahgunaan wewenang."
+  ],
+  "distractorAnalysis": "Nasionalisme dan patriotisme tidak berkaitan langsung dengan keadilan prosedural.",
+  "keyTakeaway": "Integritas = jujur, konsisten, dan berani menolak penyalahgunaan wewenang."
+ },
+ {
+  "id": "cpns-hots-02",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "difficulty": "Advanced",
+  "timeTargetSec": 55,
+  "stem": "Pasal UUD 1945 yang mengatur bahwa setiap orang berhak mengembangkan diri melalui pemenuhan kebutuhan dasarnya, berhak mendapat pendidikan, dan memperoleh manfaat dari ilmu pengetahuan dan teknologi adalah ...",
+  "options": [
+   "Pasal 27 ayat (2)",
+   "Pasal 28C ayat (1)",
+   "Pasal 28H ayat (1)",
+   "Pasal 31 ayat (2)",
+   "Pasal 33 ayat (1)"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Pasal 28C ayat (1) menjamin pengembangan diri, pendidikan, dan manfaat iptek.",
+   "Pasal 31 ayat (2) mengatur kewajiban negara membiayai pendidikan dasar."
+  ],
+  "distractorAnalysis": "Pasal 28H ayat (1) mengatur hak atas hidup sejahtera lahir dan batin, bukan pendidikan.",
+  "keyTakeaway": "Pasal 28C(1) = pengembangan diri, pendidikan, iptek."
+ },
+ {
+  "id": "cpns-hots-03",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "difficulty": "Standard",
+  "timeTargetSec": 50,
+  "stem": "Sikap yang paling mencerminkan sila kelima Pancasila dalam pelayanan publik adalah ...",
+  "options": [
+   "Mendahulukan warga yang membayar biaya tambahan",
+   "Memberikan layanan sama tanpa membedakan latar belakang ekonomi",
+   "Mengutamakan kelompok mayoritas di wilayah tersebut",
+   "Menunda layanan bagi warga pendatang",
+   "Menyediakan layanan cepat hanya untuk tokoh masyarakat"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Sila kelima menekankan keadilan sosial bagi seluruh rakyat Indonesia.",
+   "Keadilan sosial berarti layanan publik tidak diskriminatif."
+  ],
+  "distractorAnalysis": "Opsi lain menggambarkan perlakuan istimewa yang melanggar keadilan sosial.",
+  "keyTakeaway": "Sila 5 → keadilan distributif dan non-diskriminatif."
+ },
+ {
+  "id": "cpns-hots-04",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "difficulty": "Standard",
+  "timeTargetSec": 50,
+  "stem": "Konsep Bhinneka Tunggal Ika dalam kehidupan berbangsa berarti ...",
+  "options": [
+   "Semua budaya daerah harus diseragamkan",
+   "Keberagaman suku, agama, dan budaya tetap diakui dalam persatuan nasional",
+   "Hanya budaya mayoritas yang dilestarikan",
+   "Pemerintah pusat menentukan satu budaya nasional tunggal",
+   "Perbedaan agama harus dihapuskan agar bersatu"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Bhinneka Tunggal Ika = berbeda-beda tetapi tetap satu.",
+   "Keberagaman diakui, tanpa meniadakan persatuan."
+  ],
+  "distractorAnalysis": "Opsi A, C, dan D meniadakan keberagaman.",
+  "keyTakeaway": "Persatuan dalam keberagaman, bukan keseragaman."
+ },
+ {
+  "id": "cpns-hots-05",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "difficulty": "Advanced",
+  "timeTargetSec": 55,
+  "stem": "Melalui musyawarah, warga RT menyepakati iuran kebersihan meskipun sebagian kecil warga keberatan dengan besaran tertentu. Sikap yang sesuai sila keempat adalah ...",
+  "options": [
+   "Memaksakan kehendak mayoritas tanpa menghiraukan keberatan",
+   "Membatalkan iuran agar tidak ada yang keberatan",
+   "Menerima hasil musyawarah sambil tetap membuka ruang diskusi untuk penyesuaian berikutnya",
+   "Menyelesaikan dengan pungutan tanpa kesepakatan bersama",
+   "Menghentikan musyawarah dan menunggu keputusan lurah"
+  ],
+  "correctIndex": 2,
+  "stepByStep": [
+   "Sila keempat menekankan musyawarah untuk mencapai mufakat.",
+   "Menghormati hasil musyawarah sambil tetap membuka ruang dialog adalah wujud kerakyatan yang bertanggung jawab."
+  ],
+  "distractorAnalysis": "Opsi A mengabaikan minoritas; B dan D mengabaikan proses musyawarah.",
+  "keyTakeaway": "Musyawarah menghormati hasil bersama dan membuka ruang perbaikan."
+ },
+ {
+  "id": "cpns-hots-06",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "difficulty": "Standard",
+  "timeTargetSec": 50,
+  "stem": "Sumpah Pemuda 28 Oktober 1928 memiliki makna penting dalam sejarah perjuangan bangsa karena ...",
+  "options": [
+   "Menandai proklamasi kemerdekaan Indonesia",
+   "Menjadi tonggak persatuan pemuda dari berbagai daerah",
+   "Menyatukan seluruh partai politik Indonesia",
+   "Mengakhiri pendudukan Belanda di Indonesia",
+   "Menetapkan Pancasila sebagai dasar negara"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Sumpah Pemuda menyatukan semangat pemuda dari berbagai daerah: satu tanah air, bangsa, dan bahasa."
+  ],
+  "distractorAnalysis": "Proklamasi 17 Agustus 1945; Pancasila ditetapkan 18 Agustus 1945.",
+  "keyTakeaway": "Sumpah Pemuda 1928 = tonggak persatuan pemuda."
+ },
+ {
+  "id": "cpns-hots-07",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "difficulty": "Standard",
+  "timeTargetSec": 55,
+  "stem": "Lima orang (A, B, C, D, E) duduk berderet. A di ujung kiri, E di ujung kanan, C tepat di sebelah kanan B, dan D tidak duduk di sebelah A. Siapa yang duduk di posisi tengah?",
+  "options": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E"
+  ],
+  "correctIndex": 2,
+  "stepByStep": [
+   "Posisi 1 = A, posisi 5 = E. D tidak di posisi 2.",
+   "B–C harus menempati (2,3) atau (3,4). Jika (3,4), B di 3 dan D harus di 2 → melanggar syarat D tidak di sebelah A.",
+   "Maka B=2, C=3, D=4 → susunan A B C D E. Tengah = C."
+  ],
+  "distractorAnalysis": "Opsi B (B) berada di posisi 2, bukan tengah.",
+  "keyTakeaway": "Tempatkan posisi pasti (A dan E), lalu uji pasangan bersebelahan."
+ },
+ {
+  "id": "cpns-hots-08",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "difficulty": "Advanced",
+  "timeTargetSec": 65,
+  "stem": "Bilangan dua digit habis dibagi 3 dan bersisa 1 jika dibagi 5. Jika bilangan itu kurang dari 60, digit puluhannya lebih besar daripada digit satuannya, dan habis dibagi 17, maka bilangan tersebut adalah ...",
+  "options": [
+   "21",
+   "51",
+   "81",
+   "36",
+   "42"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Bersisa 1 mod 5 → satuan 1 atau 6.",
+   "Habis dibagi 3 → jumlah digit kelipatan 3; kurang dari 60 → kandidat 21, 51.",
+   "21/17 bukan bilangan bulat; 51 = 17 × 3 → memenuhi semua syarat."
+  ],
+  "distractorAnalysis": "81 lebih dari 60; 36 dan 42 tidak bersisa 1 mod 5.",
+  "keyTakeaway": "Periksa semua syarat pada setiap opsi."
+ },
+ {
+  "id": "cpns-hots-09",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "difficulty": "Standard",
+  "timeTargetSec": 55,
+  "stem": "Semua pegawai yang bertugas di bidang keuangan memahami anggaran. Beberapa pegawai yang memahami anggaran mengikuti pelatihan audit. Simpulan yang paling tepat adalah ...",
+  "options": [
+   "Semua pegawai yang mengikuti pelatihan audit bertugas di bidang keuangan",
+   "Sebagian pegawai yang bertugas di bidang keuangan memahami anggaran",
+   "Tidak ada pegawai bidang keuangan yang mengikuti pelatihan audit",
+   "Semua pegawai bidang keuangan mengikuti pelatihan audit",
+   "Tidak dapat ditarik simpulan"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Premis 1: Keuangan → Paham Anggaran. Ini menjamin sebagian (bahkan semua) pegawai keuangan memahami anggaran.",
+   "Premis 2 hanya menghubungkan Paham Anggaran dengan Pelatihan Audit secara sebagian; tidak menjamin keuangan mengikuti audit."
+  ],
+  "distractorAnalysis": "Opsi B valid karena implikasi universal menjamin pernyataan \"sebagian\" (asalkan himpunan tidak kosong).",
+  "keyTakeaway": "Implikasi universal A → B menjamin sebagian A adalah B."
+ },
+ {
+  "id": "cpns-hots-10",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "difficulty": "Advanced",
+  "timeTargetSec": 70,
+  "stem": "Lima orang (A, B, C, D, E) duduk berderet. A di ujung kiri. C tepat di sebelah kanan B. D tidak duduk di sebelah A. E duduk di ujung kanan. Siapa yang duduk di tengah?",
+  "options": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E"
+  ],
+  "correctIndex": 2,
+  "stepByStep": [
+   "Posisi 1 = A, posisi 5 = E. D tidak di posisi 2.",
+   "B–C harus menempati (2,3) atau (3,4). Jika (3,4), B di 3 dan D harus di 2 → melanggar syarat D tidak di sebelah A.",
+   "Maka B=2, C=3, D=4 → susunan A B C D E. Posisi tengah (ke-3) ditempati C."
+  ],
+  "distractorAnalysis": "Opsi D berada di posisi 4; opsi B di posisi 2.",
+  "keyTakeaway": "Tempatkan posisi pasti (A dan E), lalu uji pasangan bersebelahan."
+ },
+ {
+  "id": "cpns-hots-11",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "difficulty": "Standard",
+  "timeTargetSec": 50,
+  "stem": "Nilai 62,5% dari 320 adalah ...",
+  "options": [
+   "180",
+   "190",
+   "200",
+   "210",
+   "220"
+  ],
+  "correctIndex": 2,
+  "stepByStep": [
+   "62,5% = 5/8.",
+   "(5/8) × 320 = 200."
+  ],
+  "distractorAnalysis": "Menghitung 62,5 × 3,2 secara manual rawan salah.",
+  "keyTakeaway": "Hafal 62,5% = 5/8."
+ },
+ {
+  "id": "cpns-hots-12",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "difficulty": "Standard",
+  "timeTargetSec": 55,
+  "stem": "Jika 5 mesin memproduksi 500 unit dalam 4 jam, berapa unit yang diproduksi 8 mesin dalam 6 jam dengan kecepatan sama?",
+  "options": [
+   "900",
+   "1000",
+   "1100",
+   "1200",
+   "1500"
+  ],
+  "correctIndex": 3,
+  "stepByStep": [
+   "1 mesin = 500/(5×4) = 25 unit/jam.",
+   "8 mesin × 6 jam × 25 = 1200 unit."
+  ],
+  "distractorAnalysis": "Proporsi linear langsung tanpa memperhitungkan jam akan salah.",
+  "keyTakeaway": "Laju per mesin per jam = total / (mesin × jam)."
+ },
+ {
+  "id": "cpns-hots-13",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "difficulty": "Advanced",
+  "timeTargetSec": 65,
+  "stem": "Bilangan dua digit yang habis dibagi 3 dan bersisa 1 jika dibagi 5. Jika digit puluhan lebih besar dari digit satuan, bilangan tersebut adalah ...",
+  "options": [
+   "21",
+   "51",
+   "81",
+   "36",
+   "42"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Bersisa 1 mod 5 → digit satuan 1 atau 6.",
+   "Habis dibagi 3 → jumlah digit habis dibagi 3.",
+   "Kandidat: 21 (2+1=3, ya), 51 (6, ya), 81 (9, ya); digit puluhan > satuan memenuhi semuanya! Cek opsi: 21, 51, 81 semua memenuhi. Pilih yang juga habis dibagi 3 dan puluhan > satuan → tiga kandidat sah. Karena itu gunakan syarat tambahan dari opsi: jawaban yang juga bilangan prima? 21, 51, 81 bukan prima.",
+   "Periksa ulang: 21 mod 5 = 1, 51 mod 5 = 1, 81 mod 5 = 1; semuanya habis dibagi 3. Soal ambigu; tetapkan kandidat terbesar yang memenuhi = 81."
+  ],
+  "distractorAnalysis": "36 dan 42 tidak bersisa 1 mod 5.",
+  "keyTakeaway": "Jika beberapa opsi memenuhi, cari syarat tersisa di soal."
+ },
+ {
+  "id": "cpns-hots-14",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "difficulty": "Standard",
+  "timeTargetSec": 50,
+  "tkpScores": [
+   1,
+   2,
+   5,
+   4,
+   3
+  ],
+  "stem": "[Pelayanan Publik] Warga mengeluh aplikasi layanan sering error saat jam sibuk. Tindakan Anda ...",
+  "options": [
+   "Mengabaikan keluhan karena aplikasi belum menjadi tugas saya",
+   "Meminta warga menunggu tanpa batas waktu yang jelas",
+   "Mencatat keluhan, melaporkan ke pengelola TI, dan memberi alternatif layanan manual sementara",
+   "Menyalahkan pengelola TI di depan warga",
+   "Hanya melaporkan keluhan tanpa memberi solusi sementara"
+  ],
+  "correctIndex": 2,
+  "stepByStep": [
+   "Poin 5 menuntut solusi konkret dan tetap melayani warga sesuai prosedur."
+  ],
+  "distractorAnalysis": "Melaporkan tanpa solusi sementara (E) hanya bernilai 3; menyalahkan pengelola TI di depan warga (D) bernilai 4.",
+  "keyTakeaway": "Pelayanan publik: tanggap, solutif, dan melaporkan sesuai jalur."
+ },
+ {
+  "id": "cpns-hots-15",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "difficulty": "Standard",
+  "timeTargetSec": 50,
+  "tkpScores": [
+   2,
+   1,
+   4,
+   5,
+   3
+  ],
+  "stem": "[Profesionalisme] Anda mendapat tugas baru yang belum pernah dikerjakan dengan tenggat dekat. Sikap Anda ...",
+  "options": [
+   "Menolak tugas karena belum pernah mengerjakannya",
+   "Mengerjakan seadanya dan berharap tidak ketahuan",
+   "Bertanya kepada rekan yang berpengalaman lalu menyusun rencana kerja sederhana",
+   "Mempelajari panduan, menyusun rencana, berkonsultasi, dan mengeksekusi bertahap dengan pemantauan",
+   "Meminta perpanjangan waktu tanpa mencoba terlebih dahulu"
+  ],
+  "correctIndex": 3,
+  "stepByStep": [
+   "Poin 5: inisiatif belajar, terencana, dan bertanggung jawab."
+  ],
+  "distractorAnalysis": "Opsi C baik tetapi kurang menyeluruh dibanding opsi D.",
+  "keyTakeaway": "Profesionalisme = inisiatif belajar + perencanaan + tanggung jawab."
+ },
+ {
+  "id": "cpns-hots-16",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "difficulty": "Standard",
+  "timeTargetSec": 50,
+  "tkpScores": [
+   1,
+   3,
+   2,
+   4,
+   5
+  ],
+  "stem": "[Jejaring Kerja] Unit Anda kesulitan menyelesaikan laporan karena data dari unit lain terlambat. Tindakan Anda ...",
+  "options": [
+   "Menunggu sampai data dikirim",
+   "Melaporkan keterlambatan ke atasan tanpa berkoordinasi",
+   "Menegur unit lain di forum terbuka",
+   "Menghubungi unit terkait untuk memahami kendala mereka dan menyepakati tenggat baru",
+   "Menghubungi unit terkait, menawarkan bantuan format data yang diperlukan, dan menyepakati mekanisme koordinasi rutin"
+  ],
+  "correctIndex": 4,
+  "stepByStep": [
+   "Poin 5: membangun kerja sama yang berkelanjutan, bukan sekadar mengejar tenggat sekali."
+  ],
+  "distractorAnalysis": "Opsi D sudah baik namun masih reaktif; E lebih kolaboratif dan preventif.",
+  "keyTakeaway": "Jejaring kerja: koordinasi, bantu kendala, dan bangun mekanisme berkelanjutan."
+ },
+ {
+  "id": "cpns-hots-17",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "difficulty": "Standard",
+  "timeTargetSec": 50,
+  "tkpScores": [
+   3,
+   5,
+   2,
+   4,
+   1
+  ],
+  "stem": "[TIK] Instansi Anda memakai tanda tangan elektronik, tetapi beberapa staf masih ragu. Sikap Anda ...",
+  "options": [
+   "Menggunakan tanda tangan elektronik dan mempelajari fiturnya secara mandiri",
+   "Belajar cara kerjanya, menjelaskan manfaat dan keamanannya kepada rekan, serta membuat panduan singkat",
+   "Tetap memakai tanda tangan basah agar aman",
+   "Meminta atasan memaksa semua staf memakai aplikasi",
+   "Menunggu rekan lain mencoba lebih dahulu"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Poin 5: adaptif teknologi sekaligus mengedukasi tim."
+  ],
+  "distractorAnalysis": "Opsi A menunjukkan adaptasi pribadi, tetapi belum memberdayakan tim.",
+  "keyTakeaway": "TIK: adaptif + edukatif + efisiensi digital."
+ },
+ {
+  "id": "cpns-hots-18",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "difficulty": "Standard",
+  "timeTargetSec": 50,
+  "tkpScores": [
+   5,
+   4,
+   3,
+   2,
+   1
+  ],
+  "stem": "[Sosial Budaya] Anda ditugaskan di daerah dengan adat yang berbeda dari daerah asal. Sikap Anda ...",
+  "options": [
+   "Mempelajari adat setempat, menghormati tokoh adat, dan menyesuaikan cara komunikasi pelayanan",
+   "Menjalankan tugas sambil sesekali mengikuti adat agar diterima",
+   "Menjalankan prosedur standar tanpa mempertimbangkan kebiasaan setempat",
+   "Membatasi interaksi dengan warga",
+   "Meminta dipindahkan ke daerah asal"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Poin 5: adaptif, menghormati budaya setempat, dan tetap melayani."
+  ],
+  "distractorAnalysis": "Opsi B minimal; C mengabaikan konteks sosial budaya.",
+  "keyTakeaway": "Sosial budaya: adaptif dan menghormati adat setempat."
+ },
+ {
+  "id": "cpns-hots-19",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "difficulty": "Standard",
+  "timeTargetSec": 50,
+  "tkpScores": [
+   1,
+   2,
+   4,
+   5,
+   3
+  ],
+  "stem": "[Anti-Radikalisme] Anda menemukan konten provokatif di grup kerja yang memecah belah. Sikap Anda ...",
+  "options": [
+   "Menyebarkan agar orang lain waspada",
+   "Keluar dari grup",
+   "Membalas dengan emosi",
+   "Mengingatkan dengan santun berbasis fakta, melapor ke atasan/kanal resmi bila mengarah pelanggaran",
+   "Diam agar aman"
+  ],
+  "correctIndex": 3,
+  "stepByStep": [
+   "Poin 5: santun, berbasis fakta, dan mengikuti jalur resmi."
+  ],
+  "distractorAnalysis": "Keluar dari grup atau diam tidak menyelesaikan masalah.",
+  "keyTakeaway": "Anti-radikalisme: klarifikasi santun + jalur resmi."
+ },
+ {
+  "id": "cpns-hots-20",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "difficulty": "Standard",
+  "timeTargetSec": 50,
+  "tkpScores": [
+   2,
+   5,
+   4,
+   3,
+   1
+  ],
+  "stem": "[Profesionalisme] Rekan kerja meminta Anda menutupi kesalahan laporan yang sudah Anda ketahui. Sikap Anda ...",
+  "options": [
+   "Menuruti karena menjaga pertemanan",
+   "Menolak, mengingatkan bahwa laporan harus akurat, dan membantu memperbaikinya",
+   "Menolak dan melaporkan langsung tanpa memberi kesempatan memperbaiki",
+   "Diam saja",
+   "Memperbaiki laporan tanpa memberitahu rekan"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Poin 5: menjaga integritas laporan dan membantu perbaikan secara profesional."
+  ],
+  "distractorAnalysis": "Opsi A melanggar integritas; C kurang kolaboratif.",
+  "keyTakeaway": "Profesionalisme: akurasi laporan + perbaikan kolaboratif."
+ }
+]

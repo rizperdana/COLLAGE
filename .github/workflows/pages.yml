@@ -30,11 +30,11 @@ jobs:
         with:
           node-version: 24
       - name: Syntax check JS modules
-        run: for f in js/*.js js/data/*.js js/views/*.js; do node --check "$f"; done
+        run: for f in js/*.js js/data/*.js js/views/*.js js/engine/*.js sw.js; do node --check "$f"; done
       - name: Stage static app
         run: |
           mkdir -p _site
-          cp index.html _site/
+          cp index.html icon.svg manifest.json sw.js START_HERE.md _site/
           cp -r css js _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4

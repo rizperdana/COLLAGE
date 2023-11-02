@@ -1,0 +1,26 @@
+// EduReels (TikTok-Style Vertical Study Feed) Relevance Scorer in Blood
+
+namespace collage_engine
+
+@export("score_reel_relevance")
+pub fn score_reel_relevance(
+    matches_focus_track: u64,
+    matches_weak_topic: u64,
+    is_unseen: u64,
+    is_bookmarked: u64,
+    difficulty_level: u64
+) -> u64 {
+    let score: u64 = 10
+    if matches_focus_track > 0 { score = score + 80 }
+    if matches_weak_topic > 0 { score = score + 50 }
+    if is_unseen > 0 { score = score + 30 }
+    if is_bookmarked > 0 { score = score + 15 }
+    let diff_bonus = if difficulty_level <= 3 { difficulty_level * 5 } else { 15 }
+    score + diff_bonus
+}
+
+test "focus track outranks off-track" {
+    let on_track = score_reel_relevance(1, 1, 1, 0, 2)
+    let off_track = score_reel_relevance(0, 0, 1, 0, 2)
+    assert on_track > off_track
+}

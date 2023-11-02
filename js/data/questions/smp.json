@@ -1,0 +1,492 @@
+[
+ {
+  "id": "base-smp-1",
+  "track": "smp",
+  "type": "single",
+  "subtest": "FPB & KPK",
+  "difficulty": "Foundation",
+  "timeTargetSec": 50,
+  "stem": "Lampu A menyala tiap 6 menit, Lampu B tiap 8 menit. Keduanya menyala bersamaan pukul 07.15. Pukul berapa menyala bersamaan lagi?",
+  "options": [
+   "07.29",
+   "07.35",
+   "07.39",
+   "07.45",
+   "08.03"
+  ],
+  "correctIndex": 2,
+  "stepByStep": [
+   "KPK(6, 8) = 24 menit → 07.15 + 24 menit = 07.39."
+  ],
+  "distractorAnalysis": "07.29 salah menjumlahkan 6 + 8.",
+  "keyTakeaway": "Bersamaan lagi = KPK."
+ },
+ {
+  "id": "base-smp-2",
+  "track": "smp",
+  "type": "single",
+  "subtest": "Jarak-Kecepatan-Waktu",
+  "difficulty": "Foundation",
+  "timeTargetSec": 50,
+  "stem": "Bus berangkat pukul 08.00 dan tiba pukul 10.30 menempuh jarak 150 km. Kecepatan rata-rata bus adalah...",
+  "options": [
+   "50 km/jam",
+   "55 km/jam",
+   "60 km/jam",
+   "65 km/jam",
+   "75 km/jam"
+  ],
+  "correctIndex": 2,
+  "stepByStep": [
+   "Waktu = 2 jam 30 menit = 2,5 jam. K = 150 / 2,5 = 60 km/jam."
+  ],
+  "distractorAnalysis": "30 menit = 0,5 jam, bukan 0,3 jam.",
+  "keyTakeaway": "Konversi menit ke jam dibagi 60."
+ },
+ {
+  "id": "base-smp-3",
+  "track": "smp",
+  "type": "single",
+  "subtest": "Skala Peta",
+  "difficulty": "Foundation",
+  "timeTargetSec": 50,
+  "stem": "Pada peta berskala 1 : 500.000, jarak Kota P dan Q adalah 6 cm. Jarak sebenarnya adalah...",
+  "options": [
+   "3 km",
+   "15 km",
+   "30 km",
+   "60 km",
+   "300 km"
+  ],
+  "correctIndex": 2,
+  "stepByStep": [
+   "Coret 5 nol pada skala → 1 cm = 5 km. Maka 6 cm = 6 × 5 = 30 km."
+  ],
+  "distractorAnalysis": "300 km kurang mencoret satu nol.",
+  "keyTakeaway": "Coret 5 nol pada skala untuk langsung jadi km."
+ },
+ {
+  "id": "base-smp-4",
+  "track": "smp",
+  "type": "single",
+  "subtest": "IPA Dasar",
+  "difficulty": "Foundation",
+  "timeTargetSec": 40,
+  "stem": "Perubahan wujud benda dari gas langsung menjadi padat (seperti terbentuknya salju atau bunga es) disebut...",
+  "options": [
+   "Menyublim",
+   "Mengkristal (Deposisi)",
+   "Mengembun",
+   "Membeku",
+   "Mencair"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Gas → Padat = Mengkristal (Deposisi); Padat → Gas = Menyublim."
+  ],
+  "distractorAnalysis": "Jangan tertukar dengan Menyublim (kapur barus).",
+  "keyTakeaway": "Gas→Padat = Mengkristal; Padat→Gas = Menyublim."
+ },
+ {
+  "id": "base-smp-5",
+  "track": "smp",
+  "type": "single",
+  "subtest": "FPB & KPK",
+  "difficulty": "Foundation",
+  "timeTargetSec": 55,
+  "stem": "Bu Sari memiliki 24 apel dan 36 jeruk yang akan dimasukkan ke beberapa kantong plastik dengan isi sama banyak. Berapa jumlah kantong TERBANYAK yang bisa dibuat?",
+  "options": [
+   "6 kantong",
+   "8 kantong",
+   "12 kantong",
+   "18 kantong",
+   "72 kantong"
+  ],
+  "correctIndex": 2,
+  "stepByStep": [
+   "Kata kunci 'dibagi sama banyak, jumlah kantong terbanyak' → FPB(24, 36) = 12 kantong."
+  ],
+  "distractorAnalysis": "72 adalah KPK, bukan FPB.",
+  "keyTakeaway": "Membagi barang ke paket sama banyak = FPB."
+ },
+ {
+  "id": "base-smp-6",
+  "track": "smp",
+  "type": "single",
+  "subtest": "Persen & Diskon",
+  "difficulty": "Foundation",
+  "timeTargetSec": 45,
+  "stem": "Harga sebuah tas sekolah Rp200.000 mendapat diskon 25%. Berapa uang yang harus dibayar?",
+  "options": [
+   "Rp50.000",
+   "Rp125.000",
+   "Rp150.000",
+   "Rp160.000",
+   "Rp175.000"
+  ],
+  "correctIndex": 2,
+  "stepByStep": [
+   "Diskon 25% berarti bayar 75% (= 3/4) → (3/4) × Rp200.000 = Rp150.000."
+  ],
+  "distractorAnalysis": "Rp50.000 adalah besar diskonnya, bukan harga yang dibayar.",
+  "keyTakeaway": "Bayar = (100% - Diskon%) × Harga Awal."
+ },
+ {
+  "id": "smp-hots-01",
+  "track": "smp",
+  "type": "single",
+  "subtest": "FPB & KPK",
+  "difficulty": "Standard",
+  "timeTargetSec": 55,
+  "stem": "Bus A berangkat setiap 12 menit dan bus B setiap 18 menit. Jika keduanya berangkat bersama pukul 08.00, mereka berangkat bersama lagi pukul ...",
+  "options": [
+   "08.24",
+   "08.36",
+   "08.48",
+   "09.00",
+   "09.06"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "KPK(12,18) = 36 menit.",
+   "08.00 + 36 menit = 08.36."
+  ],
+  "distractorAnalysis": "24 menit adalah KPK(12,8) bukan 12,18.",
+  "keyTakeaway": "Berangkat bersama lagi = KPK."
+ },
+ {
+  "id": "smp-hots-02",
+  "track": "smp",
+  "type": "single",
+  "subtest": "FPB & KPK",
+  "difficulty": "Standard",
+  "timeTargetSec": 55,
+  "stem": "Bu Rina memiliki 42 kue dan 56 permen yang akan dimasukkan ke dalam beberapa kantong dengan isi sama banyak. Jumlah kantong terbanyak yang dapat dibuat adalah ...",
+  "options": [
+   "6",
+   "7",
+   "12",
+   "14",
+   "28"
+  ],
+  "correctIndex": 3,
+  "stepByStep": [
+   "FPB(42,56): 42 = 2×3×7; 56 = 2³×7 → FPB = 14."
+  ],
+  "distractorAnalysis": "28 dan 7 adalah faktor tetapi bukan FPB terbesar.",
+  "keyTakeaway": "Kantong terbanyak dengan isi sama = FPB."
+ },
+ {
+  "id": "smp-hots-03",
+  "track": "smp",
+  "type": "single",
+  "subtest": "Jarak-Kecepatan-Waktu",
+  "difficulty": "Standard",
+  "timeTargetSec": 55,
+  "stem": "Sebuah sepeda menempuh 36 km dalam 2 jam. Kecepatan rata-rata sepeda adalah ...",
+  "options": [
+   "12 km/jam",
+   "16 km/jam",
+   "18 km/jam",
+   "20 km/jam",
+   "72 km/jam"
+  ],
+  "correctIndex": 2,
+  "stepByStep": [
+   "K = J / W = 36 / 2 = 18 km/jam."
+  ],
+  "distractorAnalysis": "72 km/jam berasal dari 36 × 2.",
+  "keyTakeaway": "K = J / W."
+ },
+ {
+  "id": "smp-hots-04",
+  "track": "smp",
+  "type": "single",
+  "subtest": "Jarak-Kecepatan-Waktu",
+  "difficulty": "Standard",
+  "timeTargetSec": 55,
+  "stem": "Andi berjalan dengan kecepatan 4 km/jam selama 45 menit. Jarak yang ditempuh Andi adalah ...",
+  "options": [
+   "2 km",
+   "2,5 km",
+   "3 km",
+   "3,5 km",
+   "4 km"
+  ],
+  "correctIndex": 2,
+  "stepByStep": [
+   "45 menit = 45/60 = 0,75 jam.",
+   "J = 4 × 0,75 = 3 km."
+  ],
+  "distractorAnalysis": "Mengubah 45 menit menjadi 0,45 jam memberi 1,8 km.",
+  "keyTakeaway": "Ubah menit ke jam: menit / 60."
+ },
+ {
+  "id": "smp-hots-05",
+  "track": "smp",
+  "type": "single",
+  "subtest": "Skala Peta",
+  "difficulty": "Standard",
+  "timeTargetSec": 50,
+  "stem": "Jarak dua kota pada peta 8 cm. Jika skala peta 1 : 250.000, jarak sebenarnya adalah ...",
+  "options": [
+   "2 km",
+   "10 km",
+   "20 km",
+   "25 km",
+   "200 km"
+  ],
+  "correctIndex": 2,
+  "stepByStep": [
+   "1 : 250.000 → 1 cm = 2,5 km.",
+   "8 cm × 2,5 km = 20 km."
+  ],
+  "distractorAnalysis": "Mengabaikan skala dan mengira 8 × 25 = 200.",
+  "keyTakeaway": "Coret 5 nol pada skala → km per cm."
+ },
+ {
+  "id": "smp-hots-06",
+  "track": "smp",
+  "type": "single",
+  "subtest": "Persen & Diskon",
+  "difficulty": "Standard",
+  "timeTargetSec": 50,
+  "stem": "Harga buku Rp80.000 mendapat diskon 20% lalu dikenai pajak 10% dari harga setelah diskon. Total yang dibayar adalah ...",
+  "options": [
+   "Rp64.000",
+   "Rp68.000",
+   "Rp70.400",
+   "Rp72.000",
+   "Rp88.000"
+  ],
+  "correctIndex": 2,
+  "stepByStep": [
+   "Setelah diskon: 80.000 × 0,8 = 64.000.",
+   "Pajak 10%: 64.000 × 1,1 = 70.400."
+  ],
+  "distractorAnalysis": "64.000 lupa menambahkan pajak.",
+  "keyTakeaway": "Diskon dan pajak dihitung berurutan dengan faktor pengali."
+ },
+ {
+  "id": "smp-hots-07",
+  "track": "smp",
+  "type": "single",
+  "subtest": "Persen & Diskon",
+  "difficulty": "Standard",
+  "timeTargetSec": 50,
+  "stem": "Pecahan 3/8 jika diubah menjadi persen adalah ...",
+  "options": [
+   "30%",
+   "33,3%",
+   "37,5%",
+   "62,5%",
+   "75%"
+  ],
+  "correctIndex": 2,
+  "stepByStep": [
+   "3/8 = 0,375 = 37,5%."
+  ],
+  "distractorAnalysis": "62,5% adalah 5/8.",
+  "keyTakeaway": "1/8 = 12,5% → 3/8 = 37,5%."
+ },
+ {
+  "id": "smp-hots-08",
+  "track": "smp",
+  "type": "single",
+  "subtest": "IPA Dasar",
+  "difficulty": "Standard",
+  "timeTargetSec": 50,
+  "stem": "Perubahan wujud dari cair menjadi gas disebut ...",
+  "options": [
+   "Menguap",
+   "Mengembun",
+   "Membeku",
+   "Menyublim",
+   "Mengkristal"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Cair → gas = menguap (evaporasi)."
+  ],
+  "distractorAnalysis": "Mengembun adalah gas → cair.",
+  "keyTakeaway": "Cair→gas = menguap; gas→cair = mengembun."
+ },
+ {
+  "id": "smp-hots-09",
+  "track": "smp",
+  "type": "single",
+  "subtest": "IPA Dasar",
+  "difficulty": "Standard",
+  "timeTargetSec": 50,
+  "stem": "Rantai makanan pada ekosistem sawah: padi → belalang → katak → ular. Organisme yang berperan sebagai konsumen tingkat I adalah ...",
+  "options": [
+   "Padi",
+   "Belalang",
+   "Katak",
+   "Ular",
+   "Jamur"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Produsen = padi; konsumen I = pemakan produsen = belalang."
+  ],
+  "distractorAnalysis": "Katak adalah konsumen II (pemakan belalang).",
+  "keyTakeaway": "Konsumen I = herbivora pemakan produsen."
+ },
+ {
+  "id": "smp-hots-10",
+  "track": "smp",
+  "type": "single",
+  "subtest": "IPA Dasar",
+  "difficulty": "Standard",
+  "timeTargetSec": 50,
+  "stem": "Planet yang paling dekat dengan Matahari adalah ...",
+  "options": [
+   "Venus",
+   "Bumi",
+   "Merkurius",
+   "Mars",
+   "Jupiter"
+  ],
+  "correctIndex": 2,
+  "stepByStep": [
+   "Urutan planet dari Matahari: Merkurius, Venus, Bumi, Mars, ..."
+  ],
+  "distractorAnalysis": "Venus adalah planet terpanas, bukan terdekat.",
+  "keyTakeaway": "Planet terdekat Matahari = Merkurius."
+ },
+ {
+  "id": "smp-hots-11",
+  "track": "smp",
+  "type": "single",
+  "subtest": "Logika & Bilangan",
+  "difficulty": "Standard",
+  "timeTargetSec": 50,
+  "stem": "Bilangan berikutnya dari pola 3, 6, 11, 18, 27, ... adalah ...",
+  "options": [
+   "36",
+   "37",
+   "38",
+   "39",
+   "40"
+  ],
+  "correctIndex": 2,
+  "stepByStep": [
+   "Selisih: 3, 5, 7, 9, ... berikutnya +11 → 27 + 11 = 38."
+  ],
+  "distractorAnalysis": "Mengira polanya +9 setelah 27 sehingga menjadi 36.",
+  "keyTakeaway": "Periksa selisih bertingkat (bilangan ganjil)."
+ },
+ {
+  "id": "smp-hots-12",
+  "track": "smp",
+  "type": "single",
+  "subtest": "Logika & Bilangan",
+  "difficulty": "Standard",
+  "timeTargetSec": 50,
+  "stem": "Jika 5 pensil harganya Rp7.500, harga 8 pensil yang sama adalah ...",
+  "options": [
+   "Rp10.000",
+   "Rp11.000",
+   "Rp12.000",
+   "Rp12.500",
+   "Rp13.500"
+  ],
+  "correctIndex": 2,
+  "stepByStep": [
+   "Harga 1 pensil = 7.500 / 5 = 1.500.",
+   "8 × 1.500 = 12.000."
+  ],
+  "distractorAnalysis": "Mengalikan 8 × 7.500 lalu salah membagi.",
+  "keyTakeaway": "Cari harga satuan terlebih dahulu."
+ },
+ {
+  "id": "smp-hots-13",
+  "track": "smp",
+  "type": "single",
+  "subtest": "Literasi",
+  "difficulty": "Standard",
+  "timeTargetSec": 55,
+  "passage": "Sampah plastik yang dibuang ke sungai terbawa arus ke laut. Di laut, plastik terurai menjadi potongan kecil yang dimakan ikan. Akibatnya, mikroforganisme laut dan manusia yang memakan ikan dapat terpapar partikel plastik.",
+  "stem": "Ide pokok paragraf tersebut adalah ...",
+  "options": [
+   "Ikan laut tidak berbahaya bagi manusia",
+   "Plastik di sungai terbawa ke laut dan masuk rantai makanan",
+   "Semua sampah plastik hancur dengan sendirinya di laut",
+   "Manusia tidak terpengaruh sampah plastik",
+   "Sungai tidak terhubung dengan laut"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Paragraf menjelaskan alur sampah plastik dari sungai ke laut hingga masuk rantai makanan."
+  ],
+  "distractorAnalysis": "Opsi lain bertentangan dengan isi teks.",
+  "keyTakeaway": "Ide pokok mencakup keseluruhan alur teks."
+ },
+ {
+  "id": "smp-hots-14",
+  "track": "smp",
+  "type": "single",
+  "subtest": "Literasi",
+  "difficulty": "Standard",
+  "timeTargetSec": 50,
+  "stem": "Antonim kata \"GIGIH\" adalah ...",
+  "options": [
+   "Tekun",
+   "Ulet",
+   "Malas",
+   "Rajin",
+   "Keras"
+  ],
+  "correctIndex": 2,
+  "stepByStep": [
+   "Gigih = pantang menyerah; antonimnya = malas/cengeng."
+  ],
+  "distractorAnalysis": "Tekun, ulet, rajin adalah sinonim.",
+  "keyTakeaway": "Gigih → antonim: malas."
+ },
+ {
+  "id": "smp-hots-15",
+  "track": "smp",
+  "type": "single",
+  "subtest": "Geometri Dasar",
+  "difficulty": "Standard",
+  "timeTargetSec": 55,
+  "stem": "Luas persegi panjang dengan panjang 12 cm dan lebar 7 cm adalah ...",
+  "options": [
+   "19 cm²",
+   "38 cm²",
+   "84 cm²",
+   "94 cm²",
+   "144 cm²"
+  ],
+  "correctIndex": 2,
+  "stepByStep": [
+   "L = p × l = 12 × 7 = 84 cm²."
+  ],
+  "distractorAnalysis": "38 cm adalah kelilingnya (2×(12+7)).",
+  "keyTakeaway": "Luas persegi panjang = p × l; keliling = 2(p + l)."
+ },
+ {
+  "id": "smp-hots-16",
+  "track": "smp",
+  "type": "single",
+  "subtest": "Geometri Dasar",
+  "difficulty": "Standard",
+  "timeTargetSec": 55,
+  "stem": "Volume kubus dengan panjang rusuk 6 cm adalah ...",
+  "options": [
+   "36 cm³",
+   "72 cm³",
+   "144 cm³",
+   "216 cm³",
+   "432 cm³"
+  ],
+  "correctIndex": 3,
+  "stepByStep": [
+   "V = s³ = 6³ = 216 cm³."
+  ],
+  "distractorAnalysis": "36 adalah luas alas; 432 = 6 × 6 × 12.",
+  "keyTakeaway": "Volume kubus = s³."
+ }
+]

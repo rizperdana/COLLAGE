@@ -1,0 +1,54 @@
+// Core Exam Scoring Engine in Blood (anomalyco/blood)
+// Zero-GC, compile-time ownership, refinement types & property-based tests.
+
+namespace collage_engine
+
+// category: 0 = Umum (TWK>=65, TIU>=80, TKP>=166),
+//           1 = Cumlaude/Diaspora (Total>=311, TIU>=85),
+//           2 = Disabilitas/Papua (Total>=286, TIU>=60)
+@export("score_skd_passing")
+pub fn score_skd_passing(twk: u64, tiu: u64, tkp: u64, category: u64) -> u64 {
+    let total = twk + tiu + tkp
+    let passed = if category == 1 {
+        (total >= 311) && (tiu >= 85)
+    } else if category == 2 {
+        (total >= 286) && (tiu >= 60)
+    } else {
+        (twk >= 65) && (tiu >= 80) && (tkp >= 166)
+    }
+    if passed { 1 } else { 0 }
+}
+
+// UTBK-SNBT IRT Scaled Score Estimator (bounded strictly to 200..1000)
+@export("estimate_utbk_irt")
+pub fn estimate_utbk_irt(
+    easy_correct: u64,
+    med_correct: u64,
+    hard_correct: u64,
+    max_weight: u64
+) -> u64 {
+    if max_weight == 0 {
+        return 200
+    }
+    let raw_weighted = easy_correct + (med_correct * 2) + (hard_correct * 3)
+    let clamped = if raw_weighted > max_weight { max_weight } else { raw_weighted }
+    200 + ((clamped * 800) / max_weight)
+}
+
+pub fn main() -> u64 { 0 }
+
+test "skd passing thresholds 2026" {
+    assert score_skd_passing(65, 80, 166, 0) == 1
+    assert score_skd_passing(64, 100, 190, 0) == 0
+    assert score_skd_passing(70, 85, 156, 1) == 1
+    assert score_skd_passing(50, 60, 176, 2) == 1
+}
+
+test "utbk irt always bounded" (seed: u64, mut random: std.Tape) {
+    let e = random.pick(30)
+    let m = random.pick(30)
+    let h = random.pick(30)
+    let max_w = 1 + random.pick(200)
+    let s = estimate_utbk_irt(e, m, h, max_w)
+    assert s >= 200 && s <= 1000
+}

@@ -1,0 +1,491 @@
+[
+ {
+  "id": "base-sma-1",
+  "track": "sma",
+  "type": "single",
+  "subtest": "Matematika",
+  "difficulty": "Standard",
+  "timeTargetSec": 55,
+  "stem": "Berapakah nilai dari (2026² - 2024²) / 4?",
+  "options": [
+   "1012",
+   "2024",
+   "2025",
+   "4050",
+   "8100"
+  ],
+  "correctIndex": 2,
+  "stepByStep": [
+   "(2026 - 2024)(2026 + 2024) / 4 = (2 × 4050) / 4 = 2025."
+  ],
+  "distractorAnalysis": "4050 lupa dibagi 2 lagi.",
+  "keyTakeaway": "a² - b² = (a - b)(a + b)."
+ },
+ {
+  "id": "base-sma-2",
+  "track": "sma",
+  "type": "single",
+  "subtest": "IPA Fisika",
+  "difficulty": "Standard",
+  "timeTargetSec": 65,
+  "stem": "Dua hambatan 6 Ω dan 3 Ω disusun PARALEL lalu dihubungkan ke baterai 12 V. Berapa kuat arus totalnya?",
+  "options": [
+   "1,33 A",
+   "2 A",
+   "4 A",
+   "6 A",
+   "9 A"
+  ],
+  "correctIndex": 3,
+  "stepByStep": [
+   "R_p = (6×3)/(6+3) = 2 Ω.",
+   "I = V / R_p = 12 / 2 = 6 A."
+  ],
+  "distractorAnalysis": "1,33 A salah menjumlahkan secara seri.",
+  "keyTakeaway": "Dua resistor paralel: R_p = (R₁×R₂)/(R₁+R₂)."
+ },
+ {
+  "id": "base-sma-3",
+  "track": "sma",
+  "type": "single",
+  "subtest": "Matematika",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Tangga 13 m bersandar ke dinding vertikal dengan jarak kaki 5 m dari dinding. Berapa tinggi ujung atas tangga?",
+  "options": [
+   "8 m",
+   "10 m",
+   "11 m",
+   "12 m",
+   "14 m"
+  ],
+  "correctIndex": 3,
+  "stepByStep": [
+   "Tripel Pythagoras (5, 12, 13) → t = 12 m."
+  ],
+  "distractorAnalysis": "8 m salah mengurangkan 13 - 5.",
+  "keyTakeaway": "Hafal Tripel Pythagoras (3,4,5), (5,12,13), (7,24,25), (8,15,17)."
+ },
+ {
+  "id": "base-sma-4",
+  "track": "sma",
+  "type": "single",
+  "subtest": "IPA Biologi",
+  "difficulty": "Foundation",
+  "timeTargetSec": 45,
+  "stem": "Organel sel tempat berlangsungnya respirasi seluler penghasil energi (ATP) adalah...",
+  "options": [
+   "Ribosom",
+   "Mitokondria",
+   "Lisosom",
+   "Badan Golgi",
+   "Vakuola"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Mitokondria menghasilkan ATP; Ribosom membentuk protein."
+  ],
+  "distractorAnalysis": "Jangan tertukar dengan Ribosom.",
+  "keyTakeaway": "Mitokondria = ATP; Ribosom = Protein."
+ },
+ {
+  "id": "base-sma-5",
+  "track": "sma",
+  "type": "single",
+  "subtest": "IPA Fisika",
+  "difficulty": "Standard",
+  "timeTargetSec": 65,
+  "stem": "Sebuah batu bermassa 2 kg dijatuhkan bebas tanpa kecepatan awal dari ketinggian 20 m (g = 10 m/s²). Berapakah kecepatan batu tepat sebelum menyentuh tanah?",
+  "options": [
+   "10 m/s",
+   "15 m/s",
+   "20 m/s",
+   "25 m/s",
+   "40 m/s"
+  ],
+  "correctIndex": 2,
+  "stepByStep": [
+   "Kekekalan energi: mgh = ½mv² → v = √(2gh) = √(2 × 10 × 20) = √400 = 20 m/s."
+  ],
+  "distractorAnalysis": "Massa 2 kg hanyalah pengecoh karena saling meniadakan.",
+  "keyTakeaway": "Jatuh bebas dari diam: v = √(2gh), independen dari massa."
+ },
+ {
+  "id": "base-sma-6",
+  "track": "sma",
+  "type": "single",
+  "subtest": "TPA Verbal",
+  "difficulty": "Foundation",
+  "timeTargetSec": 40,
+  "stem": "Analogi kata: KARNIVORA : SINGA = _____ : _____",
+  "options": [
+   "Omnivora : Sapi",
+   "Herbivora : Kelinci",
+   "Mamalia : Elang",
+   "Reptil : Katak",
+   "Amfibi : Buaya"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Singa adalah contoh Karnivora; Kelinci adalah contoh Herbivora."
+  ],
+  "distractorAnalysis": "Sapi adalah herbivora, bukan omnivora.",
+  "keyTakeaway": "Buat kalimat penghubung identik di kedua sisi analogi."
+ },
+ {
+  "id": "sma-hots-01",
+  "track": "sma",
+  "type": "single",
+  "subtest": "Matematika",
+  "difficulty": "Advanced",
+  "timeTargetSec": 65,
+  "stem": "Persamaan kuadrat x² − 6x + 5 = 0 memiliki akar-akar p dan q. Nilai p² + q² adalah ...",
+  "options": [
+   "16",
+   "21",
+   "26",
+   "31",
+   "36"
+  ],
+  "correctIndex": 2,
+  "stepByStep": [
+   "p + q = 6, p·q = 5.",
+   "p² + q² = (p+q)² − 2pq = 36 − 10 = 26."
+  ],
+  "distractorAnalysis": "Menghitung 6² = 36 tanpa mengurangi 2pq.",
+  "keyTakeaway": "p² + q² = (p+q)² − 2pq."
+ },
+ {
+  "id": "sma-hots-02",
+  "track": "sma",
+  "type": "single",
+  "subtest": "Matematika",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Diketahui segitiga siku-siku dengan panjang sisi tegak 8 cm dan 15 cm. Panjang hipotenusanya adalah ...",
+  "options": [
+   "13 cm",
+   "16 cm",
+   "17 cm",
+   "19 cm",
+   "23 cm"
+  ],
+  "correctIndex": 2,
+  "stepByStep": [
+   "Tripel Pythagoras (8, 15, 17) → hipotenusa 17 cm."
+  ],
+  "distractorAnalysis": "Menjumlahkan 8 + 15 = 23 atau menganggap 15 sebagai hipotenusa.",
+  "keyTakeaway": "Tripel Pythagoras (8, 15, 17)."
+ },
+ {
+  "id": "sma-hots-03",
+  "track": "sma",
+  "type": "single",
+  "subtest": "Matematika",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Keliling lingkaran dengan diameter 14 cm (π = 22/7) adalah ...",
+  "options": [
+   "22 cm",
+   "44 cm",
+   "88 cm",
+   "154 cm",
+   "616 cm"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "K = πd = 22/7 × 14 = 44 cm."
+  ],
+  "distractorAnalysis": "154 adalah luas lingkaran (πr²), bukan keliling.",
+  "keyTakeaway": "Keliling = πd = 2πr."
+ },
+ {
+  "id": "sma-hots-04",
+  "track": "sma",
+  "type": "single",
+  "subtest": "Matematika",
+  "difficulty": "Advanced",
+  "timeTargetSec": 70,
+  "stem": "Jika 2x + 3y = 12 dan x − y = 1, maka nilai x + y adalah ...",
+  "options": [
+   "3",
+   "4",
+   "5",
+   "6",
+   "7"
+  ],
+  "correctIndex": 2,
+  "stepByStep": [
+   "Dari x − y = 1 → x = y + 1.",
+   "2(y+1) + 3y = 12 → 5y = 10 → y = 2, x = 3.",
+   "x + y = 5."
+  ],
+  "distractorAnalysis": "Menjawab 3 adalah nilai x saja; 4 adalah nilai 2y.",
+  "keyTakeaway": "Substitusi satu persamaan ke persamaan lain."
+ },
+ {
+  "id": "sma-hots-05",
+  "track": "sma",
+  "type": "single",
+  "subtest": "Matematika",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Hasil dari (3x − 2)² adalah ...",
+  "options": [
+   "9x² − 4",
+   "9x² − 6x + 4",
+   "9x² − 12x + 4",
+   "9x² + 12x − 4",
+   "3x² − 12x + 4"
+  ],
+  "correctIndex": 2,
+  "stepByStep": [
+   "(a−b)² = a² − 2ab + b² → 9x² − 12x + 4."
+  ],
+  "distractorAnalysis": "9x² − 4 lupa suku tengah.",
+  "keyTakeaway": "(a−b)² = a² − 2ab + b²."
+ },
+ {
+  "id": "sma-hots-06",
+  "track": "sma",
+  "type": "single",
+  "subtest": "Matematika",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Jumlah sudut dalam segi delapan (oktagon) adalah ...",
+  "options": [
+   "720°",
+   "900°",
+   "1080°",
+   "1260°",
+   "1440°"
+  ],
+  "correctIndex": 2,
+  "stepByStep": [
+   "(n−2)×180° = (8−2)×180° = 1080°."
+  ],
+  "distractorAnalysis": "900° adalah segi tujuh, 1260° segi sembilan.",
+  "keyTakeaway": "Jumlah sudut dalam segi-n = (n−2) × 180°."
+ },
+ {
+  "id": "sma-hots-07",
+  "track": "sma",
+  "type": "single",
+  "subtest": "IPA Fisika",
+  "difficulty": "Standard",
+  "timeTargetSec": 65,
+  "stem": "Sebuah benda bermassa 4 kg bergerak dengan kecepatan 5 m/s. Energi kinetik benda tersebut adalah ...",
+  "options": [
+   "10 J",
+   "20 J",
+   "40 J",
+   "50 J",
+   "100 J"
+  ],
+  "correctIndex": 3,
+  "stepByStep": [
+   "Ek = ½mv² = ½ × 4 × 25 = 50 J."
+  ],
+  "distractorAnalysis": "40 J salah mengalikan m×v tanpa ½ dan kuadrat.",
+  "keyTakeaway": "Ek = ½mv²."
+ },
+ {
+  "id": "sma-hots-08",
+  "track": "sma",
+  "type": "single",
+  "subtest": "IPA Fisika",
+  "difficulty": "Standard",
+  "timeTargetSec": 65,
+  "stem": "Dua muatan listrik masing-masing 2 μC dan 3 μC terpisah 3 cm di ruang hampa (k = 9×10⁹ N·m²/C²). Gaya Coulomb antara keduanya adalah ...",
+  "options": [
+   "30 N",
+   "45 N",
+   "60 N",
+   "90 N",
+   "120 N"
+  ],
+  "correctIndex": 2,
+  "stepByStep": [
+   "F = k q₁ q₂ / r² = 9×10⁹ × (2×10⁻⁶)(3×10⁻⁶) / (3×10⁻²)²",
+   "= 9×10⁹ × 6×10⁻¹² / 9×10⁻⁴ = 54×10⁻³ / 9×10⁻⁴ = 60 N."
+  ],
+  "distractorAnalysis": "Lupa mengubah cm ke m atau mengkuadratkan r.",
+  "keyTakeaway": "F = k q₁q₂/r²; konversi cm → m dan μC → C."
+ },
+ {
+  "id": "sma-hots-09",
+  "track": "sma",
+  "type": "single",
+  "subtest": "IPA Fisika",
+  "difficulty": "Standard",
+  "timeTargetSec": 65,
+  "stem": "Sebuah benda dimasukkan ke dalam air dan tenggelam sebagian. Gaya apung yang bekerja pada benda tersebut sama dengan ...",
+  "options": [
+   "Berat benda seluruhnya",
+   "Berat zat cair yang dipindahkan",
+   "Massa benda",
+   "Volume benda",
+   "Tekanan udara"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Hukum Archimedes: gaya apung = berat zat cair yang dipindahkan."
+  ],
+  "distractorAnalysis": "Berat benda seluruhnya berlaku untuk benda terapung/tenggelam sempurna? Untuk tenggelam sebagian, gaya apung = berat zat cair terpindahkan.",
+  "keyTakeaway": "Hukum Archimedes: Fa = ρ_cair · g · V_tercelup."
+ },
+ {
+  "id": "sma-hots-10",
+  "track": "sma",
+  "type": "single",
+  "subtest": "IPA Biologi",
+  "difficulty": "Standard",
+  "timeTargetSec": 55,
+  "stem": "Proses fotosintesis berlangsung di organel ...",
+  "options": [
+   "Mitokondria",
+   "Ribosom",
+   "Kloroplas",
+   "Lisosom",
+   "Badan Golgi"
+  ],
+  "correctIndex": 2,
+  "stepByStep": [
+   "Kloroplas mengandung klorofil dan tempat fotosintesis."
+  ],
+  "distractorAnalysis": "Mitokondria tempat respirasi sel.",
+  "keyTakeaway": "Kloroplas = fotosintesis; mitokondria = respirasi."
+ },
+ {
+  "id": "sma-hots-11",
+  "track": "sma",
+  "type": "single",
+  "subtest": "IPA Biologi",
+  "difficulty": "Standard",
+  "timeTargetSec": 55,
+  "stem": "Persilangan antara individu heterozigot (Aa) dengan individu homozigot resesif (aa) akan menghasilkan perbandingan fenotipe ...",
+  "options": [
+   "1 : 1",
+   "1 : 2 : 1",
+   "3 : 1",
+   "9 : 3 : 3 : 1",
+   "Semua sama"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Gamet Aa: A, a; gamet aa: a. Keturunan: Aa (50%) dan aa (50%) → 1 : 1."
+  ],
+  "distractorAnalysis": "3 : 1 berasal dari Aa × Aa.",
+  "keyTakeaway": "Uji silang Aa × aa → 1 : 1."
+ },
+ {
+  "id": "sma-hots-12",
+  "track": "sma",
+  "type": "single",
+  "subtest": "IPA Biologi",
+  "difficulty": "Standard",
+  "timeTargetSec": 55,
+  "stem": "Fungsi utama sel darah merah (eritrosit) adalah ...",
+  "options": [
+   "Menghasilkan antibodi",
+   "Mengangkut oksigen",
+   "Membekukan darah",
+   "Mencerna bakteri",
+   "Memproduksi hormon"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Eritrosit mengandung hemoglobin untuk mengangkut oksigen."
+  ],
+  "distractorAnalysis": "Antibodi dihasilkan limfosit; pembekuan oleh trombosit.",
+  "keyTakeaway": "Eritrosit = transport O₂ via hemoglobin."
+ },
+ {
+  "id": "sma-hots-13",
+  "track": "sma",
+  "type": "single",
+  "subtest": "TPA Verbal",
+  "difficulty": "Standard",
+  "timeTargetSec": 45,
+  "stem": "DOKTER : STETOSKOP = _____ : _____",
+  "options": [
+   "Petani : Cangkul",
+   "Siswa : Buku",
+   "Polisi : Kantor",
+   "Guru : Murid",
+   "Pilot : Awan"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Stetoskop adalah alat kerja dokter; cangkul adalah alat kerja petani."
+  ],
+  "distractorAnalysis": "Buku adalah sumber belajar siswa, bukan alat kerja khas seperti stetoskop.",
+  "keyTakeaway": "Analogi hubungan: profesi : alat kerja khas."
+ },
+ {
+  "id": "sma-hots-14",
+  "track": "sma",
+  "type": "single",
+  "subtest": "TPA Verbal",
+  "difficulty": "Standard",
+  "timeTargetSec": 45,
+  "stem": "Sinonim kata \"RELATIF\" adalah ...",
+  "options": [
+   "Mutlak",
+   "Nisbi",
+   "Pasti",
+   "Tetap",
+   "Bulat"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Relatif = nisbi (tidak mutlak)."
+  ],
+  "distractorAnalysis": "Mutlak adalah antonim.",
+  "keyTakeaway": "Relatif = nisbi."
+ },
+ {
+  "id": "sma-hots-15",
+  "track": "sma",
+  "type": "single",
+  "subtest": "Bahasa Inggris",
+  "difficulty": "Standard",
+  "timeTargetSec": 55,
+  "stem": "Choose the sentence with the correct grammar.",
+  "options": [
+   "She don’t like to study at night.",
+   "She doesn’t likes studying at night.",
+   "She doesn’t like studying at night.",
+   "She not like studying at night.",
+   "She didn’t liked studying at night."
+  ],
+  "correctIndex": 2,
+  "stepByStep": [
+   "Third person singular negative: does not (doesn’t) + base verb → doesn’t like studying."
+  ],
+  "distractorAnalysis": "Opsi B menambahkan -s setelah doesn’t.",
+  "keyTakeaway": "doesn’t/does not + verb1."
+ },
+ {
+  "id": "sma-hots-16",
+  "track": "sma",
+  "type": "single",
+  "subtest": "Bahasa Inggris",
+  "difficulty": "Standard",
+  "timeTargetSec": 55,
+  "stem": "The library is located _____ the post office and the bank.",
+  "options": [
+   "among",
+   "between",
+   "through",
+   "across",
+   "along"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Between digunakan untuk dua benda/posisi yang jelas → between the post office and the bank."
+  ],
+  "distractorAnalysis": "Among untuk lebih dari dua atau kelompok.",
+  "keyTakeaway": "Between = dua; among = banyak/kelompok."
+ }
+]

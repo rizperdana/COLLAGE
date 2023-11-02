@@ -1,61 +1,38 @@
-# COLLAGE — Global College Entrance Mastery Hub
+# COLLAGE — Platform Persiapan Ujian Masuk (Frontend-First + Blood WASM)
 
-A zero-build static web application for GitHub Pages (`https://rizperdana.github.io/COLLAGE`), uniting worldwide university entrance preparation in one local-first learning platform.
+Aplikasi web statis tanpa build untuk persiapan **UTBK-SNBT, CPNS SKD, Sekolah Kedinasan, Masuk SMA Unggulan, dan Masuk SMP** di Indonesia. Semua progres tersimpan secara lokal di perangkat; tidak memerlukan backend.
 
-## What is included
-- **Exam Atlas (73 entrance systems):** 10 in-depth entries (Digital SAT, UTBK-SNBT, JEE Main & Advanced, Gaokao, UK A-Levels/UCAT, Suneung/CSAT, EJU & Kyotsu, Abitur & TestAS, IB Diploma, IELTS/TOEFL) plus 63 worldwide practice-preview entries merged from the previous multi-country catalog.
-- **Curriculum (30 modules):** 8 first-principles modules plus 22 UTBK-SNBT 2027 modules migrated from the legacy app (mental models, step-by-step method, formula cards, worked examples with trap alerts, quick checks).
-- **Question bank (730 questions):** step-by-step solutions, distractor analysis, and key takeaways. Includes original practice items only — not official exam papers.
-- **Formula Vault (72 flashcards):** flip cards with self-rating (`Again`, `Good`, `Mastered`) and a searchable cheat sheet.
-- **CBT Practice & Tryout Arena:** Study Drill (instant explanations) and Timed CBT Exam Mode (countdown timer, navigator palette, flags, score history).
-- **Study Planner & Analytics:** local progress, streak, and a generated 3-phase battle plan.
-- **Zero-build:** native ES modules only. No npm dependencies, no build step, no remote fonts or CDN.
+## Fitur
+- **5 jalur seleksi nasional** — UTBK-SNBT, CPNS SKD, Kedinasan, SMA, SMP dengan skor & ambang batas sesuai aturan 2026.
+- **EduReels** — 85 kartu micro-learning vertikal ala TikTok dengan scroll position terjaga, like/simpan, dan filter kelemahan.
+- **Tryout CBT** — 207 soal HOTS (PG, Pilihan Majemuk Kompleks Benar/Salah, Isian Singkat) yang dimuat lazy per jalur lewat JSON.
+- **Simulator Penuh** — UTBK 7 subtes dengan blocking time 195 menit dan SKD CAT BKN 100 menit.
+- **Materi Inti** — 45 modul mendalam dengan rendering rumus KaTeX (CDN progressive, fallback teks).
+- **Peringkat & XP** — 5 tier, papan peringkat lokal, backup/restore JSON.
+- **Blood WASM Engine** — modul `blood/src/*.blood` yang dikompilasi ke `js/engine/wasm/collage_engine.wasm`, dengan fallback JS mirror.
+- **Offline PWA** — `sw.js`, `manifest.json`, dan `icon.svg` untuk caching aset shell.
 
-## Structure
-```
-index.html          App shell: sidebar, topbar, mobile nav, modal
-css/
-  tokens.css        Theme variables (Dark Obsidian default + Paper Light)
-  layout.css        Grid shell, sticky topbar, responsive breakpoints
-  components.css    Cards, callouts, CBT palette, flashcards, modals
-js/
-  app.js            Router, global search, keyboard shortcuts, state bootstrap
-  escape.js         HTML escaping helper for interpolated data
-  store.js          LocalStorage persistence
-  data/
-    exams.js        Exam definitions (73)
-    curriculum.js   Study modules (30)
-    questions.js    CBT question bank (730)
-    flashcards.js   Recall cards (72)
-  views/
-    atlasView.js    Exam Atlas + blueprint modal
-    studyView.js    Lesson reader + quick check
-    practiceView.js Study drill + timed CBT simulator
-    vaultView.js    Flashcards + cheat sheet
-    plannerView.js  Progress analytics + roadmap
-docs/
-  CONTENT_SCHEMA.json   Schema for extending data files
-  ROADMAP_TASKS.md      Backlog
-  LEGACY-SOURCES.md     Source links carried over from the legacy catalog
-```
-
-## Run locally
-Native ES modules require HTTP rather than `file://`:
+## Menjalankan Lokal
 ```bash
 python3 -m http.server 8080
-# or
-npx serve .
+# buka http://localhost:8080
 ```
-Then open `http://localhost:8080`.
 
-## Data contract
-All four data modules follow `docs/CONTENT_SCHEMA.json`:
-- `Exam`: id, name, country, flag, region, shortCode, scoring, duration, difficulty, acceptance, sections, scoringMechanics, strategyPlaybook, recommendedLessons
-- `Lesson`: id, pillar, title, level, readTime, exams, summary, mentalModel, howToSteps, formulas, workedExample, proTips, quickCheck
-- `Question`: id, exam, subject, difficulty, timeTargetSec, stem, options, correctIndex, stepByStep, distractorAnalysis, keyTakeaway
-- `Flashcard`: id, category, front, back, whenToUse
+## Struktur
+```
+index.html               Shell aplikasi
+css/                     tokens.css, layout.css, components.css
+js/app.js, js/store.js   Router + state lokal
+js/data/                 tracks, curriculum, reels, questions loader + JSON per jalur
+js/engine/               bloodBridge.js, katex.js, wasm/collage_engine.wasm
+js/views/                home, reels, study, practice, rank
+blood/                   Sumber Blood + package.blood
+sw.js, manifest.json     Dukungan PWA offline
+docs/                    BLOOD_WASM_GUIDE.md, CONTENT_SCHEMA.json, ROADMAP_TASKS.md
+```
 
-Content boundary: bundled questions, lessons, passages, and explanations are original practice material authored for COLLAGE. Official exam rules, dates, and scoring vary by board; verify with the official source. Legacy source links are listed in `docs/LEGACY-SOURCES.md`.
-
-## Deploy
-Push the repository root to `main` of `rizperdana/COLLAGE` with GitHub Pages deploying from the repository root (`main` / `/`). No build step.
+## Kompilasi ulang Blood (opsional)
+```bash
+cd blood && blood check && blood test
+blood build --target wasm32-unknown-unknown --release --emit cdylib -o ../js/engine/wasm/collage_engine.wasm
+```

@@ -30,12 +30,17 @@ jobs:
         with:
           node-version: 24
       - name: Syntax check JS modules
-        run: for f in js/*.js js/data/*.js js/views/*.js js/engine/*.js sw.js; do node --check "$f"; done
+        run: |
+          for f in js/*.js js/data/*.js js/views/*.js js/engine/*.js sw.js; do node --check "$f"; done
+          for f in v8/site/app/*.js v8/site/sw.js; do node --check "$f"; done
+      - name: v8 self-check
+        run: node v8/scripts/self-check.mjs
       - name: Stage static app
         run: |
-          mkdir -p _site
+          mkdir -p _site/v8
           cp index.html icon.svg manifest.json sw.js START_HERE.md _site/
           cp -r css js _site/
+          cp -r v8/site/. _site/v8/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:

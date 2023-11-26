@@ -1,0 +1,805 @@
+{
+  "id": "drill-ppu",
+  "examKey": "id/utbk-snbt",
+  "contentVersion": "2027-r1",
+  "questions": [
+    {
+      "id": "id/utbk-snbt/2027-r1/drill-ppu-makna-01",
+      "examKey": "id/utbk-snbt",
+      "contentVersion": "2027-r1",
+      "subtestId": "ppu",
+      "blockId": "ppu",
+      "lessonId": "ppu-makna",
+      "difficulty": "easy",
+      "type": "single",
+      "prompt": "Konotasi 'kecerdasan' dalam kalimat 'Anak-anak yang cerdas menyelesaikan soal dengan cepat.' adalah ?",
+      "explanation": {
+        "steps": [
+          "Langkah 1: konotasi menunjukkan fungsi kata dalam kalimat.",
+          "Langkah 2: makna yang cocok adalah kemampuan untuk memahami dan memecahkan masalah."
+        ],
+        "conclusion": "Kata 'kecerdasan' berarti kemampuan untuk memahami dan memecahkan masalah.",
+        "commonTrap": "Mengambil sinonim dari kata yang berdekatan."
+      },
+      "source": {
+        "kind": "original",
+        "references": [
+          {
+            "title": "Materi UTBK-SNBT — acuan latihan 2026",
+            "url": "https://ambis.id/blog/materi-utbk-snbt"
+          },
+          {
+            "title": "Informasi SNPMB 2027",
+            "url": "https://files.snpmb.id/web2027/Informasi%20SNPMB%202027.pdf"
+          },
+          {
+            "title": "Sipers Peluncuran SNPMB Tahun 2027",
+            "url": "https://files.snpmb.id/web2027/Sipers%20Peluncuran%20SNPMB%20Tahun%202027.pdf"
+          }
+        ]
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "kesempatan untuk menyelesaikan soal dengan cepat"
+        },
+        {
+          "id": "b",
+          "text": "keadaan yang serba salah"
+        },
+        {
+          "id": "c",
+          "text": "keahlian menyimpan angka"
+        },
+        {
+          "id": "d",
+          "text": "perasaan gembira"
+        },
+        {
+          "id": "e",
+          "text": "kemampuan untuk memahami dan memecahkan masalah"
+        }
+      ],
+      "correctOptionId": "e"
+    },
+    {
+      "id": "id/utbk-snbt/2027-r1/drill-ppu-makna-02",
+      "examKey": "id/utbk-snbt",
+      "contentVersion": "2027-r1",
+      "subtestId": "ppu",
+      "blockId": "ppu",
+      "lessonId": "ppu-makna",
+      "difficulty": "medium",
+      "type": "complex",
+      "prompt": "Pernyataan tentang makna kata. Tentukan benar atau salah masing-masing.",
+      "explanation": {
+        "steps": [
+          "Langkah 1: prediksi langsung dari kata 'membantu' dalam kalimat.",
+          "Langkah 2: s1 benar, s2 tidak didukung."
+        ],
+        "conclusion": "Hanya pernyataan s1 benar.",
+        "commonTrap": "Menginferensi tindak logis."
+      },
+      "source": {
+        "kind": "original",
+        "references": [
+          {
+            "title": "Materi UTBK-SNBT — acuan latihan 2026",
+            "url": "https://ambis.id/blog/materi-utbk-snbt"
+          },
+          {
+            "title": "Informasi SNPMB 2027",
+            "url": "https://files.snpmb.id/web2027/Informasi%20SNPMB%202027.pdf"
+          },
+          {
+            "title": "Sipers Peluncuran SNPMB Tahun 2027",
+            "url": "https://files.snpmb.id/web2027/Sipers%20Peluncuran%20SNPMB%20Tahun%202027.pdf"
+          }
+        ]
+      },
+      "passage": "Kalimat: 'Cahaya matahari membantu tanaman tumbuh.'",
+      "statements": [
+        {
+          "id": "s1",
+          "text": "Kalimat menunjukkan bahwa cahaya matahari berperan dalam pertumbuhan tanaman.",
+          "correct": true
+        },
+        {
+          "id": "s2",
+          "text": "Kalimat menunjukkan bahwa tanaman bisa hidup tanpa cahaya matahari.",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "id/utbk-snbt/2027-r1/drill-ppu-makna-03",
+      "examKey": "id/utbk-snbt",
+      "contentVersion": "2027-r1",
+      "subtestId": "ppu",
+      "blockId": "ppu",
+      "lessonId": "ppu-makna",
+      "difficulty": "medium",
+      "type": "single",
+      "prompt": "Konotasi 'kecewa' dalam kalimat 'Raka merasa kecewa karena tidak bisa ikut lomba.' adalah ?",
+      "explanation": {
+        "steps": [
+          "Langkah 1: konotasi 'kecewa' menyatakan perasaan.",
+          "Langkah 2: makna yang cocok adalah perasaan tidak puas hati."
+        ],
+        "conclusion": "Raka merasa kecewa karena perasaan tidak puas hati.",
+        "commonTrap": "Mengambil makna sebagai kebimbangan."
+      },
+      "source": {
+        "kind": "original",
+        "references": [
+          {
+            "title": "Materi UTBK-SNBT — acuan latihan 2026",
+            "url": "https://ambis.id/blog/materi-utbk-snbt"
+          },
+          {
+            "title": "Informasi SNPMB 2027",
+            "url": "https://files.snpmb.id/web2027/Informasi%20SNPMB%202027.pdf"
+          },
+          {
+            "title": "Sipers Peluncuran SNPMB Tahun 2027",
+            "url": "https://files.snpmb.id/web2027/Sipers%20Peluncuran%20SNPMB%20Tahun%202027.pdf"
+          }
+        ]
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "kebimbangan"
+        },
+        {
+          "id": "b",
+          "text": "perasaan tidak puas hati"
+        },
+        {
+          "id": "c",
+          "text": "kebanggaan"
+        },
+        {
+          "id": "d",
+          "text": "sukacita"
+        },
+        {
+          "id": "e",
+          "text": "keberanian"
+        }
+      ],
+      "correctOptionId": "b"
+    },
+    {
+      "id": "id/utbk-snbt/2027-r1/drill-ppu-makna-04",
+      "examKey": "id/utbk-snbt",
+      "contentVersion": "2027-r1",
+      "subtestId": "ppu",
+      "blockId": "ppu",
+      "lessonId": "ppu-makna",
+      "difficulty": "medium",
+      "type": "single",
+      "prompt": "Konotasi 'bangga' dalam kalimat 'Maya sangat bangga dengan prestasi kakaknya.' adalah ?",
+      "explanation": {
+        "steps": [
+          "Langkah 1: konotasi 'bangga' menyatakan perasaan.",
+          "Langkah 2: makna yang cocok adalah perasaan kepuasan karena mencapai sesuatu."
+        ],
+        "conclusion": "Maya sangat bangga karena perasaan kepuasan karena mencapai prestasi kakaknya.",
+        "commonTrap": "Mengambil makna sebagai keberanian."
+      },
+      "source": {
+        "kind": "original",
+        "references": [
+          {
+            "title": "Materi UTBK-SNBT — acuan latihan 2026",
+            "url": "https://ambis.id/blog/materi-utbk-snbt"
+          },
+          {
+            "title": "Informasi SNPMB 2027",
+            "url": "https://files.snpmb.id/web2027/Informasi%20SNPMB%202027.pdf"
+          },
+          {
+            "title": "Sipers Peluncuran SNPMB Tahun 2027",
+            "url": "https://files.snpmb.id/web2027/Sipers%20Peluncuran%20SNPMB%20Tahun%202027.pdf"
+          }
+        ]
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "perasaan tidak puas hati"
+        },
+        {
+          "id": "b",
+          "text": "ketidakpercayaan"
+        },
+        {
+          "id": "c",
+          "text": "kesedihan"
+        },
+        {
+          "id": "d",
+          "text": "perasaan kepuasan karena mencapai sesuatu"
+        },
+        {
+          "id": "e",
+          "text": "kebanggaan tanpa alasan"
+        }
+      ],
+      "correctOptionId": "d"
+    },
+    {
+      "id": "id/utbk-snbt/2027-r1/drill-ppu-makna-05",
+      "examKey": "id/utbk-snbt",
+      "contentVersion": "2027-r1",
+      "subtestId": "ppu",
+      "blockId": "ppu",
+      "lessonId": "ppu-makna",
+      "difficulty": "hard",
+      "type": "numeric",
+      "prompt": "Kalimat: 'Saya belajar bahasa Indonesia setiap hari.' Berapa kata dalam kalimat tersebut?",
+      "explanation": {
+        "steps": [
+          "Langkah 1: tulis setiap kata dalam kalimat.",
+          "Langkah 2: total kata = 6."
+        ],
+        "conclusion": "Total kata dalam kalimat tersebut adalah 6.",
+        "commonTrap": "Membuang kata benda seperti 'Indonesi' atau 'setiap'."
+      },
+      "source": {
+        "kind": "original",
+        "references": [
+          {
+            "title": "Materi UTBK-SNBT — acuan latihan 2026",
+            "url": "https://ambis.id/blog/materi-utbk-snbt"
+          },
+          {
+            "title": "Informasi SNPMB 2027",
+            "url": "https://files.snpmb.id/web2027/Informasi%20SNPMB%202027.pdf"
+          },
+          {
+            "title": "Sipers Peluncuran SNPMB Tahun 2027",
+            "url": "https://files.snpmb.id/web2027/Sipers%20Peluncuran%20SNPMB%20Tahun%202027.pdf"
+          }
+        ]
+      },
+      "passage": "Saya belajar bahasa Indonesia setiap hari.",
+      "acceptedAnswers": [
+        "6"
+      ]
+    },
+    {
+      "id": "id/utbk-snbt/2027-r1/drill-ppu-hubungan-01",
+      "examKey": "id/utbk-snbt",
+      "contentVersion": "2027-r1",
+      "subtestId": "ppu",
+      "blockId": "ppu",
+      "lessonId": "ppu-hubungan",
+      "difficulty": "easy",
+      "type": "single",
+      "prompt": "Dua pernyataan: 'Petugas memeriksa tiket.' 'Penumpang masuk ke kereta.' Kedua pernyataan berurutan.",
+      "explanation": {
+        "steps": [
+          "Langkah 1: pernyataan pertama terjadi sebelum pernyataan kedua.",
+          "Langkah 2: kedua pernyataan berurutan."
+        ],
+        "conclusion": "Kedua pernyataan berurutan.",
+        "commonTrap": "Mengingat urutan berlawanan."
+      },
+      "source": {
+        "kind": "original",
+        "references": [
+          {
+            "title": "Materi UTBK-SNBT — acuan latihan 2026",
+            "url": "https://ambis.id/blog/materi-utbk-snbt"
+          },
+          {
+            "title": "Informasi SNPMB 2027",
+            "url": "https://files.snpmb.id/web2027/Informasi%20SNPMB%202027.pdf"
+          },
+          {
+            "title": "Sipers Peluncuran SNPMB Tahun 2027",
+            "url": "https://files.snpmb.id/web2027/Sipers%20Peluncuran%20SNPMB%20Tahun%202027.pdf"
+          }
+        ]
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "identik"
+        },
+        {
+          "id": "b",
+          "text": "bertentangan"
+        },
+        {
+          "id": "c",
+          "text": "berurutan"
+        },
+        {
+          "id": "d",
+          "text": "salah"
+        },
+        {
+          "id": "e",
+          "text": "tidak ada kaitan"
+        }
+      ],
+      "correctOptionId": "c"
+    },
+    {
+      "id": "id/utbk-snbt/2027-r1/drill-ppu-hubungan-02",
+      "examKey": "id/utbk-snbt",
+      "contentVersion": "2027-r1",
+      "subtestId": "ppu",
+      "blockId": "ppu",
+      "lessonId": "ppu-hubungan",
+      "difficulty": "medium",
+      "type": "complex",
+      "prompt": "Pernyataan tentang urutan pembelajaran. Tentukan benar atau salah masing-masing.",
+      "explanation": {
+        "steps": [
+          "Langkah 1: urutan waktu dalam teks harus dipertimbangkan.",
+          "Langkah 2: s1 benar, s2 tidak didukung."
+        ],
+        "conclusion": "Hanya pernyataan s1 benar.",
+        "commonTrap": "Mengingat urutan berlawanan."
+      },
+      "source": {
+        "kind": "original",
+        "references": [
+          {
+            "title": "Materi UTBK-SNBT — acuan latihan 2026",
+            "url": "https://ambis.id/blog/materi-utbk-snbt"
+          },
+          {
+            "title": "Informasi SNPMB 2027",
+            "url": "https://files.snpmb.id/web2027/Informasi%20SNPMB%202027.pdf"
+          },
+          {
+            "title": "Sipers Peluncuran SNPMB Tahun 2027",
+            "url": "https://files.snpmb.id/web2027/Sipers%20Peluncuran%20SNPMB%20Tahun%202027.pdf"
+          }
+        ]
+      },
+      "passage": "Kita belajar hari ini. Besok kita akan belajar pelajaran baru.",
+      "statements": [
+        {
+          "id": "s1",
+          "text": "Konteks menunjukkan urutan pembelajaran hari ini mengikuti hari ini.",
+          "correct": true
+        },
+        {
+          "id": "s2",
+          "text": "Konteks menunjukkan bahwa pelajaran baru dipelajaran hari ini.",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "id/utbk-snbt/2027-r1/drill-ppu-hubungan-03",
+      "examKey": "id/utbk-snbt",
+      "contentVersion": "2027-r1",
+      "subtestId": "ppu",
+      "blockId": "ppu",
+      "lessonId": "ppu-hubungan",
+      "difficulty": "medium",
+      "type": "single",
+      "prompt": "Dua pernyataan: 'Kucing itu kecil.' 'Kucing itu nakal.' Kedua pernyataan saling mendukung.",
+      "explanation": {
+        "steps": [
+          "Langkah 1: kata sifat dan sifat menggambarkan objek yang sama.",
+          "Langkah 2: kedua pernyataan saling mendukung."
+        ],
+        "conclusion": "Kedua pernyataan saling mendukung.",
+        "commonTrap": "Mengingat pernyataan saling bertentangan."
+      },
+      "source": {
+        "kind": "original",
+        "references": [
+          {
+            "title": "Materi UTBK-SNBT — acuan latihan 2026",
+            "url": "https://ambis.id/blog/materi-utbk-snbt"
+          },
+          {
+            "title": "Informasi SNPMB 2027",
+            "url": "https://files.snpmb.id/web2027/Informasi%20SNPMB%202027.pdf"
+          },
+          {
+            "title": "Sipers Peluncuran SNPMB Tahun 2027",
+            "url": "https://files.snpmb.id/web2027/Sipers%20Peluncuran%20SNPMB%20Tahun%202027.pdf"
+          }
+        ]
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "saling identik"
+        },
+        {
+          "id": "b",
+          "text": "saling bertentangan"
+        },
+        {
+          "id": "c",
+          "text": "salah"
+        },
+        {
+          "id": "d",
+          "text": "saling mendukung"
+        },
+        {
+          "id": "e",
+          "text": "tidak ada kaitan"
+        }
+      ],
+      "correctOptionId": "d"
+    },
+    {
+      "id": "id/utbk-snbt/2027-r1/drill-ppu-hubungan-04",
+      "examKey": "id/utbk-snbt",
+      "contentVersion": "2027-r1",
+      "subtestId": "ppu",
+      "blockId": "ppu",
+      "lessonId": "ppu-hubungan",
+      "difficulty": "medium",
+      "type": "single",
+      "prompt": "Dua pernyataan: 'Saya suka membaca.' 'Saya membaca banyak buku.' Kedua pernyataan berhubungan.",
+      "explanation": {
+        "steps": [
+          "Langkah 1: kedua pernyataan terkait kegiatan membaca.",
+          "Langkah 2: kedua pernyataan berhubungan."
+        ],
+        "conclusion": "Kedua pernyataan berhubungan.",
+        "commonTrap": "Mengingat pernyataan saling bertentangan."
+      },
+      "source": {
+        "kind": "original",
+        "references": [
+          {
+            "title": "Materi UTBK-SNBT — acuan latihan 2026",
+            "url": "https://ambis.id/blog/materi-utbk-snbt"
+          },
+          {
+            "title": "Informasi SNPMB 2027",
+            "url": "https://files.snpmb.id/web2027/Informasi%20SNPMB%202027.pdf"
+          },
+          {
+            "title": "Sipers Peluncuran SNPMB Tahun 2027",
+            "url": "https://files.snpmb.id/web2027/Sipers%20Peluncuran%20SNPMB%20Tahun%202027.pdf"
+          }
+        ]
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "saling bertentangan"
+        },
+        {
+          "id": "b",
+          "text": "saling identik"
+        },
+        {
+          "id": "c",
+          "text": "berhubungan"
+        },
+        {
+          "id": "d",
+          "text": "tidak ada kaitan"
+        },
+        {
+          "id": "e",
+          "text": "salah"
+        }
+      ],
+      "correctOptionId": "c"
+    },
+    {
+      "id": "id/utbk-snbt/2027-r1/drill-ppu-hubungan-05",
+      "examKey": "id/utbk-snbt",
+      "contentVersion": "2027-r1",
+      "subtestId": "ppu",
+      "blockId": "ppu",
+      "lessonId": "ppu-hubungan",
+      "difficulty": "hard",
+      "type": "numeric",
+      "prompt": "Kalimat: 'Aku membaca dua buku, lalu membaca satu buku.' Berapa total buku yang dibaca?",
+      "explanation": {
+        "steps": [
+          "Langkah 1: 2 + 1 = 3.",
+          "Langkah 2: total buku = 3."
+        ],
+        "conclusion": "Total buku yang dibaca adalah 3.",
+        "commonTrap": "Mempertahankan 'lalu' dan mengira total sebagai angka pertama."
+      },
+      "source": {
+        "kind": "original",
+        "references": [
+          {
+            "title": "Materi UTBK-SNBT — acuan latihan 2026",
+            "url": "https://ambis.id/blog/materi-utbk-snbt"
+          },
+          {
+            "title": "Informasi SNPMB 2027",
+            "url": "https://files.snpmb.id/web2027/Informasi%20SNPMB%202027.pdf"
+          },
+          {
+            "title": "Sipers Peluncuran SNPMB Tahun 2027",
+            "url": "https://files.snpmb.id/web2027/Sipers%20Peluncuran%20SNPMB%20Tahun%202027.pdf"
+          }
+        ]
+      },
+      "passage": "Aku membaca dua buku, lalu membaca satu buku.",
+      "acceptedAnswers": [
+        "3"
+      ]
+    },
+    {
+      "id": "id/utbk-snbt/2027-r1/drill-ppu-simpulan-01",
+      "examKey": "id/utbk-snbt",
+      "contentVersion": "2027-r1",
+      "subtestId": "ppu",
+      "blockId": "ppu",
+      "lessonId": "ppu-simpulan",
+      "difficulty": "easy",
+      "type": "single",
+      "prompt": "Dari teks 'Nadia memahami konsep dasar, kemudian menerapkan konsep dasar pada soal.' Kesimpulan yang sah adalah ?",
+      "explanation": {
+        "steps": [
+          "Langkah 1: kata 'kemudian' menunjukkan urutan.",
+          "Langkah 2: teks mengarahkan pada memahami lalu menerapkan konsep dasar."
+        ],
+        "conclusion": "Nadia memahami dan menerapkan konsep dasar.",
+        "commonTrap": "Hanya mempertimbangkan satu langkah urutan."
+      },
+      "source": {
+        "kind": "original",
+        "references": [
+          {
+            "title": "Materi UTBK-SNBT — acuan latihan 2026",
+            "url": "https://ambis.id/blog/materi-utbk-snbt"
+          },
+          {
+            "title": "Informasi SNPMB 2027",
+            "url": "https://files.snpmb.id/web2027/Informasi%20SNPMB%202027.pdf"
+          },
+          {
+            "title": "Sipers Peluncuran SNPMB Tahun 2027",
+            "url": "https://files.snpmb.id/web2027/Sipers%20Peluncuran%20SNPMB%20Tahun%202027.pdf"
+          }
+        ]
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Nadia hanya menerapkan konsep dasar"
+        },
+        {
+          "id": "b",
+          "text": "Nadia memahami dan menerapkan konsep dasar"
+        },
+        {
+          "id": "c",
+          "text": "Tidak ada kesimpulan"
+        },
+        {
+          "id": "d",
+          "text": "Konsep dasar salah"
+        },
+        {
+          "id": "e",
+          "text": "Nadia hanya memahami konsep dasar"
+        }
+      ],
+      "correctOptionId": "b"
+    },
+    {
+      "id": "id/utbk-snbt/2027-r1/drill-ppu-simpulan-02",
+      "examKey": "id/utbk-snbt",
+      "contentVersion": "2027-r1",
+      "subtestId": "ppu",
+      "blockId": "ppu",
+      "lessonId": "ppu-simpulan",
+      "difficulty": "medium",
+      "type": "complex",
+      "prompt": "Pernyataan tentang urutan kegiatan. Tentukan benar atau salah masing-masing.",
+      "explanation": {
+        "steps": [
+          "Langkah 1: teks memberi urutan kegiatan.",
+          "Langkah 2: s1 benar, s2 tidak didukung."
+        ],
+        "conclusion": "Hanya pernyataan s1 benar.",
+        "commonTrap": "Mengingat urutan berlawanan."
+      },
+      "source": {
+        "kind": "original",
+        "references": [
+          {
+            "title": "Materi UTBK-SNBT — acuan latihan 2026",
+            "url": "https://ambis.id/blog/materi-utbk-snbt"
+          },
+          {
+            "title": "Informasi SNPMB 2027",
+            "url": "https://files.snpmb.id/web2027/Informasi%20SNPMB%202027.pdf"
+          },
+          {
+            "title": "Sipers Peluncuran SNPMB Tahun 2027",
+            "url": "https://files.snpmb.id/web2027/Sipers%20Peluncuran%20SNPMB%20Tahun%202027.pdf"
+          }
+        ]
+      },
+      "passage": "Andi membaca artikel ilmiah, lalu menulis catatan singkat.",
+      "statements": [
+        {
+          "id": "s1",
+          "text": "Konteks menunjukkan bahwa Andi melakukan kegiatan membaca dan menulis catatan.",
+          "correct": true
+        },
+        {
+          "id": "s2",
+          "text": "Konteks menunjukkan bahwa Andi tidak membaca artikel ilmiah.",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "id/utbk-snbt/2027-r1/drill-ppu-simpulan-03",
+      "examKey": "id/utbk-snbt",
+      "contentVersion": "2027-r1",
+      "subtestId": "ppu",
+      "blockId": "ppu",
+      "lessonId": "ppu-simpulan",
+      "difficulty": "medium",
+      "type": "single",
+      "prompt": "Dari teks 'Keduanya setuju dengan argumen kedua.' Kesimpulan yang sah adalah ?",
+      "explanation": {
+        "steps": [
+          "Langkah 1: teks menyatakan kesepakatan.",
+          "Langkah 2: kesimpulan sah adalah kesetujuan dengan argumen kedua."
+        ],
+        "conclusion": "Keduanya setuju dengan argumen kedua.",
+        "commonTrap": "Mengambil konverse kesimpatan."
+      },
+      "source": {
+        "kind": "original",
+        "references": [
+          {
+            "title": "Materi UTBK-SNBT — acuan latihan 2026",
+            "url": "https://ambis.id/blog/materi-utbk-snbt"
+          },
+          {
+            "title": "Informasi SNPMB 2027",
+            "url": "https://files.snpmb.id/web2027/Informasi%20SNPMB%202027.pdf"
+          },
+          {
+            "title": "Sipers Peluncuran SNPMB Tahun 2027",
+            "url": "https://files.snpmb.id/web2027/Sipers%20Peluncuran%20SNPMB%20Tahun%202027.pdf"
+          }
+        ]
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Keduanya menolak argumen kedua"
+        },
+        {
+          "id": "b",
+          "text": "Keduanya setuju dengan argumen kedua"
+        },
+        {
+          "id": "c",
+          "text": "Keduanya berbeda pendapat"
+        },
+        {
+          "id": "d",
+          "text": "Tidak ada kesimpulan"
+        },
+        {
+          "id": "e",
+          "text": "Keduanya setuju tanpa argumen"
+        }
+      ],
+      "correctOptionId": "b"
+    },
+    {
+      "id": "id/utbk-snbt/2027-r1/drill-ppu-simpulan-04",
+      "examKey": "id/utbk-snbt",
+      "contentVersion": "2027-r1",
+      "subtestId": "ppu",
+      "blockId": "ppu",
+      "lessonId": "ppu-simpulan",
+      "difficulty": "medium",
+      "type": "single",
+      "prompt": "Dari teks 'Rani menjelaskan cara menyelesaikan soal matematika.' Kesimpulan yang sah adalah ?",
+      "explanation": {
+        "steps": [
+          "Langkah 1: teks menyatakan kegiatan menjelaskan.",
+          "Langkah 2: kesimpulan sah adalah menjelaskannya tentang cara menyelesaikan soal matematika."
+        ],
+        "conclusion": "Rani menjelaskan cara menyelesaikan soal matematika.",
+        "commonTrap": "Mengambil konverse kegiatan."
+      },
+      "source": {
+        "kind": "original",
+        "references": [
+          {
+            "title": "Materi UTBK-SNBT — acuan latihan 2026",
+            "url": "https://ambis.id/blog/materi-utbk-snbt"
+          },
+          {
+            "title": "Informasi SNPMB 2027",
+            "url": "https://files.snpmb.id/web2027/Informasi%20SNPMB%202027.pdf"
+          },
+          {
+            "title": "Sipers Peluncuran SNPMB Tahun 2027",
+            "url": "https://files.snpmb.id/web2027/Sipers%20Peluncuran%20SNPMB%20Tahun%202027.pdf"
+          }
+        ]
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Rani menyelesaikan soal sendiri"
+        },
+        {
+          "id": "b",
+          "text": "Rani hanya membaca soal"
+        },
+        {
+          "id": "c",
+          "text": "Rani menjelaskan cara menyelesaikan soal matematika"
+        },
+        {
+          "id": "d",
+          "text": "Rani tidak mengetahui cara menyelesaikan soal"
+        },
+        {
+          "id": "e",
+          "text": "Tidak ada kesimpulan"
+        }
+      ],
+      "correctOptionId": "c"
+    },
+    {
+      "id": "id/utbk-snbt/2027-r1/drill-ppu-simpulan-05",
+      "examKey": "id/utbk-snbt",
+      "contentVersion": "2027-r1",
+      "subtestId": "ppu",
+      "blockId": "ppu",
+      "lessonId": "ppu-simpulan",
+      "difficulty": "hard",
+      "type": "numeric",
+      "prompt": "Kalimat: 'Data menunjukkan 3 jawaban benar, 1 jawaban salah, dan 2 jawaban tidak dijawab.' Berapa total jawaban?",
+      "explanation": {
+        "steps": [
+          "Langkah 1: 3 + 1 + 2 = 6.",
+          "Langkah 2: total jawaban = 6."
+        ],
+        "conclusion": "Total jawaban adalah 6.",
+        "commonTrap": "Menjumlah jawaban saja tanpa menjumlahkan yang tidak dijawab."
+      },
+      "source": {
+        "kind": "original",
+        "references": [
+          {
+            "title": "Materi UTBK-SNBT — acuan latihan 2026",
+            "url": "https://ambis.id/blog/materi-utbk-snbt"
+          },
+          {
+            "title": "Informasi SNPMB 2027",
+            "url": "https://files.snpmb.id/web2027/Informasi%20SNPMB%202027.pdf"
+          },
+          {
+            "title": "Sipers Peluncuran SNPMB Tahun 2027",
+            "url": "https://files.snpmb.id/web2027/Sipers%20Peluncuran%20SNPMB%20Tahun%202027.pdf"
+          }
+        ]
+      },
+      "passage": "Data menunjukkan 3 jawaban benar, 1 jawaban salah, dan 2 jawaban tidak dijawab.",
+      "acceptedAnswers": [
+        "6"
+      ]
+    }
+  ]
+}

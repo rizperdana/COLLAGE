@@ -62,6 +62,8 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return; // never intercept CDN / Chrome extensions
+  // Leave the sibling /v8/ app (deployed under this scope) to its own service worker.
+  if (url.href.startsWith(new URL("v8/", self.registration.scope).href)) return;
 
   if (req.mode === "navigate") {
     event.respondWith(

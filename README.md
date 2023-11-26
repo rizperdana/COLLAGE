@@ -36,3 +36,9 @@ docs/                    BLOOD_WASM_GUIDE.md, CONTENT_SCHEMA.json, ROADMAP_TASKS
 cd blood && blood check && blood test
 blood build --target wasm32-unknown-unknown --release --emit cdylib -o ../js/engine/wasm/collage_engine.wasm
 ```
+
+## Aplikasi v8 (multi-negara, i18n)
+Folder `v8/` berisi aplikasi generasi terbaru: katalog 71 ujian lintas 71 negara, 22 pelajaran + 2 mock UTBK-SNBT 2027, 7 drill pack, 42 kamus bahasa (`data/i18n/locales/u1/`), rute `#/` (pemilih negara/ujian) dan `#/beranda`, serta dukungan offline dengan kontrak pengujian sendiri di `v8/scripts/self-check.mjs`.
+
+- Deploy ke GitHub Pages di `https://rizperdana.github.io/COLLAGE/v8/` (aplikasi utama tetap di root `/COLLAGE/`).
+- Jalankan lokal: `cd v8 && node scripts/dev-server.mjs` (default `http://127.0.0.1:4173/COLLAGE/`), atau sajikan folder `v8/site/` di subpath `/v8/`.

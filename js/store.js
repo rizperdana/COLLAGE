@@ -7,8 +7,11 @@ const DEFAULT_STATE = {
   skdCategory: 0, // 0=Umum, 1=Cumlaude/Diaspora, 2=Disabilitas/Papua
   completedLessons: [],
   quizHistory: [],
+  wrongQuestionIds: [],
   answeredCorrectly: [],
   weakSubtests: {},
+  reviewQuestions: [],
+  lastBySubtest: {},
   likedReels: [],
   bookmarkedReels: [],
   seenReels: [],
@@ -57,6 +60,7 @@ export const store = {
   },
   recordQuizResult(res) {
     this.state.quizHistory.unshift({ date: new Date().toISOString(), ...res });
+    this.state.lastBySubtest = res.bySubtest || this.state.lastBySubtest || {};
     if (this.state.quizHistory.length > 30) this.state.quizHistory.pop();
     const mastered = new Set(this.state.answeredCorrectly);
     (res.correctIds || []).forEach((id) => mastered.add(id));
@@ -64,9 +68,26 @@ export const store = {
     (res.missedSubtests || []).forEach((sub) => {
       this.state.weakSubtests[sub] = (this.state.weakSubtests[sub] || 0) + 1;
     });
+    (res.missedIds || []).forEach((id) => {
+      if (!this.state.wrongQuestionIds.includes(id)) this.state.wrongQuestionIds.push(id);
+    });
+    (res.correctIds || []).forEach((id) => {
+      const wi = this.state.wrongQuestionIds.indexOf(id);
+      if (wi !== -1) this.state.wrongQuestionIds.splice(wi, 1);
+    });
     const earnedXp = (res.score || 0) * 25 + (res.accuracy >= 80 ? 50 : 15);
     this.addXp(earnedXp);
     return earnedXp;
+  },
+  queueReview(q) {
+    if (!this.state.reviewQuestions.some((r) => r.id === q.id)) {
+      this.state.reviewQuestions.push(q);
+    }
+    this.save();
+  },
+  clearReview() {
+    this.state.reviewQuestions = [];
+    this.save();
   },
   toggleReelLike(id) {
     const idx = this.state.likedReels.indexOf(id);

@@ -9,13 +9,18 @@ import { renderReelsView, scrollReelsByKey } from "./views/reelsView.js";
 import { renderStudyView } from "./views/studyView.js";
 import { renderPracticeView, cleanupPracticeTimer, handlePracticeKey } from "./views/practiceView.js";
 import { renderRankView } from "./views/rankView.js";
+import { renderGlossaryView } from "./views/glossaryView.js";
+import { GLOSSARY } from "./data/glossary.js";
+import { renderPassingView } from "./views/passingView.js";
 
 const VIEWS = {
   home: renderHomeView,
   reels: renderReelsView,
   study: renderStudyView,
   practice: renderPracticeView,
-  rank: renderRankView
+  rank: renderRankView,
+  glossary: renderGlossaryView,
+  passing: renderPassingView
 };
 
 const ctx = {
@@ -85,7 +90,8 @@ async function init() {
     "badge-home": TRACKS.length,
     "badge-reels": REELS.length,
     "badge-study": CURRICULUM.length,
-    "badge-practice": QUESTION_MANIFEST.total
+    "badge-practice": QUESTION_MANIFEST.total,
+    "badge-glossary": GLOSSARY.length
   };
   Object.entries(badges).forEach(([id, val]) => {
     const el = document.getElementById(id);

@@ -265,6 +265,24 @@ async function renderLobby(container, ctx) {
         <button class="btn btn-secondary" id="start-full-skd">🏛️ Mulai SKD CAT BKN (100 menit)</button>
       </div>
     </section>
+    ${
+      store.state.reviewQuestions.length > 0
+        ? `
+    <section class="card" style="margin-bottom:20px; border-color:var(--accent-coral);">
+      <div class="card-top">
+        <div>
+          <span class="tag tag-coral">ULANG SOAL SALAH</span>
+          <h3 style="margin:6px 0 4px;">${store.state.reviewQuestions.length} soal salah menunggu diulang</h3>
+          <p style="margin:0; font-size:13px; color:var(--text-secondary);">Soal dari sesi terakhir yang belum tepat. Jawab lagi sampai benar, atau bersihkan antrean.</p>
+        </div>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:14px;">
+        <button class="btn btn-primary" id="start-review">🔁 Ulangi ${store.state.reviewQuestions.length} soal salah</button>
+        <button class="btn btn-secondary" id="clear-review">Bersihkan</button>
+      </div>
+    </section>`
+        : ""
+    }
 
     ${
       store.state.quizHistory.length > 0
@@ -339,6 +357,16 @@ async function renderLobby(container, ctx) {
     if (!items.length) return;
     session.mode = "full";
     startSession(items, { mode: "full", blocks, label: "Simulasi Penuh SKD CAT BKN" }, container, ctx);
+  });
+  container.querySelector("#start-review")?.addEventListener("click", () => {
+    const items = [...store.state.reviewQuestions];
+    if (!items.length) return;
+    session.mode = "study";
+    startSession(items, { mode: "study", blocks: [], label: "Ulangi soal salah" }, container, ctx);
+  });
+  container.querySelector("#clear-review")?.addEventListener("click", () => {
+    store.clearReview();
+    renderLobby(container, ctx);
   });
 }
 
@@ -436,7 +464,7 @@ function finishSession(container, ctx) {
 
   let correct = 0, easyC = 0, medC = 0, hardC = 0, maxW = 0;
   let twkRaw = 0, twkMax = 0, tiuRaw = 0, tiuMax = 0, tkpRaw = 0, tkpMax = 0;
-  const correctIds = [], missedSubtests = [];
+  const correctIds = [], missedSubtests = [], missedIds = [];
 
   session.items.forEach((q) => {
     const w = q.difficulty === "Advanced" ? 3 : q.difficulty === "Standard" ? 2 : 1;
@@ -448,6 +476,7 @@ function finishSession(container, ctx) {
       if (w === 1) easyC++; else if (w === 2) medC++; else hardC++;
     } else {
       missedSubtests.push(q.subtest);
+      missedIds.push(q.id);
     }
 
     if (q.subtest.includes("TWK")) { twkMax += 5; if (graded.correct) twkRaw += 5; }
@@ -494,7 +523,12 @@ function finishSession(container, ctx) {
     accuracy,
     correctIds,
     missedSubtests,
+    missedIds,
+    bySubtest: skdProj ? { TWK: skdProj.twk, TIU: skdProj.tiu, TKP: skdProj.tkp } : undefined,
     summaryLabel
+  });
+  session.items.forEach((q) => {
+    if (!gradeQuestion(q, session.answers[q.id]).correct) store.queueReview(q);
   });
   ctx.syncSidebarProgress();
   renderResults(container, ctx);

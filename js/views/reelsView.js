@@ -5,7 +5,7 @@ import { scoreReelRelevance } from "../engine/bloodBridge.js";
 import { scheduleMathRender } from "../engine/katex.js";
 
 const feedState = {
-  filterMode: "focus", // "focus" | "weak" | "all" | "saved"
+  filterMode: "focus", // "focus" | "weak" | "all" | "saved" | "wrong"
   answeredMini: {}
 };
 
@@ -13,10 +13,14 @@ export function renderReelsView(container, ctx, preserveScrollTop = null) {
   const focusId = store.state.focusTrack;
   const focusTrack = TRACKS.find((t) => t.id === focusId) || TRACKS[0];
   const weakKeys = Object.keys(store.state.weakSubtests || {});
+  const wrongTracks = new Set(store.state.reviewQuestions.map((q) => String(q.track || "").toLowerCase()).filter(Boolean));
 
   let pool = REELS.filter((r) => {
     if (feedState.filterMode === "focus") return r.track === focusId;
     if (feedState.filterMode === "saved") return store.state.bookmarkedReels.includes(r.id);
+    if (feedState.filterMode === "wrong") {
+      return wrongTracks.size > 0 && wrongTracks.has(String(r.track).toLowerCase());
+    }
     if (feedState.filterMode === "weak") {
       return weakKeys.some((w) => r.topic.toLowerCase().includes(w.toLowerCase()) || w.toLowerCase().includes(r.topic.toLowerCase()));
     }
@@ -58,6 +62,7 @@ export function renderReelsView(container, ctx, preserveScrollTop = null) {
       <button class="pill ${feedState.filterMode === "weak" ? "active" : ""}" data-feed-mode="weak">🩺 Kelemahan Saya (${weakKeys.length})</button>
       <button class="pill ${feedState.filterMode === "all" ? "active" : ""}" data-feed-mode="all">🌐 Semua Jalur (${REELS.length})</button>
       <button class="pill ${feedState.filterMode === "saved" ? "active" : ""}" data-feed-mode="saved">🔖 Tersimpan (${store.state.bookmarkedReels.length})</button>
+      <button class="pill ${feedState.filterMode === "wrong" ? "active" : ""}" data-feed-mode="wrong">🧩 Untuk Soal Salah (${wrongTracks.size})</button>
     </div>
 
     <div class="reels-wrapper">

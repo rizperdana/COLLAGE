@@ -12,6 +12,7 @@ import { renderRankView } from "./views/rankView.js";
 import { renderGlossaryView } from "./views/glossaryView.js";
 import { GLOSSARY } from "./data/glossary.js";
 import { renderPassingView } from "./views/passingView.js";
+import { renderProgressView } from "./views/progressView.js";
 
 const VIEWS = {
   home: renderHomeView,
@@ -20,7 +21,8 @@ const VIEWS = {
   practice: renderPracticeView,
   rank: renderRankView,
   glossary: renderGlossaryView,
-  passing: renderPassingView
+  passing: renderPassingView,
+  progres: renderProgressView
 };
 
 const ctx = {

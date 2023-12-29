@@ -12,6 +12,7 @@ const DEFAULT_STATE = {
   weakSubtests: {},
   reviewQuestions: [],
   lastBySubtest: {},
+  welcomeSeen: false,
   likedReels: [],
   bookmarkedReels: [],
   seenReels: [],
@@ -87,6 +88,10 @@ export const store = {
   },
   clearReview() {
     this.state.reviewQuestions = [];
+    this.save();
+  },
+  markWelcomeSeen() {
+    this.state.welcomeSeen = true;
     this.save();
   },
   toggleReelLike(id) {

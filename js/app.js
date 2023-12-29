@@ -13,6 +13,7 @@ import { renderGlossaryView } from "./views/glossaryView.js";
 import { GLOSSARY } from "./data/glossary.js";
 import { renderPassingView } from "./views/passingView.js";
 import { renderProgressView } from "./views/progressView.js";
+import { maybeShowWelcome } from "./views/welcome.js";
 
 const VIEWS = {
   home: renderHomeView,
@@ -138,6 +139,8 @@ async function init() {
   ctx.syncSidebarProgress();
   ctx.syncNavActive();
   ctx.renderCurrentView();
+
+  maybeShowWelcome(store, modal, document.getElementById("global-modal-body"));
 }
 
 document.addEventListener("DOMContentLoaded", init);

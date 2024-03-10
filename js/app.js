@@ -14,6 +14,7 @@ import { GLOSSARY } from "./data/glossary.js";
 import { renderPassingView } from "./views/passingView.js";
 import { renderProgressView } from "./views/progressView.js";
 import { maybeShowWelcome } from "./views/welcome.js";
+import { bindGlobalSearch } from "./globalSearch.js";
 
 const VIEWS = {
   home: renderHomeView,
@@ -118,6 +119,7 @@ async function init() {
 
   const searchInput = document.getElementById("global-search-input");
   searchInput?.addEventListener("input", (e) => { ctx.searchQuery = e.target.value; ctx.renderCurrentView(); });
+  bindGlobalSearch(ctx);
 
   const modal = document.getElementById("global-modal");
   modal?.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });

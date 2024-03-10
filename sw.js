@@ -1,7 +1,7 @@
 // COLLAGE — scoped offline Service Worker (relative URLs only; no personal repo URLs).
 // Cache-first for the app shell and local packs; network-first for HTML navigation
 // with cache fallback so the PWA opens offline.
-const SW_RELEASE = "collage-id-v3-r4";
+const SW_RELEASE = "collage-id-v3-r5";
 const CACHE = `collage-v3-${SW_RELEASE}`;
 
 const PRECACHE = [
@@ -35,7 +35,8 @@ const PRECACHE = [
   "./js/views/glossaryView.js",
   "./js/views/passingView.js",
   "./js/views/progressView.js",
-  "./js/views/welcome.js"
+  "./js/views/welcome.js",
+  "./js/globalSearch.js"
 ];
 
 self.addEventListener("install", (event) => {

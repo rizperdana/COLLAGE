@@ -66,6 +66,11 @@ export function cleanupPracticeTimer() {
   clearTimer();
 }
 
+export function presetPracticeFilter(track, subtest) {
+  if (track) session.filterTrack = track;
+  session.filterSubtest = subtest || "All";
+}
+
 export function renderPracticeView(container, ctx) {
   if (!session.active) {
     renderLobby(container, ctx);

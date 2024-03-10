@@ -6,11 +6,17 @@ import { scheduleMathRender } from "../engine/katex.js";
 
 const feedState = {
   filterMode: "focus", // "focus" | "weak" | "all" | "saved" | "wrong"
-  answeredMini: {}
+  answeredMini: {},
+  pendingFocusId: ""
 };
+
+export function focusReel(reelId) {
+  feedState.pendingFocusId = reelId || "";
+}
 
 export function renderReelsView(container, ctx, preserveScrollTop = null) {
   const focusId = store.state.focusTrack;
+  if (feedState.pendingFocusId) feedState.filterMode = "all";
   const focusTrack = TRACKS.find((t) => t.id === focusId) || TRACKS[0];
   const weakKeys = Object.keys(store.state.weakSubtests || {});
   const wrongTracks = new Set(store.state.reviewQuestions.map((q) => String(q.track || "").toLowerCase()).filter(Boolean));
@@ -145,6 +151,14 @@ export function renderReelsView(container, ctx, preserveScrollTop = null) {
   const vp = container.querySelector("#reels-viewport");
   if (vp && preserveScrollTop !== null) {
     vp.scrollTop = preserveScrollTop;
+  }
+  if (vp && feedState.pendingFocusId) {
+    const target = vp.querySelector(`[data-reel-id="${feedState.pendingFocusId}"]`);
+    if (target) {
+      const top = target.getBoundingClientRect().top - vp.getBoundingClientRect().top + vp.scrollTop;
+      vp.scrollTo({ top, behavior: "instant" });
+    }
+    feedState.pendingFocusId = "";
   }
   scheduleMathRender(container);
 

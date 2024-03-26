@@ -2,6 +2,7 @@ import { CURRICULUM } from "../data/curriculum.js";
 import { TRACKS } from "../data/tracks.js";
 import { store } from "../store.js";
 import { scheduleMathRender } from "../engine/katex.js";
+import { presetPracticeFilter } from "./practiceView.js";
 
 let studyTrackFilter = "all";
 
@@ -22,6 +23,11 @@ export function renderStudyView(container, ctx) {
   }
   const lesson = CURRICULUM.find((l) => l.id === ctx.activeLessonId) || CURRICULUM[0];
   const isDone = store.state.completedLessons.includes(lesson.id);
+  const isBookmarked = (store.state.bookmarkedLessons || []).includes(lesson.id);
+  const qcPassed = (store.state.quickCheckPassed || []).includes(lesson.id);
+  const lessonIdx = visible.findIndex((l) => l.id === lesson.id);
+  const prevLesson = lessonIdx > 0 ? visible[lessonIdx - 1] : null;
+  const nextLesson = lessonIdx >= 0 && lessonIdx < visible.length - 1 ? visible[lessonIdx + 1] : null;
 
   container.innerHTML = `
     <div class="section-heading">
@@ -69,9 +75,14 @@ export function renderStudyView(container, ctx) {
               <h2 style="font-size:26px; margin-bottom:6px;">${lesson.title}</h2>
               <p style="margin:0; color:var(--text-secondary);">${lesson.summary}</p>
             </div>
-            <button class="btn ${isDone ? "btn-secondary" : "btn-primary"}" id="toggle-mastery-btn">
-              ${isDone ? "✓ Selesai (Batal)" : "Tandai Dikuasai (+60 XP)"}
-            </button>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-ghost btn-sm" id="bookmark-lesson-btn" title="Simpan modul ini">
+                ${isBookmarked ? "🔖 Tersimpan" : "🔖 Simpan"}
+              </button>
+              <button class="btn ${isDone ? "btn-secondary" : "btn-primary"}" id="toggle-mastery-btn">
+                ${isDone ? "✓ Selesai (Batal)" : "Tandai Dikuasai (+60 XP)"}
+              </button>
+            </div>
           </div>
           <div class="tag-row" style="margin-top:12px;">
             ${lesson.exams.map((ex) => `<span class="flag-badge">${ex}</span>`).join("")}
@@ -119,18 +130,49 @@ export function renderStudyView(container, ctx) {
           <div class="callout callout-emerald"><strong>Jawaban Akhir:</strong> <span class="mono" style="font-weight:700;">${lesson.workedExample.answer}</span></div>
         </section>
 
+        ${
+          Array.isArray(lesson.proTips) && lesson.proTips.length
+            ? `<section>
+                 <span class="tag tag-amber" style="margin-bottom:8px;">PRO TIPS & TRIK CEPAT</span>
+                 <ul style="margin:10px 0 0; padding-left:20px; display:grid; gap:8px; font-size:14px; color:var(--text-secondary);">
+                   ${lesson.proTips.map((tip) => `<li>${tip}</li>`).join("")}
+                 </ul>
+               </section>`
+            : ""
+        }
+
         <section style="border-top:1px solid var(--border-subtle); padding-top:18px;">
           <span class="tag tag-lime" style="margin-bottom:6px;">UJI PEMAHAMAN INSTAN</span>
           <p style="font-weight:700; margin:4px 0 10px;">${lesson.quickCheck.question}</p>
           <div class="options-stack">
             ${lesson.quickCheck.options.map((opt, i) => `
-              <button class="option-btn" data-qc-idx="${i}">
+              <button class="option-btn ${qcPassed && i === lesson.quickCheck.correctIndex ? "correct" : ""}" data-qc-idx="${i}" ${qcPassed ? "disabled" : ""}>
                 <span class="option-letter">${String.fromCharCode(65 + i)}</span>
                 <span>${opt}</span>
               </button>`).join("")}
           </div>
-          <div id="qc-feedback"></div>
+          <div id="qc-feedback">${
+            qcPassed
+              ? `<div class="callout callout-emerald"><strong>Tepat sekali! (+15 XP)</strong><p style="margin:4px 0 0; font-size:14px;">${lesson.quickCheck.explanation}</p></div>`
+              : ""
+          }</div>
         </section>
+
+        <nav style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; border-top:1px solid var(--border-subtle); padding-top:16px;" aria-label="Navigasi modul">
+          ${
+            prevLesson
+              ? `<button class="btn btn-secondary btn-sm" data-select-lesson="${prevLesson.id}">← ${ctx.escapeHtml(prevLesson.title)}</button>`
+              : `<span></span>`
+          }
+          ${
+            nextLesson
+              ? `<button class="btn btn-secondary btn-sm" data-select-lesson="${nextLesson.id}">${ctx.escapeHtml(nextLesson.title)} →</button>`
+              : `<span></span>`
+          }
+        </nav>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm" id="practice-lesson-btn">⚡ Latihan modul ini</button>
+        </div>
       </article>
     </div>
   `;
@@ -145,6 +187,14 @@ export function renderStudyView(container, ctx) {
   container.querySelector("#toggle-mastery-btn").addEventListener("click", () => {
     store.toggleLessonComplete(lesson.id); ctx.syncSidebarProgress(); renderStudyView(container, ctx);
   });
+  container.querySelector("#bookmark-lesson-btn")?.addEventListener("click", () => {
+    store.toggleLessonBookmark(lesson.id);
+    renderStudyView(container, ctx);
+  });
+  container.querySelector("#practice-lesson-btn")?.addEventListener("click", () => {
+    presetPracticeFilter(lesson.track, "All");
+    ctx.navigate("practice");
+  });
 
   const qcBtns = container.querySelectorAll("[data-qc-idx]");
   const fb = container.querySelector("#qc-feedback");
@@ -157,7 +207,12 @@ export function renderStudyView(container, ctx) {
         if (i === correct) b.classList.add("correct");
         else if (i === picked) b.classList.add("wrong");
       });
-      if (picked === correct) { store.addXp(15); ctx.syncSidebarProgress(); }
+      if (picked === correct) {
+        if (store.markQuickCheckPassed(lesson.id)) {
+          store.addXp(15);
+          ctx.syncSidebarProgress();
+        }
+      }
       fb.innerHTML = `<div class="callout ${picked === correct ? "callout-emerald" : "callout-coral"}"><strong>${picked === correct ? "Tepat sekali! (+15 XP)" : "Belum tepat — pelajari logikanya:"}</strong><p style="margin:4px 0 0; font-size:14px;">${lesson.quickCheck.explanation}</p></div>`;
     });
   });

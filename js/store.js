@@ -10,12 +10,14 @@ const DEFAULT_STATE = {
   quizHistory: [],
   wrongQuestionIds: [],
   answeredCorrectly: [],
+  quickCheckPassed: [],
   weakSubtests: {},
   reviewQuestions: [],
   lastBySubtest: {},
   welcomeSeen: false,
   likedReels: [],
   bookmarkedReels: [],
+  bookmarkedLessons: [],
   seenReels: [],
   totalXp: 120,
   streakDays: 1,
@@ -100,6 +102,18 @@ export const store = {
     const idx = this.state.likedReels.indexOf(id);
     if (idx === -1) { this.state.likedReels.push(id); this.addXp(5); }
     else this.state.likedReels.splice(idx, 1);
+    this.save();
+  },
+  markQuickCheckPassed(id) {
+    if (this.state.quickCheckPassed.includes(id)) return false;
+    this.state.quickCheckPassed.push(id);
+    this.save();
+    return true;
+  },
+  toggleLessonBookmark(id) {
+    const idx = this.state.bookmarkedLessons.indexOf(id);
+    if (idx === -1) this.state.bookmarkedLessons.push(id);
+    else this.state.bookmarkedLessons.splice(idx, 1);
     this.save();
   },
   toggleReelBookmark(id) {

@@ -182,6 +182,7 @@ export function renderProgressView(container, ctx) {
         <div class="stat-chip"><strong>${wrongIds.length}</strong><span>Soal pernah salah</span></div>
         <div class="stat-chip"><strong>${reviews.length}</strong><span>Antrean ulangi</span></div>
         <div class="stat-chip"><strong>${(st.bookmarkedReels || []).length}</strong><span>Reels disimpan</span></div>
+        <div class="stat-chip"><strong>${(st.bookmarkedLessons || []).length}</strong><span>Modul disimpan</span></div>
         <div class="stat-chip"><strong>${GLOSSARY.length}</strong><span>Istilah glosarium</span></div>
       </div>
     </section>

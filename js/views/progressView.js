@@ -2,6 +2,7 @@ import { CURRICULUM } from "../data/curriculum.js";
 import { GLOSSARY } from "../data/glossary.js";
 import { store } from "../store.js";
 import { getRankTier } from "../engine/bloodBridge.js";
+import { presetPracticeFilter } from "./practiceView.js";
 
 // Subtest accuracy comes from quizHistory rows (bySubtest + missedSubtests) —
 // every completed session stores them, so the map works without a backend.
@@ -59,6 +60,12 @@ export function renderProgressView(container, ctx) {
     : null;
 
   const weak = stats[0] || null;
+  const skdSubs = ["TWK", "TIU", "TKP"];
+  const latestBy = st.lastBySubtest || {};
+  const skdTotal = skdSubs.every((s) => latestBy[s] != null)
+    ? skdSubs.reduce((a, s) => a + (Number(latestBy[s]) || 0), 0)
+    : null;
+  const target = Number(st.skdTarget) || 311;
 
   container.innerHTML = `
     <section class="hero-card">
@@ -72,6 +79,27 @@ export function renderProgressView(container, ctx) {
         <div class="stat-chip"><strong>${doneCount}/${totalLessons}</strong><span>Materi selesai</span></div>
         <div class="stat-chip"><strong>${history.length}</strong><span>Sesi tryout</span></div>
         <div class="stat-chip"><strong>${accuracyAvg == null ? "—" : accuracyAvg + "%"}</strong><span>Akurasi rata-rata</span></div>
+      </div>
+    </section>
+    <section class="card" style="margin-bottom:18px;">
+      <div class="card-top">
+        <div>
+          <span class="tag tag-amber">TARGET SKD</span>
+          <h3 style="margin:6px 0 4px;">Target total SKD: ${target} / 550</h3>
+          <p style="margin:0; font-size:13px; color:var(--text-secondary);">
+            ${skdTotal == null
+              ? "Belum ada skor SKD lengkap (TWK + TIU + TKP) tersimpan."
+              : `Skor terakhir: <strong>${skdTotal}</strong> · ${skdTotal >= target ? "sudah melewati target 🎉" : `kurang ${target - skdTotal} poin`}`}
+          </p>
+        </div>
+      </div>
+      <div class="progress-track" style="margin-top:12px;">
+        <div class="progress-fill" style="width:${Math.min(100, Math.round(((skdTotal || 0) / Math.max(1, target)) * 100))}%;"></div>
+      </div>
+      <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:12px;">
+        <label for="skd-target-input" style="font-size:13px; color:var(--text-secondary);">Ubah target (0–550):</label>
+        <input id="skd-target-input" type="number" min="0" max="550" value="${target}" class="short-input" style="width:100px; padding:7px 10px;" />
+        <button class="btn btn-secondary btn-sm" id="skd-target-save">Simpan target</button>
       </div>
     </section>
 
@@ -121,7 +149,7 @@ export function renderProgressView(container, ctx) {
             </p>
             <div style="display:flex; gap:10px; flex-wrap:wrap;">
               <button class="btn btn-primary" data-progress-go="review">Buka antrean ${reviews.length} soal salah</button>
-              <button class="btn btn-secondary" data-progress-go="practice">Latihan subtes ini</button>
+              <button class="btn btn-secondary" data-progress-go="weak-subtest" data-subtest="${ctx.escapeHtml(weak.sub)}">Latihan subtes ini</button>
             </div>
           </section>`
         : ""
@@ -166,7 +194,17 @@ export function renderProgressView(container, ctx) {
         ctx.navigate("practice");
         return;
       }
+      if (target === "weak-subtest") {
+        presetPracticeFilter(store.state.focusTrack, btn.dataset.subtest || "All");
+        ctx.navigate("practice");
+        return;
+      }
       ctx.navigate(target);
     });
+  });
+  container.querySelector("#skd-target-save")?.addEventListener("click", () => {
+    const input = container.querySelector("#skd-target-input");
+    store.setSkdTarget(input ? input.value : 311);
+    renderProgressView(container, ctx);
   });
 }

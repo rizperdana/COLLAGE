@@ -5,6 +5,7 @@ const DEFAULT_STATE = {
   focusTrack: "utbk",
   userName: "Pejuang Ujian",
   skdCategory: 0, // 0=Umum, 1=Cumlaude/Diaspora, 2=Disabilitas/Papua
+  skdTarget: 311,
   completedLessons: [],
   quizHistory: [],
   wrongQuestionIds: [],
@@ -51,6 +52,7 @@ export const store = {
   toggleTheme() { this.setTheme(this.state.theme === "dark" ? "light" : "dark"); },
   setFocusTrack(trackId) { this.state.focusTrack = trackId; this.save(); },
   setSkdCategory(cat) { this.state.skdCategory = Number(cat) || 0; this.save(); },
+  setSkdTarget(val) { this.state.skdTarget = Math.min(550, Math.max(0, Math.round(Number(val) || 0))); this.save(); },
   setUserName(name) { this.state.userName = (name || "Pejuang Ujian").trim().slice(0, 28); this.save(); },
   addXp(points) { this.state.totalXp = Math.max(0, (this.state.totalXp || 0) + points); this.save(); },
   toggleLessonComplete(lessonId) {

@@ -100,6 +100,7 @@ export function renderProgressView(container, ctx) {
         <label for="skd-target-input" style="font-size:13px; color:var(--text-secondary);">Ubah target (0–550):</label>
         <input id="skd-target-input" type="number" min="0" max="550" value="${target}" class="short-input" style="width:100px; padding:7px 10px;" />
         <button class="btn btn-secondary btn-sm" id="skd-target-save">Simpan target</button>
+        <button class="btn btn-ghost btn-sm" data-progress-go="passing">Lihat Passing Grade →</button>
       </div>
     </section>
 

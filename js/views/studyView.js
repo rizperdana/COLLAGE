@@ -5,17 +5,24 @@ import { scheduleMathRender } from "../engine/katex.js";
 import { presetPracticeFilter } from "./practiceView.js";
 
 let studyTrackFilter = "all";
+let studyStatusFilter = "all"; // all | todo | saved
 
 export function renderStudyView(container, ctx) {
   const query = (ctx.searchQuery || "").trim().toLowerCase();
+  const savedIds = new Set(store.state.bookmarkedLessons || []);
+  const doneIds = new Set(store.state.completedLessons || []);
   const visible = CURRICULUM.filter((l) => {
     const matchTrack = studyTrackFilter === "all" || l.track === studyTrackFilter;
+    const matchStatus =
+      studyStatusFilter === "all" ||
+      (studyStatusFilter === "todo" && !doneIds.has(l.id)) ||
+      (studyStatusFilter === "saved" && savedIds.has(l.id));
     const matchQuery =
       !query ||
       l.title.toLowerCase().includes(query) ||
       l.pillar.toLowerCase().includes(query) ||
       l.summary.toLowerCase().includes(query);
-    return matchTrack && matchQuery;
+    return matchTrack && matchStatus && matchQuery;
   });
 
   if (!ctx.activeLessonId || !visible.some((l) => l.id === ctx.activeLessonId)) {
@@ -42,6 +49,11 @@ export function renderStudyView(container, ctx) {
       ${TRACKS.filter((t) => CURRICULUM.some((c) => c.track === t.id))
         .map((t) => `<button class="pill ${studyTrackFilter === t.id ? "active" : ""}" data-study-track="${t.id}">${t.icon} ${t.shortCode}</button>`)
         .join("")}
+    </div>
+    <div class="filter-row">
+      <button class="pill ${studyStatusFilter === "all" ? "active" : ""}" data-study-status="all">📚 Semua status</button>
+      <button class="pill ${studyStatusFilter === "todo" ? "active" : ""}" data-study-status="todo">○ Belum selesai (${CURRICULUM.length - doneIds.size})</button>
+      <button class="pill ${studyStatusFilter === "saved" ? "active" : ""}" data-study-status="saved">🔖 Tersimpan (${savedIds.size})</button>
     </div>
 
     <div class="study-layout">
@@ -180,6 +192,9 @@ export function renderStudyView(container, ctx) {
   scheduleMathRender(container);
   container.querySelectorAll("[data-study-track]").forEach((btn) => {
     btn.addEventListener("click", () => { studyTrackFilter = btn.dataset.studyTrack; renderStudyView(container, ctx); });
+  });
+  container.querySelectorAll("[data-study-status]").forEach((btn) => {
+    btn.addEventListener("click", () => { studyStatusFilter = btn.dataset.studyStatus; renderStudyView(container, ctx); });
   });
   container.querySelectorAll("[data-select-lesson]").forEach((btn) => {
     btn.addEventListener("click", () => { ctx.activeLessonId = btn.dataset.selectLesson; renderStudyView(container, ctx); });

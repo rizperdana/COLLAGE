@@ -46,6 +46,7 @@ const session = {
 };
 
 let loadToken = 0;
+let resultsFilter = "all"; // all | wrong | flagged
 
 function clearTimer() {
   if (session.timerHandle) {
@@ -392,6 +393,7 @@ function startSession(items, opts, container, ctx) {
   session.blockIndex = 0;
   session.fullLabel = opts.label || "";
   session.lastMeta = null;
+  resultsFilter = "all";
 
   if (opts.blocks && opts.blocks.length) {
     session.totalSeconds = opts.blocks.reduce((a, b) => a + b.seconds, 0);
@@ -808,6 +810,13 @@ function renderActiveQuestion(container, ctx) {
 function renderResults(container, ctx) {
   const m = session.lastMeta;
 
+  const wrongIds = new Set(session.items.filter((q) => !gradeQuestion(q, session.answers[q.id]).correct).map((q) => q.id));
+  const flaggedIds = session.flagged;
+  const shown = session.items.filter((q) => {
+    if (resultsFilter === "wrong") return wrongIds.has(q.id);
+    if (resultsFilter === "flagged") return flaggedIds.has(q.id);
+    return true;
+  });
   container.innerHTML = `
     <section class="hero-card">
       <div class="hero-eyebrow">📊 HASIL TRYOUT • BLOOD SCORING ENGINE</div>
@@ -830,9 +839,17 @@ function renderResults(container, ctx) {
       </div>
     </section>
 
-    <h2 style="margin-bottom:14px;">Pembahasan Lengkap Semua Soal</h2>
-    <div style="display:grid; gap:14px;">
-      ${session.items.map((q, idx) => {
+    <div class="filter-row" style="margin-bottom:12px;">
+      <button class="pill ${resultsFilter === "all" ? "active" : ""}" data-results-filter="all">Semua (${session.items.length})</button>
+      <button class="pill ${resultsFilter === "wrong" ? "active" : ""}" data-results-filter="wrong">✕ Salah (${wrongIds.size})</button>
+      <button class="pill ${resultsFilter === "flagged" ? "active" : ""}" data-results-filter="flagged">🚩 Ragu (${flaggedIds.size})</button>
+    </div>
+    <h2 style="margin-bottom:14px;">Pembahasan ${resultsFilter === "all" ? "Lengkap Semua Soal" : resultsFilter === "wrong" ? "Soal yang Salah" : "Soal yang Ditandai Ragu"}</h2>
+    ${shown.length === 0
+      ? `<div class="empty-state">${resultsFilter === "flagged" ? "Tidak ada soal yang ditandai ragu di sesi ini." : "Tidak ada soal salah di sesi ini. 🎉"}</div>`
+      : `<div style="display:grid; gap:14px;">
+      ${shown.map((q) => {
+        const idx = session.items.indexOf(q);
         const picked = session.answers[q.id];
         const graded = gradeQuestion(q, picked);
         const ok = graded.correct;
@@ -858,10 +875,16 @@ function renderResults(container, ctx) {
             </div>
           </div>`;
       }).join("")}
-    </div>
+    </div>`}
   `;
 
   scheduleMathRender(container);
+  container.querySelectorAll("[data-results-filter]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      resultsFilter = btn.dataset.resultsFilter;
+      renderResults(container, ctx);
+    });
+  });
   container.querySelector("#again-btn").addEventListener("click", () => { session.active = false; session.finished = false; renderLobby(container, ctx); });
   container.querySelector("#to-rank-btn").addEventListener("click", () => { session.active = false; session.finished = false; ctx.navigate("rank"); });
 }

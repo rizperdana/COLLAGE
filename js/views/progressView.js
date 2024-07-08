@@ -156,6 +156,29 @@ export function renderProgressView(container, ctx) {
         : ""
     }
 
+    ${
+      reviews.length > 0
+        ? `<section class="card" style="margin-bottom:18px;">
+            <div class="card-top">
+              <div>
+                <span class="tag tag-coral">ANTREAN ULANGI</span>
+                <h3 style="margin:6px 0 4px;">${reviews.length} soal belum tepat</h3>
+                <p style="margin:0; font-size:13px; color:var(--text-secondary);">Daftar soal yang tersimpan untuk diulang. Buka Tryout CBT untuk mengerjakan antrean ini.</p>
+              </div>
+              <button class="btn btn-primary btn-sm" data-progress-go="review">Ulangi sekarang</button>
+            </div>
+            <ol style="margin:14px 0 0; padding-left:20px; display:grid; gap:8px; font-size:13.5px; color:var(--text-secondary);">
+              ${reviews.slice(0, 12).map((q) => {
+                const stem = String(q.stem || q.question || "").replace(/\s+/g, " ").slice(0, 130);
+                const tags = [String(q.track || "").toUpperCase(), q.subtest].filter(Boolean).join(" · ");
+                return `<li><span class="mono" style="font-size:11px; color:var(--text-muted);">${ctx.escapeHtml(tags)}</span><br/>${ctx.escapeHtml(stem)}${stem.length >= 130 ? "…" : ""}</li>`;
+              }).join("")}
+            </ol>
+            ${reviews.length > 12 ? `<p style="margin:10px 0 0; font-size:12px; color:var(--text-muted);">+${reviews.length - 12} soal lain di antrean.</p>` : ""}
+          </section>`
+        : ""
+    }
+
     <section class="card" style="margin-bottom:18px;">
       <div class="card-top"><div><span class="tag tag-lime">RIWAYAT</span><h3 style="margin:6px 0 0;">Sesi terakhir</h3></div></div>
       ${

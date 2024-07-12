@@ -90,6 +90,13 @@ export const store = {
     }
     this.save();
   },
+  removeReview(id) {
+    const idx = this.state.reviewQuestions.findIndex((r) => r.id === id);
+    if (idx !== -1) {
+      this.state.reviewQuestions.splice(idx, 1);
+      this.save();
+    }
+  },
   clearReview() {
     this.state.reviewQuestions = [];
     this.save();

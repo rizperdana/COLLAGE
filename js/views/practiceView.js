@@ -535,7 +535,8 @@ function finishSession(container, ctx) {
     summaryLabel
   });
   session.items.forEach((q) => {
-    if (!gradeQuestion(q, session.answers[q.id]).correct) store.queueReview(q);
+    if (gradeQuestion(q, session.answers[q.id]).correct) store.removeReview(q.id);
+    else store.queueReview(q);
   });
   ctx.syncSidebarProgress();
   renderResults(container, ctx);

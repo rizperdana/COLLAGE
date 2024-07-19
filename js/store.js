@@ -18,6 +18,7 @@ const DEFAULT_STATE = {
   likedReels: [],
   bookmarkedReels: [],
   bookmarkedLessons: [],
+  pretestResults: {},
   seenReels: [],
   totalXp: 120,
   streakDays: 1,
@@ -114,6 +115,13 @@ export const store = {
   markQuickCheckPassed(id) {
     if (this.state.quickCheckPassed.includes(id)) return false;
     this.state.quickCheckPassed.push(id);
+    this.save();
+    return true;
+  },
+  recordPretest(id, correct) {
+    if (!this.state.pretestResults) this.state.pretestResults = {};
+    if (id in this.state.pretestResults) return false;
+    this.state.pretestResults[id] = !!correct;
     this.save();
     return true;
   },

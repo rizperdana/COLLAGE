@@ -6,8 +6,12 @@ import { presetPracticeFilter } from "./practiceView.js";
 
 let studyTrackFilter = "all";
 let studyStatusFilter = "all"; // all | todo | saved
+let pretestTimerId = null;
+const pretestOpen = new Set(); // lessons whose pre-test was answered/skipped this session
 
 export function renderStudyView(container, ctx) {
+  if (pretestTimerId) { clearInterval(pretestTimerId); pretestTimerId = null; }
+
   const query = (ctx.searchQuery || "").trim().toLowerCase();
   const savedIds = new Set(store.state.bookmarkedLessons || []);
   const doneIds = new Set(store.state.completedLessons || []);
@@ -32,6 +36,9 @@ export function renderStudyView(container, ctx) {
   const isDone = store.state.completedLessons.includes(lesson.id);
   const isBookmarked = (store.state.bookmarkedLessons || []).includes(lesson.id);
   const qcPassed = (store.state.quickCheckPassed || []).includes(lesson.id);
+  const pretestRecorded = lesson.id in (store.state.pretestResults || {});
+  const pretestAnswered = pretestRecorded || pretestOpen.has(lesson.id);
+  const pretestCorrect = (store.state.pretestResults || {})[lesson.id];
   const lessonIdx = visible.findIndex((l) => l.id === lesson.id);
   const prevLesson = lessonIdx > 0 ? visible[lessonIdx - 1] : null;
   const nextLesson = lessonIdx >= 0 && lessonIdx < visible.length - 1 ? visible[lessonIdx + 1] : null;
@@ -101,6 +108,24 @@ export function renderStudyView(container, ctx) {
           </div>
         </header>
 
+        <section id="pretest-card" style="display:${pretestAnswered ? "none" : ""}; border:1px solid var(--border-strong); border-radius:16px; padding:18px; background:var(--bg-elevated);">
+          <span class="tag tag-amber" style="margin-bottom:8px;">⚡ PRE-TEST 15 DETIK</span>
+          <p style="margin:0 0 4px; font-weight:700;">Coba tebak dulu sebelum membaca — otak lebih ingat!</p>
+          <p style="margin:0 0 12px; font-size:14.5px;">${lesson.quickCheck.question}</p>
+          <div class="options-stack">
+            ${lesson.quickCheck.options.map((opt, i) => `
+              <button class="option-btn" data-pre-idx="${i}">
+                <span class="option-letter">${String.fromCharCode(65 + i)}</span>
+                <span>${opt}</span>
+              </button>`).join("")}
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px; gap:10px; flex-wrap:wrap;">
+            <span class="mono" id="pretest-timer" style="font-size:13px; color:var(--text-muted);">⏱ 15s</span>
+            <button class="btn btn-ghost btn-sm" id="pretest-skip">Lewati & baca</button>
+          </div>
+          <div id="pretest-feedback"></div>
+        </section>
+        <div id="lesson-body" style="display:${pretestAnswered ? "" : "none"};">
         <section class="callout callout-cyan">
           <strong style="display:block; margin-bottom:4px;">🧠 Model Mental (Pahami Logikanya Dulu)</strong>
           <p style="margin:0; font-size:14.5px;">${lesson.mentalModel}</p>
@@ -185,6 +210,7 @@ export function renderStudyView(container, ctx) {
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
           <button class="btn btn-primary btn-sm" id="practice-lesson-btn">⚡ Latihan modul ini</button>
         </div>
+        </div>
       </article>
     </div>
   `;
@@ -230,5 +256,48 @@ export function renderStudyView(container, ctx) {
       }
       fb.innerHTML = `<div class="callout ${picked === correct ? "callout-emerald" : "callout-coral"}"><strong>${picked === correct ? "Tepat sekali! (+15 XP)" : "Belum tepat — pelajari logikanya:"}</strong><p style="margin:4px 0 0; font-size:14px;">${lesson.quickCheck.explanation}</p></div>`;
     });
+  });
+
+  const preBtns = container.querySelectorAll("[data-pre-idx]");
+  const preCard = container.querySelector("#pretest-card");
+  const lessonBody = container.querySelector("#lesson-body");
+  const preFeedback = container.querySelector("#pretest-feedback");
+  const preTimer = container.querySelector("#pretest-timer");
+  const revealBody = () => {
+    pretestOpen.add(lesson.id);
+    if (pretestTimerId) { clearInterval(pretestTimerId); pretestTimerId = null; }
+    if (preCard) preCard.style.display = "none";
+    if (lessonBody) lessonBody.style.display = "";
+  };
+  if (!pretestAnswered && preCard) {
+    let remaining = 15;
+    if (preTimer) preTimer.textContent = `⏱ ${remaining}s`;
+    pretestTimerId = setInterval(() => {
+      remaining -= 1;
+      if (preTimer) preTimer.textContent = `⏱ ${remaining}s`;
+      if (remaining <= 0) revealBody();
+    }, 1000);
+  }
+  preBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const picked = Number(btn.dataset.preIdx);
+      const correct = lesson.quickCheck.correctIndex;
+      const isCorrect = picked === correct;
+      preBtns.forEach((b, i) => {
+        b.disabled = true;
+        if (i === correct) b.classList.add("correct");
+        else if (i === picked) b.classList.add("wrong");
+      });
+      if (store.recordPretest(lesson.id, isCorrect)) store.addXp(5);
+      if (preFeedback) {
+        preFeedback.innerHTML = `<div class="callout ${isCorrect ? "callout-emerald" : "callout-coral"}" style="margin-top:10px;"><strong>${isCorrect ? "Tebakan tepat! (+5 XP)" : "Bukan tebakan tepat — baca jawabannya di bawah:"}</strong></div>`;
+      }
+      ctx.syncSidebarProgress();
+      setTimeout(revealBody, 650);
+    });
+  });
+  container.querySelector("#pretest-skip")?.addEventListener("click", () => {
+    pretestOpen.add(lesson.id);
+    revealBody();
   });
 }

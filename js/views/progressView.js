@@ -210,6 +210,16 @@ export function renderProgressView(container, ctx) {
         <div class="stat-chip"><strong>${GLOSSARY.length}</strong><span>Istilah glosarium</span></div>
       </div>
     </section>
+
+    <section class="card">
+      <div class="card-top"><div><span class="tag">PINDAH PERANGKAT</span><h3 style="margin:6px 0 0;">Pindahkan progres ke perangkat lain</h3></div></div>
+      <p style="margin:10px 0 14px; font-size:14px; color:var(--text-secondary);">Ekspor semua progres (modul, soal, XP, glosarium tersimpan) sebagai file JSON, lalu impor di perangkat lain.</p>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-primary btn-sm" id="progress-export-btn">⬇ Ekspor progres</button>
+        <label class="btn btn-secondary btn-sm" for="progress-import-input" style="cursor:pointer;">⬆ Impor progres<input type="file" id="progress-import-input" accept="application/json,.json" hidden></label>
+      </div>
+      <div id="progress-io-msg" style="margin-top:10px; font-size:13px;"></div>
+    </section>
   `;
 
   container.querySelectorAll("[data-progress-go]").forEach((btn) => {
@@ -231,5 +241,34 @@ export function renderProgressView(container, ctx) {
     const input = container.querySelector("#skd-target-input");
     store.setSkdTarget(input ? input.value : 311);
     renderProgressView(container, ctx);
+  });
+
+  container.querySelector("#progress-export-btn")?.addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify(store.state, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `collage-progress-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+  container.querySelector("#progress-import-input")?.addEventListener("change", (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const msg = container.querySelector("#progress-io-msg");
+    file.text().then((text) => {
+      const data = JSON.parse(text);
+      if (!data || typeof data !== "object" || !Array.isArray(data.completedLessons)) {
+        if (msg) msg.innerHTML = `<span style="color:var(--coral);">File tidak dikenali sebagai progres COLLAGE.</span>`;
+        return;
+      }
+      store.state = { ...store.state, ...data };
+      store.save();
+      ctx.syncSidebarProgress();
+      if (msg) msg.innerHTML = `<span style="color:var(--emerald);">Progres berhasil diimpor. Memuat ulang…</span>`;
+      setTimeout(() => renderProgressView(container, ctx), 500);
+    }).catch(() => {
+      if (msg) msg.innerHTML = `<span style="color:var(--coral);">Gagal membaca file JSON.</span>`;
+    });
   });
 }

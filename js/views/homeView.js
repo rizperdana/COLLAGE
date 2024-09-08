@@ -6,6 +6,16 @@ import { getRankTier, getEngineStatus } from "../engine/bloodBridge.js";
 
 export function renderHomeView(container, ctx) {
   const query = (ctx.searchQuery || "").trim().toLowerCase();
+  const today = store.state.dailyLog && store.state.dailyLog.date === new Date().toISOString().slice(0, 10)
+    ? store.state.dailyLog
+    : { date: "", lessons: 0, quizzes: 0 };
+  const dailyDone = (today.lessons >= 1 ? 1 : 0) + (today.quizzes >= 1 ? 1 : 0);
+  const dailyPct = Math.round((dailyDone / 2) * 100);
+  const dailyHint = dailyDone === 2
+    ? "Target hari ini sudah tercapai. Tambah 1 tryout untuk lebih siap."
+    : today.lessons < 1
+      ? "Baca dan selesaikan minimal 1 modul hari ini."
+      : "Satu latihan / tryout lagi untuk melunasi target hari ini.";
   const focus = TRACKS.find((t) => t.id === store.state.focusTrack) || TRACKS[0];
   const tier = getRankTier(store.state.totalXp);
   const engine = getEngineStatus();
@@ -40,6 +50,27 @@ export function renderHomeView(container, ctx) {
         <div class="stat-chip"><strong>${store.state.completedLessons.length}/${CURRICULUM.length}</strong><span>Modul Dikuasai</span></div>
         <div class="stat-chip"><strong>${store.state.answeredCorrectly.length}/${QUESTION_MANIFEST.total}</strong><span>Soal Takluk</span></div>
         <div class="stat-chip"><strong>${store.state.streakDays} Hari 🔥</strong><span>Streak Belajar</span></div>
+      </div>
+    </section>
+
+    <section class="card" style="margin-bottom:18px;">
+      <div class="card-top">
+        <div>
+          <span class="tag tag-lime">RENCANA HARI INI</span>
+          <h3 style="margin:6px 0 0;">Target harian biar progres jalan terus</h3>
+        </div>
+        <span class="mono" style="font-size:12px; color:var(--text-muted);">Streak ${store.state.streakDays} hari</span>
+      </div>
+      <div class="hero-stats" style="margin-top:12px;">
+        <div class="stat-chip"><strong>${today.lessons}/1</strong><span>Modul selesai</span></div>
+        <div class="stat-chip"><strong>${today.quizzes}/1</strong><span>Latihan / tryout</span></div>
+        <div class="stat-chip"><strong>${store.state.answeredCorrectly.length}/${QUESTION_MANIFEST.total}</strong><span>Soal takluk</span></div>
+      </div>
+      <div class="progress-track" style="margin-top:12px;"><div class="progress-fill" style="width:${dailyPct}%;"></div></div>
+      <p style="margin:12px 0 0; font-size:13.5px; color:var(--text-secondary);">${dailyHint}</p>
+      <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:12px;">
+        <button class="btn btn-primary btn-sm" data-jump="study">📘 Lanjut modul</button>
+        <button class="btn btn-secondary btn-sm" data-jump="practice">⚡ Latihan soal</button>
       </div>
     </section>
 

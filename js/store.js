@@ -22,7 +22,8 @@ const DEFAULT_STATE = {
   seenReels: [],
   totalXp: 120,
   streakDays: 1,
-  lastActiveDate: new Date().toISOString().slice(0, 10)
+  lastActiveDate: new Date().toISOString().slice(0, 10),
+  dailyLog: { date: "", lessons: 0, quizzes: 0 }
 };
 
 function loadState() {
@@ -60,8 +61,16 @@ export const store = {
   addXp(points) { this.state.totalXp = Math.max(0, (this.state.totalXp || 0) + points); this.save(); },
   toggleLessonComplete(lessonId) {
     const idx = this.state.completedLessons.indexOf(lessonId);
-    if (idx === -1) { this.state.completedLessons.push(lessonId); this.addXp(60); }
+    if (idx === -1) { this.state.completedLessons.push(lessonId); this.addXp(60); this.bumpDaily("lessons"); }
     else this.state.completedLessons.splice(idx, 1);
+    this.save();
+  },
+  bumpDaily(kind) {
+    const today = new Date().toISOString().slice(0, 10);
+    const log = this.state.dailyLog || { date: "", lessons: 0, quizzes: 0 };
+    if (log.date !== today) { log.date = today; log.lessons = 0; log.quizzes = 0; }
+    if (log[kind] != null) log[kind] += 1;
+    this.state.dailyLog = log;
     this.save();
   },
   recordQuizResult(res) {
@@ -82,6 +91,7 @@ export const store = {
       if (wi !== -1) this.state.wrongQuestionIds.splice(wi, 1);
     });
     const earnedXp = (res.score || 0) * 25 + (res.accuracy >= 80 ? 50 : 15);
+    this.bumpDaily("quizzes");
     this.addXp(earnedXp);
     return earnedXp;
   },

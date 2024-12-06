@@ -836,6 +836,7 @@ function renderResults(container, ctx) {
       </div>
       <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:18px;">
         <button class="btn btn-primary" id="again-btn">Latihan Lagi</button>
+        ${wrongIds.size ? `<button class="btn btn-secondary" id="retry-wrong-btn">Ulangi ${wrongIds.size} Soal Salah</button>` : ""}
         <button class="btn btn-secondary" id="to-rank-btn">Cek Peringkat Nasional 🏆</button>
       </div>
     </section>
@@ -888,6 +889,10 @@ function renderResults(container, ctx) {
   });
   container.querySelector("#again-btn").addEventListener("click", () => { session.active = false; session.finished = false; renderLobby(container, ctx); });
   container.querySelector("#to-rank-btn").addEventListener("click", () => { session.active = false; session.finished = false; ctx.navigate("rank"); });
+  container.querySelector("#retry-wrong-btn")?.addEventListener("click", () => {
+    const missed = session.items.filter((q) => wrongIds.has(q.id));
+    startSession(missed.map((q) => ({ ...q })), { mode: "study" }, container, ctx);
+  });
 }
 
 export function handlePracticeKey(key, container, ctx) {

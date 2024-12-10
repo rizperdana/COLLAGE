@@ -30,6 +30,11 @@ export function renderHomeView(container, ctx) {
 
   container.innerHTML = `
     <section class="hero-card">
+      ${(() => {
+        const hour = Number(new Intl.DateTimeFormat("en-US", { hour: "2-digit", hour12: false, timeZone: "Asia/Jakarta" }).format(new Date()));
+        const greet = hour < 11 ? "Selamat pagi, Pejuang!" : hour < 15 ? "Selamat siang, Pejuang!" : hour < 18 ? "Selamat sore, Pejuang!" : "Selamat malam, Pejuang!";
+        return `<p style="margin:0 0 10px; font-weight:700; color:var(--accent-primary);">${greet} Semangat hari ini!</p>`;
+      })()}
       <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; align-items:center;">
         <div class="hero-eyebrow">🇮🇩 PUSAT PERSIAPAN UJIAN NASIONAL INDONESIA</div>
         <span class="flag-badge" title="Core scoring & ranking powered by Blood language specification">🩸 ${engine.label}</span>

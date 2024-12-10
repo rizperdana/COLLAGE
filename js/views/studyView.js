@@ -6,6 +6,10 @@ import { presetPracticeFilter } from "./practiceView.js";
 
 let studyTrackFilter = "all";
 let studyStatusFilter = "all"; // all | todo | saved
+const FOCUS_SECONDS = 25 * 60;
+const focus = { secondsLeft: FOCUS_SECONDS, running: false, timerId: null };
+function fmtFocus(s) { const m = Math.floor(s / 60); return `${String(m).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`; }
+function stopFocus() { if (focus.timerId) { clearInterval(focus.timerId); focus.timerId = null; } focus.running = false; }
 let pretestTimerId = null;
 const pretestOpen = new Set(); // lessons whose pre-test was answered/skipped this session
 
@@ -108,6 +112,17 @@ export function renderStudyView(container, ctx) {
           </div>
         </header>
 
+        <section class="card" style="margin-bottom:14px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+          <div>
+            <span class="tag tag-lime">⏱ FOKUS 25 MENIT</span>
+            <p style="margin:6px 0 0; font-size:13.5px; color:var(--text-secondary);">Belajar 25 menit fokus lebih ngena daripada 3 jam sambil scroll HP.</p>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span id="focus-clock" style="font-size:22px; font-weight:700; font-variant-numeric:tabular-nums;">${fmtFocus(focus.secondsLeft)}</span>
+            <button class="btn btn-primary btn-sm" id="focus-toggle">${focus.running ? "Jeda" : "Mulai"}</button>
+            <button class="btn btn-ghost btn-sm" id="focus-reset">Reset</button>
+          </div>
+        </section>
         <section id="pretest-card" style="display:${pretestAnswered ? "none" : ""}; border:1px solid var(--border-strong); border-radius:16px; padding:18px; background:var(--bg-elevated);">
           <span class="tag tag-amber" style="margin-bottom:8px;">⚡ PRE-TEST 15 DETIK</span>
           <p style="margin:0 0 4px; font-weight:700;">Coba tebak dulu sebelum membaca — otak lebih ingat!</p>
@@ -235,6 +250,30 @@ export function renderStudyView(container, ctx) {
   container.querySelector("#practice-lesson-btn")?.addEventListener("click", () => {
     presetPracticeFilter(lesson.track, "All");
     ctx.navigate("practice");
+  });
+
+  const focusClock = container.querySelector("#focus-clock");
+  const focusToggle = container.querySelector("#focus-toggle");
+  const bindFocusInterval = () => {
+    if (focus.timerId) { clearInterval(focus.timerId); focus.timerId = null; }
+    focus.timerId = setInterval(() => {
+      focus.secondsLeft -= 1;
+      if (focus.secondsLeft <= 0) { focus.secondsLeft = FOCUS_SECONDS; stopFocus(); }
+      if (focusClock && focusClock.isConnected) focusClock.textContent = fmtFocus(focus.secondsLeft);
+      if (!focus.running && focusToggle && focusToggle.isConnected) focusToggle.textContent = "Mulai";
+    }, 1000);
+  };
+  if (focus.running) bindFocusInterval();
+  focusToggle?.addEventListener("click", () => {
+    if (focus.running) { stopFocus(); }
+    else { focus.running = true; bindFocusInterval(); }
+    focusToggle.textContent = focus.running ? "Jeda" : "Mulai";
+  });
+  container.querySelector("#focus-reset")?.addEventListener("click", () => {
+    stopFocus();
+    focus.secondsLeft = FOCUS_SECONDS;
+    if (focusClock) focusClock.textContent = fmtFocus(focus.secondsLeft);
+    if (focusToggle) focusToggle.textContent = "Mulai";
   });
 
   const qcBtns = container.querySelectorAll("[data-qc-idx]");

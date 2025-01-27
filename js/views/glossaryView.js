@@ -1,6 +1,14 @@
 import { GLOSSARY, GLOSSARY_TRACKS } from "../data/glossary.js";
 import { TRACKS } from "../data/tracks.js";
 
+const FAQ = [
+  { q: "Apakah progres saya tersimpan di server?", a: "Tidak. Semua progres (XP, materi selesai, riwayat tryout, soal salah) tersimpan di localStorage perangkat ini. Ekspor/Impor ada di Progres Saya untuk pindah perangkat." },
+  { q: "Bagaimana Passing Grade SKD 2026 dihitung?", a: "Total = TWK + TIU + TKP, maksimal 550. Ambang batas tiap kategori pelamar (Umum, Cumlaude/Diaspora, Disabilitas/Papua) dijelaskan di halaman Passing Grade beserta syarat per subtes." },
+  { q: "Apa itu skor IRT di Tryout CBT?", a: "Item Response Theory membobot soal sesuai tingkat kesulitan, bukan sekadar jumlah benar. Jawaban benar pada soal sulit bernilai lebih tinggi." },
+  { q: "Kenapa soal yang belum dijawab ikut dihitung salah?", a: "Saat tryout dikumpulkan lebih awal, soal kosong dianggap salah (sama seperti ujian asli). Tombol 'Ulangi Soal Salah' di hasil berguna untuk latihan ulang." },
+  { q: "Apakah aplikasi bisa dipakai offline?", a: "Bisa. Aplikasi berjalan sebagai PWA dengan service worker — setelah kunjungan pertama, halaman dan data tersedia tanpa koneksi." }
+];
+
 let glossaryTrack = "all";
 
 function trackLabel(id) {
@@ -41,6 +49,7 @@ export function renderGlossaryView(container, ctx) {
 
     ${
       visible.length === 0
+
         ? `<section class="card"><div class="empty-state">Tidak ada istilah yang cocok${query ? ` untuk "${ctx.escapeHtml(query)}"` : ""}.</div></section>`
         : `<section class="glossary-grid">
             ${visible
@@ -61,6 +70,17 @@ export function renderGlossaryView(container, ctx) {
               .join("")}
           </section>`
     }
+
+    <section class="card" style="margin-top:22px;">
+      <span class="tag tag-cyan">❓ PERTANYAAN UMUM</span>
+      <div style="display:grid; gap:10px; margin-top:12px;">
+        ${FAQ.map((f) => `
+          <details style="border:1px solid var(--border-strong); border-radius:12px; padding:12px 14px;">
+            <summary style="cursor:pointer; font-weight:700;">${ctx.escapeHtml(f.q)}</summary>
+            <p style="margin:8px 0 0; font-size:14px; color:var(--text-secondary);">${ctx.escapeHtml(f.a)}</p>
+          </details>`).join("")}
+      </div>
+    </section>
   `;
 
   container.querySelectorAll("[data-glossary-track]").forEach((btn) => {

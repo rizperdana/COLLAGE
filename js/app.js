@@ -124,11 +124,30 @@ async function init() {
   const modal = document.getElementById("global-modal");
   modal?.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
 
+  const openShortcuts = () => {
+    const body = document.getElementById("global-modal-body");
+    if (!modal || !body) return;
+    body.innerHTML = `
+      <div style="padding:22px;">
+        <span class="tag tag-cyan">⌨️ PINTASAN KEYBOARD</span>
+        <h3 style="margin:10px 0 14px;">Pintasan cepat</h3>
+        <div style="display:grid; gap:8px; font-size:14px;">
+          ${[["/", "Fokus ke kolom pencarian"], ["T", "Ganti tema terang/gelap"], ["1 – 5", "Pilih jawaban saat tryout"], ["N", "Soal berikutnya"], ["Esc", "Tutup dialog"], ["?", "Buka pintasan ini"]].map(([k, d]) => `
+            <div style="display:flex; gap:12px; align-items:center;">
+              <kbd style="min-width:58px; text-align:center; padding:3px 8px; border:1px solid var(--border-strong); border-radius:8px; font-weight:700;">${k}</kbd>
+              <span style="color:var(--text-secondary);">${d}</span>
+            </div>`).join("")}
+        </div>
+        <button class="btn-primary" style="margin-top:18px;" onclick="document.getElementById('global-modal').classList.remove('open')">Tutup</button>
+      </div>`;
+    modal.classList.add("open");
+  };
   document.addEventListener("keydown", (e) => {
     const tag = document.activeElement?.tagName;
     if (e.key === "Escape") { modal?.classList.remove("open"); return; }
     if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
     if (e.key === "/") { e.preventDefault(); searchInput?.focus(); }
+    else if (e.key === "?") { openShortcuts(); }
     else if (e.key.toLowerCase() === "t") { store.toggleTheme(); ctx.syncTopbar(); }
     else if (ctx.currentView === "reels") { scrollReelsByKey(e.key); }
     else if (ctx.currentView === "practice") { handlePracticeKey(e.key, document.getElementById("view-root"), ctx); }

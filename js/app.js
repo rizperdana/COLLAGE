@@ -86,8 +86,37 @@ function registerServiceWorker() {
   });
 }
 
+function setupPwa() {
+  const banner = document.getElementById("offline-banner");
+  const syncOffline = () => {
+    if (!banner) return;
+    banner.style.display = navigator.onLine ? "none" : "block";
+    if (!navigator.onLine) banner.innerHTML = `<div class="card-body" style="font-size:13px;">📡 <strong>Kamu sedang offline.</strong> Materi yang sudah pernah dibuka tetap bisa dipelajari.</div>`;
+  };
+  window.addEventListener("online", syncOffline);
+  window.addEventListener("offline", syncOffline);
+  syncOffline();
+
+  const installBtn = document.getElementById("install-btn");
+  let deferredPrompt = null;
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    if (installBtn) installBtn.style.display = "grid";
+  });
+  installBtn?.addEventListener("click", async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    installBtn.style.display = "none";
+  });
+  window.addEventListener("appinstalled", () => { if (installBtn) installBtn.style.display = "none"; });
+}
+
 async function init() {
   await initBloodEngine();
+  setupPwa();
   registerServiceWorker();
 
   const badges = {

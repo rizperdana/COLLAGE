@@ -879,6 +879,31 @@ function renderResults(container, ctx) {
       }).join("")}
     </div>`}
   `;
+  // Akurasi per subtes (soal UTBK/SMA/SMP): tampil bila ada lebih dari satu subtes.
+  const subtestGroups = new Map();
+  for (const q of session.items) {
+    const sub = q.subtest || "Lainnya";
+    const g = subtestGroups.get(sub) || { total: 0, correct: 0 };
+    g.total += 1;
+    if (!wrongIds.has(q.id)) g.correct += 1;
+    subtestGroups.set(sub, g);
+  }
+  if (subtestGroups.size > 1) {
+    const rows = [...subtestGroups.entries()].map(([sub, g]) => {
+      const pct = Math.round((g.correct / g.total) * 100);
+      const color = pct >= 80 ? "var(--accent-emerald)" : pct >= 50 ? "var(--accent-amber)" : "var(--accent-coral)";
+      return `<div style="display:flex; align-items:center; gap:10px; font-size:13px;">
+        <span style="flex:0 0 200px; font-weight:600;">${ctx.escapeHtml(sub)}</span>
+        <div class="progress-track" style="flex:1;"><div class="progress-fill" style="width:${pct}%; background:${color};"></div></div>
+        <span class="mono" style="flex:0 0 70px; text-align:right; color:${color};">${g.correct}/${g.total} (${pct}%)</span>
+      </div>`;
+    }).join("");
+    const sec = document.createElement("div");
+    sec.className = "card";
+    sec.style.marginBottom = "18px";
+    sec.innerHTML = `<h3 style="font-size:15px; margin-bottom:10px;">📈 Akurasi per Subtes</h3><div style="display:grid; gap:8px;">${rows}</div>`;
+    container.querySelector(".hero-card")?.insertAdjacentElement("afterend", sec);
+  }
 
   scheduleMathRender(container);
   container.querySelectorAll("[data-results-filter]").forEach((btn) => {

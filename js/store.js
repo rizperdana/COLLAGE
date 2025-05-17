@@ -15,6 +15,7 @@ const DEFAULT_STATE = {
   reviewQuestions: [],
   lastBySubtest: {},
   welcomeSeen: false,
+  lastSeenVersion: "",
   likedReels: [],
   bookmarkedReels: [],
   bookmarkedLessons: [],
@@ -110,6 +111,10 @@ export const store = {
   },
   clearReview() {
     this.state.reviewQuestions = [];
+    this.save();
+  },
+  markVersionSeen(v) {
+    this.state.lastSeenVersion = v;
     this.save();
   },
   markWelcomeSeen() {

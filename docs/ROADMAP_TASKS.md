@@ -8,12 +8,12 @@
 
 ## P1 — Scale Mock Quizzes & Deep Material
 - [x] Split questions into lazy-loaded JSON packs (`js/data/questions/{utbk,cpns,kedinasan,sma,smp}.json`) targeting 150–300+ HOTS questions.
-  - 207 questions total: UTBK 107, CPNS 29, Kedinasan 27, SMA 22, SMP 22; `js/data/questions.js` is the lazy loader + manifest.
+  - 288 questions total: UTBK 107, CPNS 110, Kedinasan 27, SMA 22, SMP 22; `js/data/questions.js` is the lazy loader + manifest.
 - [x] UTBK 2026 **Pilihan Majemuk Kompleks (Tabel Benar/Salah)** and **Isian Singkat** question renderers in `practiceView.js`.
   - 7 complex + 10 short questions added to `utbk.json`, with per-question grading and partial credit display.
 - [x] Full-Length **UTBK 7-Subtest Blocking-Time Simulator** (195 min) and **SKD CAT BKN Simulator** (100 min blocking time, TWK/TIU/TKP).
   - Blocking timer per subtest with active-block palette and manual end-block confirmation.
-  - SKD simulator currently uses the 29-question CPNS bank; reaching the official 110-question count needs more CPNS items without duplicating existing questions.
+  - SKD simulator uses the full 110-question CPNS bank (TWK 36, TIU 37, TKP 37), matching the official SKD composition.
 - [x] Expand `curriculum.js` to 20+ deep modules (Kalkulus STIS, Figural TIU, Sejarah TWK, IPA SMP, Bahasa Inggris SMA, UTBK 2026 format).
   - 45 modules total (39 migrated/merged + 6 new deep modules).
 

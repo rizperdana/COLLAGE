@@ -5,7 +5,7 @@ Aplikasi web statis tanpa build untuk persiapan **UTBK-SNBT, CPNS SKD, Sekolah K
 ## Fitur
 - **5 jalur seleksi nasional** — UTBK-SNBT, CPNS SKD, Kedinasan, SMA, SMP dengan skor & ambang batas sesuai aturan 2026.
 - **EduReels** — 85 kartu micro-learning vertikal ala TikTok dengan scroll position terjaga, like/simpan, dan filter kelemahan.
-- **Tryout CBT** — 207 soal HOTS (PG, Pilihan Majemuk Kompleks Benar/Salah, Isian Singkat) yang dimuat lazy per jalur lewat JSON.
+- **Tryout CBT** — 288 soal HOTS (PG, Pilihan Majemuk Kompleks Benar/Salah, Isian Singkat) yang dimuat lazy per jalur lewat JSON.
 - **Simulator Penuh** — UTBK 7 subtes dengan blocking time 195 menit dan SKD CAT BKN 100 menit.
 - **Materi Inti** — 45 modul mendalam dengan rendering rumus KaTeX (CDN progressive, fallback teks).
 - **Peringkat & XP** — 5 tier, papan peringkat lokal, backup/restore JSON.

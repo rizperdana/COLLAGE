@@ -102,7 +102,7 @@
   .target-exam-pill span { display: none; }
   .view-container { padding: 16px 14px 92px; }
   .mobile-nav {
-    display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));
+    display: grid; grid-template-columns: repeat(8, minmax(0, 1fr));
     position: fixed; bottom: 0; left: 0; right: 0;
     background: var(--bg-glass);
     backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);

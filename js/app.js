@@ -14,6 +14,7 @@ import { GLOSSARY } from "./data/glossary.js";
 import { renderPassingView } from "./views/passingView.js";
 import { renderProgressView } from "./views/progressView.js";
 import { maybeShowWelcome } from "./views/welcome.js";
+import { maybeShowChangelog, openChangelog } from "./views/changelog.js";
 import { bindGlobalSearch } from "./globalSearch.js";
 
 const VIEWS = {
@@ -171,6 +172,12 @@ async function init() {
       </div>`;
     modal.classList.add("open");
   };
+  const showChangelog = () => openChangelog(modal, document.getElementById("global-modal-body"));
+  document.getElementById("changelog-btn")?.addEventListener("click", showChangelog);
+  const iconBtn = document.getElementById("changelog-icon-btn");
+  if (iconBtn) iconBtn.style.display = window.matchMedia("(max-width: 960px)").matches ? "inline-flex" : "none";
+  iconBtn?.addEventListener("click", showChangelog);
+
   document.addEventListener("keydown", (e) => {
     const tag = document.activeElement?.tagName;
     if (e.key === "Escape") { modal?.classList.remove("open"); return; }
@@ -191,6 +198,7 @@ async function init() {
   ctx.renderCurrentView();
 
   maybeShowWelcome(store, modal, document.getElementById("global-modal-body"));
+  maybeShowChangelog(store, modal, document.getElementById("global-modal-body"));
 }
 
 document.addEventListener("DOMContentLoaded", init);

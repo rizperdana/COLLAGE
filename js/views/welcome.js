@@ -13,7 +13,7 @@ export function maybeShowWelcome(store, modal, body) {
       </p>
       <ul style="margin:0; padding-left:20px; display:flex; flex-direction:column; gap:8px; font-size:14px;">
         <li><strong>📘 Materi Inti</strong> — 45 modul ringkas dengan rumus, contoh, dan kuis kilat.</li>
-        <li><strong>⚡ Tryout CBT</strong> — 207 soal HOTS, mode latihan & simulasi penuh bertimer.</li>
+        <li><strong>⚡ Tryout CBT</strong> — 288 soal HOTS, mode latihan & simulasi penuh bertimer.</li>
         <li><strong>📚 Glosarium</strong> — 68 istilah ujian; cari singkatan dan istilah hukum.</li>
       </ul>
       <p style="margin:0; color:var(--text-muted); font-size:12.5px;">

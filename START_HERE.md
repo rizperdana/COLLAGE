@@ -11,7 +11,7 @@ Seluruh kode aplikasi, modul **Blood programming language**, dan panduan lengkap
 
 ## 2. Isi Versi v3
 - **EduReels (TikTok-style Vertical Study Feed):** 85 kartu lintas 5 jalur, scroll position terjaga saat klik Like/Simpan/Kuis Kilat, `IntersectionObserver` mencatat kartu terbaca, filter **🩺 Kelemahan Saya** tersambung ke hasil CBT.
-- **Tryout CBT:** 207 soal (UTBK 107, CPNS 29, Kedinasan 27, SMA 22, SMP 22) yang dimuat lazy per jalur dari JSON. Mendukung PG, tabel Benar/Salah, isian singkat, scratchpad, navigasi nomor, penanda ragu, **Simulasi Penuh UTBK 7 Subtes (195 menit blocking)** dan **SKD CAT BKN (100 menit blocking)**, proyeksi skor SKD sesuai kategori PG 2026.
+- **Tryout CBT:** 288 soal (UTBK 107, CPNS 110, Kedinasan 27, SMA 22, SMP 22) yang dimuat lazy per jalur dari JSON. Mendukung PG, tabel Benar/Salah, isian singkat, scratchpad, navigasi nomor, penanda ragu, **Simulasi Penuh UTBK 7 Subtes (195 menit blocking)** dan **SKD CAT BKN (100 menit blocking)**, proyeksi skor SKD sesuai kategori PG 2026.
 - **Materi Mendalam:** 45 modul dengan rumus LaTeX (KaTeX CDN progressive-render), contoh soal, jebakan, tips, dan uji pemahaman.
 - **Peringkat & Backup Lokal:** 5 Tier (`Perunggu → Grandmaster`), papan peringkat benchmark, **Backup & Restore JSON** tanpa backend.
 - **Blood WASM Engine:** `blood/src/*.blood` (compile + test via `blood test`), `js/engine/wasm/collage_engine.wasm`, `js/engine/bloodBridge.js` dengan fallback JS mirror.

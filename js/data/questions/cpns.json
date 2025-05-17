@@ -726,5 +726,2137 @@
   ],
   "distractorAnalysis": "Opsi A melanggar integritas; C kurang kolaboratif.",
   "keyTakeaway": "Profesionalisme: akurasi laporan + perbaikan kolaboratif."
+ },
+ {
+  "id": "cpns-x-tk01",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "difficulty": "Standard",
+  "timeTargetSec": 45,
+  "stem": "[Pelayanan Publik] Warga mengeluh antrean loket pembayaran pajak sangat lambat karena satu dari tiga loket tutup. Beberapa warga mulai kesal dan meninggalkan antrean. Tindakan Anda sebagai petugas loket yang tersisa adalah...",
+  "options": [
+   "Menyuruh warga sabar dengan nada datar tanpa penjelasan lebih lanjut",
+   "Mencatat keluhan warga dan berjanji meneruskannya ke atasan tanpa tindakan sementara",
+   "Meminta maaf singkat lalu tetap melayani sesuai kecepatan biasa",
+   "Tetap bekerja cepat, meminta maaf singkat, dan mempercepat transaksi tanpa mengubah prosedur",
+   "Meminta maaf, menjelaskan kondisi loket yang tutup, lalu meminta bantuan rekan untuk membuka loket tambahan sementara"
+  ],
+  "correctIndex": 3,
+  "tkpScores": [
+   1,
+   2,
+   3,
+   5,
+   4
+  ],
+  "stepByStep": [
+   "Opsi D (Poin 5): Tetap bekerja cepat, meminta maaf singkat, dan mempercepat transaksi tanpa mengubah prosedur",
+   "Opsi ini paling tepat karena menunjukkan sikap pelayanan yang proaktif, empatik, dan solutif sesuai aspek Pelayanan Publik.",
+   "Opsi lain hanya menyelesaikan sebagian masalah atau bersikap pasif sehingga diberi poin lebih rendah."
+  ],
+  "distractorAnalysis": "Opsi A (Poin 1) kurang tepat karena menyuruh warga sabar dengan nada datar tanpa penjelasan lebih lanjut. Opsi B (Poin 2) juga belum menunjukkan inisiatif yang memadai.",
+  "keyTakeaway": "Aspek Pelayanan Publik: pilih tindakan yang proaktif, empatik, dan solutif sesuai peran Anda."
+ },
+ {
+  "id": "cpns-x-tk02",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "difficulty": "Standard",
+  "timeTargetSec": 45,
+  "stem": "[Pelayanan Publik] Seorang warga tunanetra datang ke kantor pelayanan untuk mengurus KTP dan tampak kesulitan membaca formulir. Anda adalah petugas di loket. Tindakan Anda adalah...",
+  "options": [
+   "Membacakan formulir dengan suara keras agar seluruh ruangan mendengar",
+   "Mengisi formulir atas nama warga lalu memintanya menandatangani tanpa penjelasan",
+   "Menyediakan formulir braille tanpa menjelaskan pengisiannya",
+   "Menyerahkan formulir biasa dan berharap ada warga lain yang membantu",
+   "Membacakan formulir, menjelaskan setiap isian, dan meminta warga mengisi sendiri bagian penting sambil dibimbing"
+  ],
+  "correctIndex": 2,
+  "tkpScores": [
+   1,
+   2,
+   5,
+   3,
+   4
+  ],
+  "stepByStep": [
+   "Opsi C (Poin 5): Menyediakan formulir braille tanpa menjelaskan pengisiannya",
+   "Opsi ini paling tepat karena menunjukkan sikap pelayanan yang proaktif, empatik, dan solutif sesuai aspek Pelayanan Publik.",
+   "Opsi lain hanya menyelesaikan sebagian masalah atau bersikap pasif sehingga diberi poin lebih rendah."
+  ],
+  "distractorAnalysis": "Opsi A (Poin 1) kurang tepat karena membacakan formulir dengan suara keras agar seluruh ruangan mendengar. Opsi B (Poin 2) juga belum menunjukkan inisiatif yang memadai.",
+  "keyTakeaway": "Aspek Pelayanan Publik: pilih tindakan yang proaktif, empatik, dan solutif sesuai peran Anda."
+ },
+ {
+  "id": "cpns-x-tk03",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "difficulty": "Standard",
+  "timeTargetSec": 45,
+  "stem": "[Pelayanan Publik] Warga mengeluh bahwa petugas pelayanan di kantor Anda sering berbicara dengan nada tinggi dan tidak sabar menghadapi warga yang bertanya berulang. Anda adalah kepala seksi pelayanan. Tindakan Anda adalah...",
+  "options": [
+   "Menegur petugas di depan warga agar warga merasa puas",
+   "Memasang papan pengumuman tentang standar pelayanan saja",
+   "Mengabaikan keluhan karena petugas sudah bekerja baik selama ini",
+   "Mengadakan rapat singkat untuk mengingatkan pentingnya kesantunan, memberikan contoh komunikasi yang baik, dan memantau perbaikan",
+   "Mengganti petugas dengan tenaga baru agar masalah selesai"
+  ],
+  "correctIndex": 1,
+  "tkpScores": [
+   1,
+   5,
+   2,
+   3,
+   4
+  ],
+  "stepByStep": [
+   "Opsi B (Poin 5): Memasang papan pengumuman tentang standar pelayanan saja",
+   "Opsi ini paling tepat karena menunjukkan sikap pelayanan yang proaktif, empatik, dan solutif sesuai aspek Pelayanan Publik.",
+   "Opsi lain hanya menyelesaikan sebagian masalah atau bersikap pasif sehingga diberi poin lebih rendah."
+  ],
+  "distractorAnalysis": "Opsi A (Poin 1) kurang tepat karena menegur petugas di depan warga agar warga merasa puas. Opsi C (Poin 2) juga belum menunjukkan inisiatif yang memadai.",
+  "keyTakeaway": "Aspek Pelayanan Publik: pilih tindakan yang proaktif, empatik, dan solutif sesuai peran Anda."
+ },
+ {
+  "id": "cpns-x-tk04",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "difficulty": "Standard",
+  "timeTargetSec": 45,
+  "stem": "[Jejaring Kerja] Anda adalah ASN baru di kelurahan. Suatu program pemberdayaan membutuhkan dukungan tokoh masyarakat setempat, tetapi Anda belum mengenal mereka. Tindakan Anda adalah...",
+  "options": [
+   "Menunggu atasan memperkenalkan Anda secara formal",
+   "Menghubungi satu tokoh saja karena yang lain belum tentu mendukung program",
+   "Mengadakan pertemuan dengan tokoh masyarakat, menjelaskan program, dan mendengarkan masukan mereka",
+   "Menyebarkan proposal program melalui media sosial kelurahan",
+   "Datang ke setiap pertemuan warga, mengamati langkahnya, lalu melapor ke atasan"
+  ],
+  "correctIndex": 4,
+  "tkpScores": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "stepByStep": [
+   "Opsi E (Poin 5): Datang ke setiap pertemuan warga, mengamati langkahnya, lalu melapor ke atasan",
+   "Opsi ini paling tepat karena menunjukkan sikap pelayanan yang proaktif, empatik, dan solutif sesuai aspek Jejaring Kerja.",
+   "Opsi lain hanya menyelesaikan sebagian masalah atau bersikap pasif sehingga diberi poin lebih rendah."
+  ],
+  "distractorAnalysis": "Opsi A (Poin 1) kurang tepat karena menunggu atasan memperkenalkan Anda secara formal. Opsi B (Poin 2) juga belum menunjukkan inisiatif yang memadai.",
+  "keyTakeaway": "Aspek Jejaring Kerja: pilih tindakan yang proaktif, empatik, dan solutif sesuai peran Anda."
+ },
+ {
+  "id": "cpns-x-tk05",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "difficulty": "Standard",
+  "timeTargetSec": 45,
+  "stem": "[Jejaring Kerja] Unit Anda perlu data dari tiga unit lain untuk menyusun laporan tahunan. Dua unit sudah mengirim, satu unit belum merespons meskipun sudah diingatkan. Tindakan Anda adalah...",
+  "options": [
+   "Melaporkan unit tersebut ke atasan karena menghambat pekerjaan",
+   "Mencari data dari sumber lain tanpa memberi tahu unit terkait",
+   "Menghubungi unit tersebut secara langsung, menanyakan kendala mereka, dan menawarkan bantuan format data yang diperlukan",
+   "Menyusun laporan dengan dua data yang ada dan mencatat unit yang belum mengirim",
+   "Mengirim ulang permintaan dengan tenggat lebih singkat"
+  ],
+  "correctIndex": 3,
+  "tkpScores": [
+   1,
+   2,
+   3,
+   5,
+   4
+  ],
+  "stepByStep": [
+   "Opsi D (Poin 5): Menyusun laporan dengan dua data yang ada dan mencatat unit yang belum mengirim",
+   "Opsi ini paling tepat karena menunjukkan sikap pelayanan yang proaktif, empatik, dan solutif sesuai aspek Jejaring Kerja.",
+   "Opsi lain hanya menyelesaikan sebagian masalah atau bersikap pasif sehingga diberi poin lebih rendah."
+  ],
+  "distractorAnalysis": "Opsi A (Poin 1) kurang tepat karena melaporkan unit tersebut ke atasan karena menghambat pekerjaan. Opsi B (Poin 2) juga belum menunjukkan inisiatif yang memadai.",
+  "keyTakeaway": "Aspek Jejaring Kerja: pilih tindakan yang proaktif, empatik, dan solutif sesuai peran Anda."
+ },
+ {
+  "id": "cpns-x-tk06",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "difficulty": "Standard",
+  "timeTargetSec": 45,
+  "stem": "[Jejaring Kerja] Anda diminta mewakili kantor dalam pertemuan dengan dinas lain. Anda baru mengenal sebagian peserta. Tindakan Anda adalah...",
+  "options": [
+   "Duduk dan mendengarkan saja selama pertemuan",
+   "Mengirim pesan ke atasan untuk meminta arahan siapa yang harus dihubungi",
+   "Memperkenalkan diri, mendengarkan agenda, dan bertukar kontak dengan peserta yang relevan",
+   "Menunggu peserta lain memulai percakapan",
+   "Memfokuskan diri pada agenda tanpa berinteraksi lebih dari yang diperlukan"
+  ],
+  "correctIndex": 1,
+  "tkpScores": [
+   1,
+   5,
+   2,
+   3,
+   4
+  ],
+  "stepByStep": [
+   "Opsi B (Poin 5): Mengirim pesan ke atasan untuk meminta arahan siapa yang harus dihubungi",
+   "Opsi ini paling tepat karena menunjukkan sikap pelayanan yang proaktif, empatik, dan solutif sesuai aspek Jejaring Kerja.",
+   "Opsi lain hanya menyelesaikan sebagian masalah atau bersikap pasif sehingga diberi poin lebih rendah."
+  ],
+  "distractorAnalysis": "Opsi A (Poin 1) kurang tepat karena duduk dan mendengarkan saja selama pertemuan. Opsi C (Poin 2) juga belum menunjukkan inisiatif yang memadai.",
+  "keyTakeaway": "Aspek Jejaring Kerja: pilih tindakan yang proaktif, empatik, dan solutif sesuai peran Anda."
+ },
+ {
+  "id": "cpns-x-tk07",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "difficulty": "Standard",
+  "timeTargetSec": 45,
+  "stem": "[Sosial Budaya] Anda ditugaskan di daerah yang masyarakatnya memiliki kebiasaan berjabat tangan dengan tangan kanan dan menundukkan kepala sebagai tanda hormat. Tindakan Anda adalah...",
+  "options": [
+   "Memperhatikan kebiasaan warga, mempraktikkan salam yang sesuai, dan menghormati kebiasaan setempat",
+   "Menganggap salam setempat tidak penting selama pekerjaan selesai",
+   "Berjabat tangan dengan cara yang biasa Anda lakukan agar terkesan percaya diri",
+   "Menggunakan salam sesuai kebiasaan Anda agar warga mengenal budaya Anda",
+   "Menunggu warga menyapa terlebih dahulu lalu menirukan"
+  ],
+  "correctIndex": 1,
+  "tkpScores": [
+   1,
+   5,
+   2,
+   3,
+   4
+  ],
+  "stepByStep": [
+   "Opsi B (Poin 5): Menganggap salam setempat tidak penting selama pekerjaan selesai",
+   "Opsi ini paling tepat karena menunjukkan sikap pelayanan yang proaktif, empatik, dan solutif sesuai aspek Sosial Budaya.",
+   "Opsi lain hanya menyelesaikan sebagian masalah atau bersikap pasif sehingga diberi poin lebih rendah."
+  ],
+  "distractorAnalysis": "Opsi A (Poin 1) kurang tepat karena memperhatikan kebiasaan warga, mempraktikkan salam yang sesuai, dan menghormati kebiasaan setempat. Opsi C (Poin 2) juga belum menunjukkan inisiatif yang memadai.",
+  "keyTakeaway": "Aspek Sosial Budaya: pilih tindakan yang proaktif, empatik, dan solutif sesuai peran Anda."
+ },
+ {
+  "id": "cpns-x-tk08",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "difficulty": "Standard",
+  "timeTargetSec": 45,
+  "stem": "[Sosial Budaya] Di kantor Anda bekerja rekan dari latar belakang suku dan agama berbeda. Saat jam makan siang, sebagian rekan membawa makanan khas daerah masing-masing. Tindakan Anda adalah...",
+  "options": [
+   "Menikmati makanan sendiri karena tidak terbiasa dengan makanan lain",
+   "Mencicipi makanan rekan, menanyakan cara membuatnya, dan berbagi cerita tentang makanan daerah sendiri",
+   "Meminta rekan menyesuaikan menu dengan makanan yang Anda kenal",
+   "Memberi komentar tentang makanan yang belum Anda kenal",
+   "Makan bersama tetapi tidak membahas perbedaan budaya agar tidak sensitif"
+  ],
+  "correctIndex": 2,
+  "tkpScores": [
+   1,
+   2,
+   5,
+   3,
+   4
+  ],
+  "stepByStep": [
+   "Opsi C (Poin 5): Meminta rekan menyesuaikan menu dengan makanan yang Anda kenal",
+   "Opsi ini paling tepat karena menunjukkan sikap pelayanan yang proaktif, empatik, dan solutif sesuai aspek Sosial Budaya.",
+   "Opsi lain hanya menyelesaikan sebagian masalah atau bersikap pasif sehingga diberi poin lebih rendah."
+  ],
+  "distractorAnalysis": "Opsi A (Poin 1) kurang tepat karena menikmati makanan sendiri karena tidak terbiasa dengan makanan lain. Opsi B (Poin 2) juga belum menunjukkan inisiatif yang memadai.",
+  "keyTakeaway": "Aspek Sosial Budaya: pilih tindakan yang proaktif, empatik, dan solutif sesuai peran Anda."
+ },
+ {
+  "id": "cpns-x-tk09",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "difficulty": "Standard",
+  "timeTargetSec": 45,
+  "stem": "[Sosial Budaya] Anda ditugaskan sebagai petugas sensus di desa yang mayoritas warganya kurang percaya pada pendatang dari luar. Tindakan Anda adalah...",
+  "options": [
+   "Langsung mendatangi rumah warga dan menanyakan data sesuai formulir",
+   "Meminta kepala desa menemani Anda untuk memperkenalkan diri, lalu menjelaskan tujuan sensus dengan bahasa sederhana",
+   "Menyebarkan brosur tentang sensus lalu menunggu warga datang sendiri",
+   "Mengumpulkan data melalui informasi dari tetangga saja",
+   "Menunda pendataan sampai warga lebih mengenal Anda"
+  ],
+  "correctIndex": 2,
+  "tkpScores": [
+   1,
+   2,
+   5,
+   3,
+   4
+  ],
+  "stepByStep": [
+   "Opsi C (Poin 5): Menyebarkan brosur tentang sensus lalu menunggu warga datang sendiri",
+   "Opsi ini paling tepat karena menunjukkan sikap pelayanan yang proaktif, empatik, dan solutif sesuai aspek Sosial Budaya.",
+   "Opsi lain hanya menyelesaikan sebagian masalah atau bersikap pasif sehingga diberi poin lebih rendah."
+  ],
+  "distractorAnalysis": "Opsi A (Poin 1) kurang tepat karena langsung mendatangi rumah warga dan menanyakan data sesuai formulir. Opsi B (Poin 2) juga belum menunjukkan inisiatif yang memadai.",
+  "keyTakeaway": "Aspek Sosial Budaya: pilih tindakan yang proaktif, empatik, dan solutif sesuai peran Anda."
+ },
+ {
+  "id": "cpns-x-tk10",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "difficulty": "Standard",
+  "timeTargetSec": 45,
+  "stem": "[Teknologi Informasi dan Komunikasi] Kantor Anda mulai menerapkan absensi berbasis sidik jari, tetapi beberapa pegawai senior kesulitan menggunakannya. Tindakan Anda adalah...",
+  "options": [
+   "Membiarkan mereka menggunakan absensi manual agar tidak merepotkan",
+   "Membantu mereka mendaftarkan sidik jari dan menunjukkan cara menggunakan mesin dengan sabar",
+   "Meminta mereka belajar sendiri melalui buku panduan",
+   "Mengusulkan kembali ke absensi manual karena lebih mudah bagi semua",
+   "Mengajukan permintaan agar mesin ditempatkan di lokasi yang lebih mudah dijangkau"
+  ],
+  "correctIndex": 4,
+  "tkpScores": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "stepByStep": [
+   "Opsi E (Poin 5): Mengajukan permintaan agar mesin ditempatkan di lokasi yang lebih mudah dijangkau",
+   "Opsi ini paling tepat karena menunjukkan sikap pelayanan yang proaktif, empatik, dan solutif sesuai aspek Teknologi Informasi dan Komunikasi.",
+   "Opsi lain hanya menyelesaikan sebagian masalah atau bersikap pasif sehingga diberi poin lebih rendah."
+  ],
+  "distractorAnalysis": "Opsi A (Poin 1) kurang tepat karena membiarkan mereka menggunakan absensi manual agar tidak merepotkan. Opsi B (Poin 2) juga belum menunjukkan inisiatif yang memadai.",
+  "keyTakeaway": "Aspek Teknologi Informasi dan Komunikasi: pilih tindakan yang proaktif, empatik, dan solutif sesuai peran Anda."
+ },
+ {
+  "id": "cpns-x-tk11",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "difficulty": "Standard",
+  "timeTargetSec": 45,
+  "stem": "[Teknologi Informasi dan Komunikasi] Instansi Anda mendapatkan data hasil survei dalam bentuk file sulit dibuka dan berukuran besar. Anda diminta menganalisisnya. Tindakan Anda adalah...",
+  "options": [
+   "Menyalin data ke kertas agar mudah dibaca",
+   "Membuka file dengan aplikasi standar, mempelajari cara mengolah data, dan meminta bantuan rekan bila perlu",
+   "Mencetak seluruh data lalu menyimpannya di lemari",
+   "Meminta rekan yang lebih mahir mengerjakan analisis untuk Anda",
+   "Mengembalikan file ke pengirim dan meminta format yang lebih sederhana"
+  ],
+  "correctIndex": 2,
+  "tkpScores": [
+   1,
+   2,
+   5,
+   3,
+   4
+  ],
+  "stepByStep": [
+   "Opsi C (Poin 5): Mencetak seluruh data lalu menyimpannya di lemari",
+   "Opsi ini paling tepat karena menunjukkan sikap pelayanan yang proaktif, empatik, dan solutif sesuai aspek Teknologi Informasi dan Komunikasi.",
+   "Opsi lain hanya menyelesaikan sebagian masalah atau bersikap pasif sehingga diberi poin lebih rendah."
+  ],
+  "distractorAnalysis": "Opsi A (Poin 1) kurang tepat karena menyalin data ke kertas agar mudah dibaca. Opsi B (Poin 2) juga belum menunjukkan inisiatif yang memadai.",
+  "keyTakeaway": "Aspek Teknologi Informasi dan Komunikasi: pilih tindakan yang proaktif, empatik, dan solutif sesuai peran Anda."
+ },
+ {
+  "id": "cpns-x-tk12",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "difficulty": "Standard",
+  "timeTargetSec": 45,
+  "stem": "[Teknologi Informasi dan Komunikasi] Kantor Anda menerapkan aplikasi pengajuan cuti daring, tetapi Anda menemukan beberapa fitur membingungkan. Tindakan Anda adalah...",
+  "options": [
+   "Mencoba aplikasi, mencatat bagian yang membingungkan, dan mengusulkan perbaikan kepada admin",
+   "Melaporkan kebingungan kepada rekan lalu meminta mereka mengajukan cuti untuk Anda",
+   "Kembali menggunakan formulir kertas sampai aplikasi sempurna",
+   "Menunggu atasan menjelaskan cara menggunakan aplikasi",
+   "Mengajukan cuti secara manual tanpa memberi tahu admin"
+  ],
+  "correctIndex": 3,
+  "tkpScores": [
+   1,
+   2,
+   3,
+   5,
+   4
+  ],
+  "stepByStep": [
+   "Opsi D (Poin 5): Menunggu atasan menjelaskan cara menggunakan aplikasi",
+   "Opsi ini paling tepat karena menunjukkan sikap pelayanan yang proaktif, empatik, dan solutif sesuai aspek Teknologi Informasi dan Komunikasi.",
+   "Opsi lain hanya menyelesaikan sebagian masalah atau bersikap pasif sehingga diberi poin lebih rendah."
+  ],
+  "distractorAnalysis": "Opsi A (Poin 1) kurang tepat karena mencoba aplikasi, mencatat bagian yang membingungkan, dan mengusulkan perbaikan kepada admin. Opsi B (Poin 2) juga belum menunjukkan inisiatif yang memadai.",
+  "keyTakeaway": "Aspek Teknologi Informasi dan Komunikasi: pilih tindakan yang proaktif, empatik, dan solutif sesuai peran Anda."
+ },
+ {
+  "id": "cpns-x-tk13",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "difficulty": "Standard",
+  "timeTargetSec": 45,
+  "stem": "[Teknologi Informasi dan Komunikasi] Anda menerima email dari alamat tak dikenal berisi tautan untuk mengisi data kepegawaian. Tindakan Anda adalah...",
+  "options": [
+   "Menunggu sampai ada rekan lain yang mengonfirmasi",
+   "Mengklik tautan dan mengisi data agar cepat selesai",
+   "Memeriksa keaslian alamat pengirim, mengonfirmasi ke bagian kepegawaian, lalu mengisi bila terverifikasi",
+   "Meneruskan email ke seluruh rekan kerja agar mereka waspada",
+   "Menghapus email tanpa memeriksa lebih lanjut"
+  ],
+  "correctIndex": 0,
+  "tkpScores": [
+   5,
+   1,
+   2,
+   3,
+   4
+  ],
+  "stepByStep": [
+   "Opsi A (Poin 5): Menunggu sampai ada rekan lain yang mengonfirmasi",
+   "Opsi ini paling tepat karena menunjukkan sikap pelayanan yang proaktif, empatik, dan solutif sesuai aspek Teknologi Informasi dan Komunikasi.",
+   "Opsi lain hanya menyelesaikan sebagian masalah atau bersikap pasif sehingga diberi poin lebih rendah."
+  ],
+  "distractorAnalysis": "Opsi B (Poin 1) kurang tepat karena mengklik tautan dan mengisi data agar cepat selesai. Opsi C (Poin 2) juga belum menunjukkan inisiatif yang memadai.",
+  "keyTakeaway": "Aspek Teknologi Informasi dan Komunikasi: pilih tindakan yang proaktif, empatik, dan solutif sesuai peran Anda."
+ },
+ {
+  "id": "cpns-x-tk14",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "difficulty": "Standard",
+  "timeTargetSec": 45,
+  "stem": "[Profesionalisme] Anda mendapatkan tugas mendadak dengan tenggat yang sangat singkat, sementara pekerjaan rutin Anda juga harus selesai. Tindakan Anda adalah...",
+  "options": [
+   "Mengerjakan tugas mendadak lebih dulu dan menunda pekerjaan rutin tanpa memberi tahu",
+   "Menyusun prioritas tugas, menegosiasikan tenggat dengan atasan, dan bekerja terorganisir",
+   "Menolak tugas mendadak karena pekerjaan rutin harus diprioritaskan",
+   "Meminta rekan mengerjakan tugas mendadak untuk Anda",
+   "Mengerjakan kedua tugas sekaligus tanpa perencanaan"
+  ],
+  "correctIndex": 2,
+  "tkpScores": [
+   1,
+   2,
+   5,
+   3,
+   4
+  ],
+  "stepByStep": [
+   "Opsi C (Poin 5): Menolak tugas mendadak karena pekerjaan rutin harus diprioritaskan",
+   "Opsi ini paling tepat karena menunjukkan sikap pelayanan yang proaktif, empatik, dan solutif sesuai aspek Profesionalisme.",
+   "Opsi lain hanya menyelesaikan sebagian masalah atau bersikap pasif sehingga diberi poin lebih rendah."
+  ],
+  "distractorAnalysis": "Opsi A (Poin 1) kurang tepat karena mengerjakan tugas mendadak lebih dulu dan menunda pekerjaan rutin tanpa memberi tahu. Opsi B (Poin 2) juga belum menunjukkan inisiatif yang memadai.",
+  "keyTakeaway": "Aspek Profesionalisme: pilih tindakan yang proaktif, empatik, dan solutif sesuai peran Anda."
+ },
+ {
+  "id": "cpns-x-tk15",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "difficulty": "Standard",
+  "timeTargetSec": 45,
+  "stem": "[Profesionalisme] Anda menemukan kesalahan data pada laporan yang telah Anda serahkan kepada atasan kemarin. Tindakan Anda adalah...",
+  "options": [
+   "Segera menghubungi atasan, menjelaskan kesalahan, dan menyerahkan laporan yang telah diperbaiki",
+   "Menunggu sampai atasan menemukan kesalahan dan bertanya",
+   "Memperbaiki laporan tanpa memberi tahu atasan",
+   "Menganggap kesalahan kecil tidak perlu dilaporkan",
+   "Menyalahkan rekan yang memberi data"
+  ],
+  "correctIndex": 4,
+  "tkpScores": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "stepByStep": [
+   "Opsi E (Poin 5): Menyalahkan rekan yang memberi data",
+   "Opsi ini paling tepat karena menunjukkan sikap pelayanan yang proaktif, empatik, dan solutif sesuai aspek Profesionalisme.",
+   "Opsi lain hanya menyelesaikan sebagian masalah atau bersikap pasif sehingga diberi poin lebih rendah."
+  ],
+  "distractorAnalysis": "Opsi A (Poin 1) kurang tepat karena segera menghubungi atasan, menjelaskan kesalahan, dan menyerahkan laporan yang telah diperbaiki. Opsi B (Poin 2) juga belum menunjukkan inisiatif yang memadai.",
+  "keyTakeaway": "Aspek Profesionalisme: pilih tindakan yang proaktif, empatik, dan solutif sesuai peran Anda."
+ },
+ {
+  "id": "cpns-x-tk16",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "difficulty": "Standard",
+  "timeTargetSec": 45,
+  "stem": "[Profesionalisme] Anda ditawari pekerjaan tambahan dengan upah yang lebih tinggi di luar jam kerja, tetapi pekerjaan tersebut dapat mengganggu konsentrasi pada tugas kantor. Tindakan Anda adalah...",
+  "options": [
+   "Menerima pekerjaan tambahan tanpa mempertimbangkan dampaknya pada kinerja kantor",
+   "Menilai apakah pekerjaan tambahan dapat dikelola tanpa mengganggu tugas utama, lalu memutuskan dengan bijak",
+   "Meminta izin atasan untuk menerima pekerjaan tambahan dan melaporkan hasilnya",
+   "Menolak pekerjaan tambahan karena ASN hanya boleh fokus pada kantor",
+   "Menerima pekerjaan tambahan lalu mengerjakan tugas kantor sambil bekerja"
+  ],
+  "correctIndex": 2,
+  "tkpScores": [
+   1,
+   2,
+   5,
+   3,
+   4
+  ],
+  "stepByStep": [
+   "Opsi C (Poin 5): Meminta izin atasan untuk menerima pekerjaan tambahan dan melaporkan hasilnya",
+   "Opsi ini paling tepat karena menunjukkan sikap pelayanan yang proaktif, empatik, dan solutif sesuai aspek Profesionalisme.",
+   "Opsi lain hanya menyelesaikan sebagian masalah atau bersikap pasif sehingga diberi poin lebih rendah."
+  ],
+  "distractorAnalysis": "Opsi A (Poin 1) kurang tepat karena menerima pekerjaan tambahan tanpa mempertimbangkan dampaknya pada kinerja kantor. Opsi B (Poin 2) juga belum menunjukkan inisiatif yang memadai.",
+  "keyTakeaway": "Aspek Profesionalisme: pilih tindakan yang proaktif, empatik, dan solutif sesuai peran Anda."
+ },
+ {
+  "id": "cpns-x-tk17",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "difficulty": "Standard",
+  "timeTargetSec": 45,
+  "stem": "[Profesionalisme] Anda menjadi ketua tim proyek. Salah satu anggota tim selalu terlambat menyelesaikan bagiannya sehingga pekerjaan tim tertunda. Tindakan Anda adalah...",
+  "options": [
+   "Mengingatkan anggota tersebut di grup tim agar semua tahu",
+   "Mengerjakan bagian anggota tersebut agar proyek selesai tepat waktu",
+   "Berbicara empat mata dengan anggota tersebut, menanyakan kendala, dan menyepakati rencana penyelesaian",
+   "Melaporkan anggota tersebut ke atasan agar mendapat teguran",
+   "Memindahkan tugas anggota tersebut ke anggota lain tanpa membicarakannya"
+  ],
+  "correctIndex": 0,
+  "tkpScores": [
+   5,
+   1,
+   2,
+   3,
+   4
+  ],
+  "stepByStep": [
+   "Opsi A (Poin 5): Mengingatkan anggota tersebut di grup tim agar semua tahu",
+   "Opsi ini paling tepat karena menunjukkan sikap pelayanan yang proaktif, empatik, dan solutif sesuai aspek Profesionalisme.",
+   "Opsi lain hanya menyelesaikan sebagian masalah atau bersikap pasif sehingga diberi poin lebih rendah."
+  ],
+  "distractorAnalysis": "Opsi B (Poin 1) kurang tepat karena mengerjakan bagian anggota tersebut agar proyek selesai tepat waktu. Opsi C (Poin 2) juga belum menunjukkan inisiatif yang memadai.",
+  "keyTakeaway": "Aspek Profesionalisme: pilih tindakan yang proaktif, empatik, dan solutif sesuai peran Anda."
+ },
+ {
+  "id": "cpns-x-tk18",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "difficulty": "Standard",
+  "timeTargetSec": 45,
+  "stem": "[Anti-Radikalisme] Seorang rekan kerja mulai sering membicarakan ajakan untuk menjauhi teman yang berbeda suku dan agama. Tindakan Anda adalah...",
+  "options": [
+   "Menjauhi rekan tersebut agar tidak terpengaruh",
+   "Berdiskusi dengannya, menunjukkan pentingnya toleransi, dan memberi contoh menghargai perbedaan",
+   "Melaporkan langsung ke atasan tanpa berbicara dengannya",
+   "Setuju saja agar tidak terjadi konflik",
+   "Mendengarkan tanpa memberi tanggapan"
+  ],
+  "correctIndex": 3,
+  "tkpScores": [
+   1,
+   2,
+   3,
+   5,
+   4
+  ],
+  "stepByStep": [
+   "Opsi D (Poin 5): Setuju saja agar tidak terjadi konflik",
+   "Opsi ini paling tepat karena menunjukkan sikap pelayanan yang proaktif, empatik, dan solutif sesuai aspek Anti-Radikalisme.",
+   "Opsi lain hanya menyelesaikan sebagian masalah atau bersikap pasif sehingga diberi poin lebih rendah."
+  ],
+  "distractorAnalysis": "Opsi A (Poin 1) kurang tepat karena menjauhi rekan tersebut agar tidak terpengaruh. Opsi B (Poin 2) juga belum menunjukkan inisiatif yang memadai.",
+  "keyTakeaway": "Aspek Anti-Radikalisme: pilih tindakan yang proaktif, empatik, dan solutif sesuai peran Anda."
+ },
+ {
+  "id": "cpns-x-tk19",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "difficulty": "Standard",
+  "timeTargetSec": 45,
+  "stem": "[Anti-Radikalisme] Di lingkungan tempat tinggal Anda, sekelompok pemuda menyebarkan selebaran yang mengajak menolak pelaksanaan upacara bendera di sekolah. Tindakan Anda adalah...",
+  "options": [
+   "Mengikuti ajakan mereka karena upacara dianggap tidak penting",
+   "Menyampaikan pentingnya upacara bendera sebagai penghormatan kepada bangsa dengan cara santun kepada pemuda tersebut",
+   "Mengabaikan selebaran dan pergi bekerja seperti biasa",
+   "Mencari pemuda tersebut dan meminta mereka berhenti menyebarkan selebaran",
+   "Melaporkan pemuda tersebut kepada satpam kompleks"
+  ],
+  "correctIndex": 4,
+  "tkpScores": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "stepByStep": [
+   "Opsi E (Poin 5): Melaporkan pemuda tersebut kepada satpam kompleks",
+   "Opsi ini paling tepat karena menunjukkan sikap pelayanan yang proaktif, empatik, dan solutif sesuai aspek Anti-Radikalisme.",
+   "Opsi lain hanya menyelesaikan sebagian masalah atau bersikap pasif sehingga diberi poin lebih rendah."
+  ],
+  "distractorAnalysis": "Opsi A (Poin 1) kurang tepat karena mengikuti ajakan mereka karena upacara dianggap tidak penting. Opsi B (Poin 2) juga belum menunjukkan inisiatif yang memadai.",
+  "keyTakeaway": "Aspek Anti-Radikalisme: pilih tindakan yang proaktif, empatik, dan solutif sesuai peran Anda."
+ },
+ {
+  "id": "cpns-x-tk20",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "difficulty": "Standard",
+  "timeTargetSec": 45,
+  "stem": "[Anti-Radikalisme] Anda melihat unggahan media sosial yang menyebut pemerintah telah mengubah dasar negara Pancasila secara diam-diam. Unggahan tersebut dibagikan banyak warga. Tindakan Anda adalah...",
+  "options": [
+   "Menghapus unggahan tersebut dari media sosial Anda",
+   "Mengikuti unggahan tersebut agar tidak ketinggalan informasi",
+   "Memeriksa keakuratan informasi, lalu memberi komentar santun berbasis sumber resmi bila keliru",
+   "Membalas unggahan dengan nada emosi agar orang lain percaya",
+   "Membiarkan unggahan karena bukan urusan Anda"
+  ],
+  "correctIndex": 0,
+  "tkpScores": [
+   5,
+   1,
+   2,
+   3,
+   4
+  ],
+  "stepByStep": [
+   "Opsi A (Poin 5): Menghapus unggahan tersebut dari media sosial Anda",
+   "Opsi ini paling tepat karena menunjukkan sikap pelayanan yang proaktif, empatik, dan solutif sesuai aspek Anti-Radikalisme.",
+   "Opsi lain hanya menyelesaikan sebagian masalah atau bersikap pasif sehingga diberi poin lebih rendah."
+  ],
+  "distractorAnalysis": "Opsi B (Poin 1) kurang tepat karena mengikuti unggahan tersebut agar tidak ketinggalan informasi. Opsi C (Poin 2) juga belum menunjukkan inisiatif yang memadai.",
+  "keyTakeaway": "Aspek Anti-Radikalisme: pilih tindakan yang proaktif, empatik, dan solutif sesuai peran Anda."
+ },
+ {
+  "id": "cpns-x-tk21",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "difficulty": "Standard",
+  "timeTargetSec": 45,
+  "stem": "[Anti-Radikalisme] Seorang tokoh lokal mengajak warga untuk tidak mengakui hasil pemilu karena menganggap hasilnya tidak sah tanpa bukti. Tindakan Anda adalah...",
+  "options": [
+   "Ikut menyuarakan ketidakpercayaan karena tokoh tersebut dipercaya warga",
+   "Menyampaikan bahwa mekanisme keberatan tersedia melalui jalur resmi dan mengajak warga menunggu prosesnya",
+   "Menghadiri pertemuan protes agar suara warga didengar",
+   "Diam saja karena takut berbeda pendapat dengan tokoh",
+   "Melaporkan tokoh tersebut ke polisi sebelum bertanya kesepakatannya"
+  ],
+  "correctIndex": 4,
+  "tkpScores": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "stepByStep": [
+   "Opsi E (Poin 5): Melaporkan tokoh tersebut ke polisi sebelum bertanya kesepakatannya",
+   "Opsi ini paling tepat karena menunjukkan sikap pelayanan yang proaktif, empatik, dan solutif sesuai aspek Anti-Radikalisme.",
+   "Opsi lain hanya menyelesaikan sebagian masalah atau bersikap pasif sehingga diberi poin lebih rendah."
+  ],
+  "distractorAnalysis": "Opsi A (Poin 1) kurang tepat karena ikut menyuarakan ketidakpercayaan karena tokoh tersebut dipercaya warga. Opsi B (Poin 2) juga belum menunjukkan inisiatif yang memadai.",
+  "keyTakeaway": "Aspek Anti-Radikalisme: pilih tindakan yang proaktif, empatik, dan solutif sesuai peran Anda."
+ },
+ {
+  "id": "cpns-x-tk22",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "difficulty": "Standard",
+  "timeTargetSec": 45,
+  "stem": "[Pelayanan Publik] Seorang warga mengeluh pelayanan kantor lambat dan mempertanyakan mengapa harus menunggu lama. Anda adalah petugas yang menerima keluhan. Tindakan Anda adalah...",
+  "options": [
+   "Mendengarkan, meminta maaf, menjelaskan alur pelayanan, dan memberi perkiraan waktu tunggu yang jujur",
+   "Mencatat keluhan tanpa bertindak lebih lanjut",
+   "Menyuruhnya bersabar tanpa memberi penjelasan apa pun",
+   "Menjelaskan bahwa semua warga juga menunggu",
+   "Mengatakan bahwa keluhan tersebut bukan urusan Anda"
+  ],
+  "correctIndex": 1,
+  "tkpScores": [
+   1,
+   5,
+   2,
+   3,
+   4
+  ],
+  "stepByStep": [
+   "Opsi B (Poin 5): Mencatat keluhan tanpa bertindak lebih lanjut",
+   "Opsi ini paling tepat karena menunjukkan sikap pelayanan yang proaktif, empatik, dan solutif sesuai aspek Pelayanan Publik.",
+   "Opsi lain hanya menyelesaikan sebagian masalah atau bersikap pasif sehingga diberi poin lebih rendah."
+  ],
+  "distractorAnalysis": "Opsi A (Poin 1) kurang tepat karena mendengarkan, meminta maaf, menjelaskan alur pelayanan, dan memberi perkiraan waktu tunggu yang jujur. Opsi C (Poin 2) juga belum menunjukkan inisiatif yang memadai.",
+  "keyTakeaway": "Aspek Pelayanan Publik: pilih tindakan yang proaktif, empatik, dan solutif sesuai peran Anda."
+ },
+ {
+  "id": "cpns-x-tk23",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "difficulty": "Standard",
+  "timeTargetSec": 45,
+  "stem": "[Profesionalisme] Anda diminta atasan untuk mengikuti pelatihan tambahan di luar jam kerja tanpa insentif tambahan. Tindakan Anda adalah...",
+  "options": [
+   "Menerima tugas, mengikuti pelatihan dengan sungguh-sungguh, dan menerapkan hasilnya dalam pekerjaan",
+   "Menolak karena pelatihan di luar jam kerja",
+   "Mengikuti pelatihan karena takut ditegur atasan",
+   "Mengikuti sebagian sesi saja agar tidak kelelahan",
+   "Meminta waktu pengganti atau insentif sebelum mengikuti pelatihan"
+  ],
+  "correctIndex": 1,
+  "tkpScores": [
+   1,
+   5,
+   2,
+   3,
+   4
+  ],
+  "stepByStep": [
+   "Opsi B (Poin 5): Menolak karena pelatihan di luar jam kerja",
+   "Opsi ini paling tepat karena menunjukkan sikap pelayanan yang proaktif, empatik, dan solutif sesuai aspek Profesionalisme.",
+   "Opsi lain hanya menyelesaikan sebagian masalah atau bersikap pasif sehingga diberi poin lebih rendah."
+  ],
+  "distractorAnalysis": "Opsi A (Poin 1) kurang tepat karena menerima tugas, mengikuti pelatihan dengan sungguh-sungguh, dan menerapkan hasilnya dalam pekerjaan. Opsi C (Poin 2) juga belum menunjukkan inisiatif yang memadai.",
+  "keyTakeaway": "Aspek Profesionalisme: pilih tindakan yang proaktif, empatik, dan solutif sesuai peran Anda."
+ },
+ {
+  "id": "cpns-x-tk24",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "difficulty": "Standard",
+  "timeTargetSec": 45,
+  "stem": "[Jejaring Kerja] Anda membutuhkan izin penggunakan aula kecamatan untuk kegiatan kantor, tetapi prosedurnya belum jelas. Petugas kecamatan juga sibuk. Tindakan Anda adalah...",
+  "options": [
+   "Menunggu sampai petugas kecamatan sengaja menemui Anda",
+   "Menghubungi petugas kecamatan, menanyakan prosedur, dan mengurus izin sesuai ketentuan",
+   "Langsung menggunakan aula tanpa izin karena kegiatan kantor resmi",
+   "Meminta rekan yang lebih dekat dengan petugas kecamatan untuk mengurusnya",
+   "Mengirim surat tanpa menanyakan kejelasan prosedur lebih lanjut"
+  ],
+  "correctIndex": 4,
+  "tkpScores": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "stepByStep": [
+   "Opsi E (Poin 5): Mengirim surat tanpa menanyakan kejelasan prosedur lebih lanjut",
+   "Opsi ini paling tepat karena menunjukkan sikap pelayanan yang proaktif, empatik, dan solutif sesuai aspek Jejaring Kerja.",
+   "Opsi lain hanya menyelesaikan sebagian masalah atau bersikap pasif sehingga diberi poin lebih rendah."
+  ],
+  "distractorAnalysis": "Opsi A (Poin 1) kurang tepat karena menunggu sampai petugas kecamatan sengaja menemui Anda. Opsi B (Poin 2) juga belum menunjukkan inisiatif yang memadai.",
+  "keyTakeaway": "Aspek Jejaring Kerja: pilih tindakan yang proaktif, empatik, dan solutif sesuai peran Anda."
+ },
+ {
+  "id": "cpns-x-tk25",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "difficulty": "Standard",
+  "timeTargetSec": 45,
+  "stem": "[Sosial Budaya] Anda ditugaskan menjadi pembiacara dalam acara musyawarah warga yang dihadiri tokoh adat. Sahabat Anda memperingatkan bahwa dalam adat setempat, orang muda tidak dianjurkan berbicara sebelum orang tua selesai. Tindakan Anda adalah...",
+  "options": [
+   "Meminta panitia mengatur tata cara agar Anda tidak salah bicara",
+   "Berbicara sesuai urutan acara tanpa memperhatikan kebiasaan adat setempat",
+   "Menyapa tokoh adat dengan hormat, menunggu waktu yang disepakati, lalu menyampaikan materi dengan santun",
+   "Menyerahkan seluruh materi kepada teman sebagai pengganti",
+   "Mengabaikan adat karena acara sudah diatur panitia"
+  ],
+  "correctIndex": 0,
+  "tkpScores": [
+   5,
+   1,
+   2,
+   3,
+   4
+  ],
+  "stepByStep": [
+   "Opsi A (Poin 5): Meminta panitia mengatur tata cara agar Anda tidak salah bicara",
+   "Opsi ini paling tepat karena menunjukkan sikap pelayanan yang proaktif, empatik, dan solutif sesuai aspek Sosial Budaya.",
+   "Opsi lain hanya menyelesaikan sebagian masalah atau bersikap pasif sehingga diberi poin lebih rendah."
+  ],
+  "distractorAnalysis": "Opsi B (Poin 1) kurang tepat karena berbicara sesuai urutan acara tanpa memperhatikan kebiasaan adat setempat. Opsi C (Poin 2) juga belum menunjukkan inisiatif yang memadai.",
+  "keyTakeaway": "Aspek Sosial Budaya: pilih tindakan yang proaktif, empatik, dan solutif sesuai peran Anda."
+ },
+ {
+  "id": "cpns-x-tk26",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "difficulty": "Standard",
+  "timeTargetSec": 45,
+  "stem": "[Sosial Budaya] Di kampung Anda tinggal warga dari beragam suku. Ada kebiasaan gotong royong membangun rumah warga yang baru pindah. Anda sibuk bekerja. Tindakan Anda adalah...",
+  "options": [
+   "Menghadiri pembukaan kegiatan tetapi menyelinap pulang setelahnya",
+   "Menyumbang bahan bangunan meski tidak ikut bekerja di lokasi",
+   "Membagi waktu untuk ikut bergotong royong atau membantu sesuai kemampuan, dan tetap hadir di acara puncaknya",
+   "Tidak ikut karena rumah tersebut bukan milik keluarga Anda",
+   "Menitipkan pesan minta warga menginformasikan perkembangan lewat pesan instan"
+  ],
+  "correctIndex": 0,
+  "tkpScores": [
+   5,
+   1,
+   2,
+   3,
+   4
+  ],
+  "stepByStep": [
+   "Opsi A (Poin 5): Menghadiri pembukaan kegiatan tetapi menyelinap pulang setelahnya",
+   "Opsi ini paling tepat karena menunjukkan sikap pelayanan yang proaktif, empatik, dan solutif sesuai aspek Sosial Budaya.",
+   "Opsi lain hanya menyelesaikan sebagian masalah atau bersikap pasif sehingga diberi poin lebih rendah."
+  ],
+  "distractorAnalysis": "Opsi B (Poin 1) kurang tepat karena menyumbang bahan bangunan meski tidak ikut bekerja di lokasi. Opsi C (Poin 2) juga belum menunjukkan inisiatif yang memadai.",
+  "keyTakeaway": "Aspek Sosial Budaya: pilih tindakan yang proaktif, empatik, dan solutif sesuai peran Anda."
+ },
+ {
+  "id": "cpns-x-tk27",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "difficulty": "Standard",
+  "timeTargetSec": 45,
+  "stem": "[Anti-Radikalisme] Di media sosial, sekelompok orang membagikan pesan ajakan untuk memboikot produk dari daerah tertentu karena dianggap merusak budaya setempat. Tindakan Anda adalah...",
+  "options": [
+   "Ikut membagikan pesan karena merasa setuju dengan alasannya",
+   "Memeriksa fakta di balik ajakan tersebut sebelum mengambil sikap, dan tidak menyebarkan pesan yang belum terverifikasi",
+   "Mengajak teman-teman untuk ikut memboikot agar solidaritas terjaga",
+   "Mengabaikan pesan dan tetap berbelanja seperti biasa",
+   "Menulis komentar menentang keras ajakan tersebut"
+  ],
+  "correctIndex": 3,
+  "tkpScores": [
+   1,
+   2,
+   3,
+   5,
+   4
+  ],
+  "stepByStep": [
+   "Opsi D (Poin 5): Mengabaikan pesan dan tetap berbelanja seperti biasa",
+   "Opsi ini paling tepat karena menunjukkan sikap pelayanan yang proaktif, empatik, dan solutif sesuai aspek Anti-Radikalisme.",
+   "Opsi lain hanya menyelesaikan sebagian masalah atau bersikap pasif sehingga diberi poin lebih rendah."
+  ],
+  "distractorAnalysis": "Opsi A (Poin 1) kurang tepat karena ikut membagikan pesan karena merasa setuju dengan alasannya. Opsi B (Poin 2) juga belum menunjukkan inisiatif yang memadai.",
+  "keyTakeaway": "Aspek Anti-Radikalisme: pilih tindakan yang proaktif, empatik, dan solutif sesuai peran Anda."
+ },
+ {
+  "id": "cpns-x-tw01",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "difficulty": "Standard",
+  "timeTargetSec": 50,
+  "stem": "BPUPKI membentuk Panitia Sembilan untuk merumuskan dasar negara. Hasil kerja panitia tersebut yang kemudian menjadi bagian dari Pembukaan UUD 1945 adalah ...",
+  "options": [
+   "Piagam Jakarta",
+   "Deklarasi Djuanda",
+   "Manifesto Politik 1959",
+   "Trisila",
+   "Supersemar"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Panitia Sembilan (22 Juni 1945) merumuskan dasar negara dalam Piagam Jakarta.",
+   "Piagam Jakarta menjadi bahan alinea keempat Pembukaan UUD 1945 setelah tujuh kata sila pertama diubah.",
+   "Jawaban: A."
+  ],
+  "distractorAnalysis": "Trisila adalah usulan Soekarno dalam pidatonya 1 Juni 1945, bukan hasil kerja Panitia Sembilan.",
+  "keyTakeaway": "Panitia Sembilan → Piagam Jakarta → alinea IV Pembukaan UUD 1945."
+ },
+ {
+  "id": "cpns-x-tw02",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "difficulty": "Standard",
+  "timeTargetSec": 55,
+  "stem": "Warga desa bermusyawarah dan mufakat menetapkan jadwal giliran menjaga kebun bersama. Praktik ini paling mencerminkan nilai sila ...",
+  "options": [
+   "Pertama",
+   "Kedua",
+   "Ketiga",
+   "Keempat",
+   "Kelima"
+  ],
+  "correctIndex": 3,
+  "stepByStep": [
+   "Penetapan jadwal dilakukan melalui musyawarah hingga mufakat, bukan paksaan.",
+   "Sila keempat menekankan musyawarah mufakat dan menghormati keputusan bersama.",
+   "Jawaban: D."
+  ],
+  "distractorAnalysis": "Sila kelima menekankan keadilan sosial; yang menonjol di sini adalah cara mengambil keputusan, yaitu musyawarah.",
+  "keyTakeaway": "Musyawarah mufakat dan menghormati keputusan bersama = sila keempat."
+ },
+ {
+  "id": "cpns-x-tw03",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "difficulty": "Standard",
+  "timeTargetSec": 55,
+  "stem": "Rumusan sila pertama Pancasila dalam Piagam Jakarta berbeda dengan rumusan final dalam Pembukaan UUD 1945. Perubahan tersebut dilakukan karena ...",
+  "options": [
+   "Negara hendak menghapus peran agama sama sekali",
+   "Negara ingin menegaskan dasar Ketuhanan Yang Maha Esa yang menghormati keragaman agama",
+   "Dasar negara akan diganti dengan ideologi lain",
+   "Kedudukan golongan mayoritas akan diperkuat",
+   "Rumusan baru disalin dari konstitusi negara lain"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Tujuh kata pada sila pertama Piagam Jakarta diubah menjadi Ketuhanan Yang Maha Esa.",
+   "Perubahan itu menjaga persatuan dan menjamin kedudukan semua agama secara setara.",
+   "Jawaban: B."
+  ],
+  "distractorAnalysis": "Opsi A salah karena negara tetap mengakui Ketuhanan Yang Maha Esa, bukan sekuler total.",
+  "keyTakeaway": "Perubahan sila pertama untuk menjaga persatuan dan menghormati keragaman agama."
+ },
+ {
+  "id": "cpns-x-tw04",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "difficulty": "Standard",
+  "timeTargetSec": 50,
+  "stem": "Menurut UUD 1945 hasil amandemen, wewenang MPR adalah ...",
+  "options": [
+   "Menguji undang-undang terhadap UUD 1945",
+   "Mengangkat hakim konstitusi",
+   "Mengubah dan menetapkan UUD serta melantik Presiden dan Wakil Presiden",
+   "Memberhentikan Presiden kapan saja",
+   "Menyusun dan menetapkan Anggaran Pendapatan dan Belanja Negara"
+  ],
+  "correctIndex": 2,
+  "stepByStep": [
+   "Pasal 3 UUD 1945: MPR berwenang mengubah dan menetapkan UUD serta melantik Presiden dan Wakil Presiden.",
+   "MPR juga memilih Presiden dan Wakil Presiden bila keduanya berhenti bersamaan.",
+   "Jawaban: C."
+  ],
+  "distractorAnalysis": "Menguji UU terhadap UUD adalah wewenang Mahkamah Konstitusi, bukan MPR.",
+  "keyTakeaway": "MPR: mengubah UUD, melantik Presiden, memilih Presiden bila terjadi kekosongan."
+ },
+ {
+  "id": "cpns-x-tw05",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "difficulty": "Advanced",
+  "timeTargetSec": 65,
+  "stem": "Selain menguji undang-undang terhadap UUD 1945, Mahkamah Konstitusi juga berwenang ...",
+  "options": [
+   "Memutus perselisihan hasil pemilihan umum",
+   "Memberikan pertimbangan pengangkatan duta besar",
+   "Mengusulkan pemberhentian Presiden kepada MPR",
+   "Menguji peraturan pemerintah terhadap undang-undang",
+   "Menyusun program legislasi nasional"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Pasal 24C UUD 1945: MK menguji UU terhadap UUD, memutus sengketa kewenangan lembaga negara, memutus pembubaran partai politik, dan memutus perselisihan hasil pemilu.",
+   "Perselisihan hasil pemilu adalah kewenangan khas MK.",
+   "Jawaban: A."
+  ],
+  "distractorAnalysis": "Menguji peraturan pemerintah terhadap undang-undang adalah kewenangan Mahkamah Agung (Pasal 24A).",
+  "keyTakeaway": "MK: uji UU, sengketa kewenangan lembaga, pembubaran parpol, perselisihan hasil pemilu."
+ },
+ {
+  "id": "cpns-x-tw06",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "difficulty": "Standard",
+  "timeTargetSec": 50,
+  "stem": "Tugas utama Komisi Yudisial menurut UUD 1945 adalah ...",
+  "options": [
+   "Mengangkat hakim agung secara langsung",
+   "Mengusulkan pengangkatan hakim agung dan menjaga kehormatan hakim",
+   "Menguji keabsahan putusan pengadilan",
+   "Menyelesaikan sengketa hasil pemilu",
+   "Menyusun anggaran kekuasaan kehakiman"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Pasal 24B UUD 1945: KY berwenang mengusulkan pengangkatan hakim agung dan menjaga martabat serta kelakuan hakim.",
+   "KY hanya mengusulkan nama; pengangkatan dilakukan Presiden.",
+   "Jawaban: B."
+  ],
+  "distractorAnalysis": "Mengangkat hakim agung adalah wewenang Presiden, bukan Komisi Yudisial.",
+  "keyTakeaway": "KY: mengusulkan hakim agung dan menjaga kehormatan hakim; pengangkatan oleh Presiden."
+ },
+ {
+  "id": "cpns-x-tw07",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "difficulty": "Standard",
+  "timeTargetSec": 50,
+  "stem": "Deklarasi Djuanda 13 Desember 1957 bermakna penting bagi negara karena ...",
+  "options": [
+   "Menetapkan daratan sebagai wilayah negara tanpa memperhitungkan laut",
+   "Menghapus batas perairan teritorial 12 mil",
+   "Membagi wilayah laut menjadi zona otonomi provinsi",
+   "Menyatakan laut antarpulau sebagai penghubung wilayah kesatuan Indonesia",
+   "Menyesuaikan batas wilayah dengan perjanjian kolonial"
+  ],
+  "correctIndex": 3,
+  "stepByStep": [
+   "Deklarasi Djuanda menyatakan selat dan laut antarpulau sebagai bagian wilayah kesatuan RI.",
+   "Konsekuensinya, wilayah Indonesia menjadi satu kesatuan utuh, tidak terpisah-pisah oleh laut.",
+   "Jawaban: D."
+  ],
+  "distractorAnalysis": "Opsi A kebalikan dari deklarasi: laut dipandang sebagai penghubung, bukan pemisah.",
+  "keyTakeaway": "Deklarasi Djuanda = laut antarpulau menyatukan NKRI (wawasan nusantara)."
+ },
+ {
+  "id": "cpns-x-tw08",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "difficulty": "Advanced",
+  "timeTargetSec": 65,
+  "stem": "Seorang kepala daerah menetapkan peraturan daerah yang isinya bertentangan dengan undang-undang. Berdasarkan prinsip otonomi daerah, peraturan tersebut ...",
+  "options": [
+   "Sah karena kepala daerah dipilih langsung oleh rakyat",
+   "Tidak sah karena otonomi daerah berada dalam kerangka NKRI dan tidak boleh bertentangan dengan UU",
+   "Sah bila sudah disetujui DPRD setempat",
+   "Tidak sah karena semua kebijakan daerah harus ditetapkan Presiden",
+   "Sah karena otonomi berarti kedaulatan penuh daerah"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Otonomi daerah dijalankan dalam batas NKRI dan tidak boleh melanggar peraturan yang lebih tinggi.",
+   "Perda yang bertentangan dengan UU dapat dibatalkan oleh pemerintah pusat.",
+   "Jawaban: B."
+  ],
+  "distractorAnalysis": "Opsi D salah karena daerah tetap berwenang atas banyak urusan; batasnya hanya tidak melampaui hukum nasional.",
+  "keyTakeaway": "Otonomi daerah = kewenangan dalam kerangka NKRI, tetap tunduk pada UU."
+ },
+ {
+  "id": "cpns-x-tw09",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "difficulty": "Standard",
+  "timeTargetSec": 50,
+  "stem": "Semboyan Bhinneka Tunggal Ika dalam kehidupan berbangsa paling tepat dimaknai sebagai ...",
+  "options": [
+   "Penyeragaman budaya agar seluruh warga memiliki satu kebudayaan",
+   "Pengakuan keragaman suku, agama, dan budaya sebagai dasar persatuan",
+   "Dominasi budaya mayoritas atas budaya daerah",
+   "Pemisahan setiap budaya daerah menjadi wilayah sendiri",
+   "Penghapusan bahasa daerah dari pendidikan"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Bhinneka Tunggal Ika berarti berbeda-beda tetapi tetap satu.",
+   "Keragaman tetap diakui dan dijaga sebagai kekuatan persatuan.",
+   "Jawaban: B."
+  ],
+  "distractorAnalysis": "Opsi A keliru karena semboyan menekankan keragaman yang diakui, bukan penyeragaman.",
+  "keyTakeaway": "Bhinneka Tunggal Ika = beragam tetap satu, keragaman sebagai kekuatan persatuan."
+ },
+ {
+  "id": "cpns-x-tw10",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Warga dari beberapa suku bersama-sama memperbaiki jembatan desa yang rusak tanpa menunggu bantuan pemerintah. Sikap ini paling mencerminkan ...",
+  "options": [
+   "Individualisme",
+   "Sektarianisme suku",
+   "Gotong royong yang menjiwai sila ketiga dan kelima",
+   "Pelaksanaan otonomi daerah",
+   "Bela negara dalam arti militer"
+  ],
+  "correctIndex": 2,
+  "stepByStep": [
+   "Kerja bersama lintas suku untuk kepentingan umum adalah gotong royong.",
+   "Gotong royong menjiwai persatuan (sila ketiga) dan keadilan sosial (sila kelima).",
+   "Jawaban: C."
+  ],
+  "distractorAnalysis": "Bela negara dalam arti militer bukan inti perbaikan jembatan oleh warga.",
+  "keyTakeaway": "Kerja bersama untuk kepentingan umum = gotong royong."
+ },
+ {
+  "id": "cpns-x-tw11",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "difficulty": "Standard",
+  "timeTargetSec": 55,
+  "stem": "Seorang pegawai negeri menerima hadiah dari pihak yang berhubungan dengan jabatannya. Batas waktu wajib melaporkan gratifikasi tersebut kepada KPK adalah ...",
+  "options": [
+   "7 hari kerja sejak diterima",
+   "14 hari kerja sejak diterima",
+   "30 hari kerja sejak diterima",
+   "60 hari kerja sejak diterima",
+   "90 hari kerja sejak diterima"
+  ],
+  "correctIndex": 2,
+  "stepByStep": [
+   "UU 20 Tahun 2001 Pasal 12C: penerima gratifikasi wajib melapor kepada KPK paling lambat 30 hari kerja sejak diterima.",
+   "Batas ini baku dalam ketentuan pemberantasan korupsi.",
+   "Jawaban: C."
+  ],
+  "distractorAnalysis": "7 dan 14 hari kerja adalah batas lain yang bukan untuk pelaporan gratifikasi; batas resminya 30 hari kerja.",
+  "keyTakeaway": "Gratifikasi wajib dilaporkan ke KPK paling lambat 30 hari kerja."
+ },
+ {
+  "id": "cpns-x-tw12",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "difficulty": "Standard",
+  "timeTargetSec": 50,
+  "stem": "Fungsi utama Badan Pemeriksa Keuangan (BPK) menurut UUD 1945 adalah ...",
+  "options": [
+   "Menyusun rancangan APBN bersama Presiden",
+   "Memeriksa pengelolaan keuangan negara dan menyampaikan hasilnya kepada DPR, DPD, dan DPRD",
+   "Menetapkan tarif pajak nasional",
+   "Mengangkat bendahara negara",
+   "Menyusun kebijakan fiskal daerah"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Pasal 23E UUD 1945: BPK memeriksa pengelolaan keuangan negara dan menyampaikan hasil pemeriksaan kepada lembaga perwakilan.",
+   "BPK adalah lembaga negara yang bebas dan mandiri.",
+   "Jawaban: B."
+  ],
+  "distractorAnalysis": "APBN disusun Presiden bersama DPR, bukan oleh BPK.",
+  "keyTakeaway": "BPK memeriksa keuangan negara; hasilnya kepada DPR, DPD, dan DPRD."
+ },
+ {
+  "id": "cpns-x-tw13",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "difficulty": "Standard",
+  "timeTargetSec": 55,
+  "stem": "Pancasila sebagai ideologi terbuka memiliki ciri bahwa nilai-nilainya ...",
+  "options": [
+   "Tertutup dan tidak dapat ditafsirkan ulang sama sekali",
+   "Mengikuti seluruh tren global tanpa penyaringan",
+   "Hanya berlaku pada masa tertentu",
+   "Diubah setiap lima tahun oleh pemerintahan",
+   "Tetap pada nilai dasar, tetapi dapat dijabarkan sesuai perkembangan zaman"
+  ],
+  "correctIndex": 4,
+  "stepByStep": [
+   "Ideologi terbuka memilah nilai dasar yang tetap dan nilai instrumental-praktis yang dapat berkembang.",
+   "Zaman boleh berubah, tetapi nilai dasar Pancasila tidak diganti.",
+   "Jawaban: E."
+  ],
+  "distractorAnalysis": "Opsi A adalah ciri ideologi tertutup yang kaku dan tidak elastis.",
+  "keyTakeaway": "Pancasila ideologi terbuka: nilai dasar tetap, penjabaran mengikuti zaman."
+ },
+ {
+  "id": "cpns-x-tw14",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "difficulty": "Standard",
+  "timeTargetSec": 55,
+  "stem": "Seorang pelajar meraih medali di olimpiade sains internasional dan mengharumkan nama Indonesia. Tindakan tersebut merupakan wujud ...",
+  "options": [
+   "Nasionalisme melalui prestasi dan karya",
+   "Otonomi daerah",
+   "Kewajiban militer",
+   "Bhinneka Tunggal Ika",
+   "Gratifikasi"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Prestasi yang membawa nama baik bangsa di dunia adalah wujud nasionalisme.",
+   "Nasionalisme tidak selalu berarti angkat senjata; bisa melalui karya dan prestasi.",
+   "Jawaban: A."
+  ],
+  "distractorAnalysis": "Bhinneka Tunggal Ika menekankan kerukunan dalam keragaman, bukan prestasi internasional.",
+  "keyTakeaway": "Membawa nama bangsa melalui prestasi di luar negeri = nasionalisme."
+ },
+ {
+  "id": "cpns-x-tw15",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "difficulty": "Advanced",
+  "timeTargetSec": 60,
+  "stem": "Presiden menetapkan peraturan pemerintah untuk melaksanakan undang-undang. Ada pihak yang menilai peraturan pemerintah itu bertentangan dengan undang-undang yang dilaksanakannya. Lembaga yang berwenang mengujinya adalah ...",
+  "options": [
+   "Mahkamah Konstitusi",
+   "Komisi Yudisial",
+   "DPR",
+   "Mahkamah Agung",
+   "BPK"
+  ],
+  "correctIndex": 3,
+  "stepByStep": [
+   "Pasal 24A UUD 1945: MA berwenang menguji peraturan perundang-undangan di bawah undang-undang terhadap undang-undang.",
+   "Pengujian peraturan pemerintah terhadap undang-undang dilakukan oleh MA.",
+   "Jawaban: D."
+  ],
+  "distractorAnalysis": "Mahkamah Konstitusi menguji undang-undang terhadap UUD 1945, bukan peraturan pemerintah terhadap undang-undang.",
+  "keyTakeaway": "Peraturan di bawah UU vs UU → MA; UU vs UUD → MK."
+ },
+ {
+  "id": "cpns-x-tw16",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "difficulty": "Standard",
+  "timeTargetSec": 50,
+  "stem": "Kewenangan DPR untuk membentuk undang-undang dilaksanakan bersama Presiden melalui ...",
+  "options": [
+   "Keputusan MPR",
+   "Persetujuan bersama atas rancangan undang-undang",
+   "Referendum nasional yang wajib untuk setiap UU",
+   "Peraturan Dewan Perwakilan Daerah",
+   "Ketetapan pimpinan partai politik"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Pasal 20 UUD 1945: DPR memegang kekuasaan membentuk undang-undang.",
+   "Setiap rancangan undang-undang dibahas bersama Presiden dan mendapat persetujuan bersama.",
+   "Jawaban: B."
+  ],
+  "distractorAnalysis": "Referendum tidak diwajibkan untuk setiap undang-undang di Indonesia.",
+  "keyTakeaway": "DPR dan Presiden membentuk undang-undang melalui persetujuan bersama."
+ },
+ {
+  "id": "cpns-x-tw17",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "difficulty": "Standard",
+  "timeTargetSec": 55,
+  "stem": "Sikap yang paling mencerminkan nilai sila kedua Pancasila dalam kehidupan sehari-hari adalah ...",
+  "options": [
+   "Mengutamakan golongan sendiri dalam pembagian bantuan",
+   "Memaksakan kehendak mayoritas atas minoritas",
+   "Menolak musyawarah bila keinginannya tidak tercapai",
+   "Mengakui martabat dan hak yang sama bagi setiap orang",
+   "Menganggap pekerjaan tertentu lebih rendah"
+  ],
+  "correctIndex": 3,
+  "stepByStep": [
+   "Sila kedua, Kemanusiaan yang adil dan beradab, menuntut pengakuan martabat manusia.",
+   "Nilai itu berarti setiap orang diperlakukan setara tanpa diskriminasi.",
+   "Jawaban: D."
+  ],
+  "distractorAnalysis": "Mengutamakan golongan sendiri bertentangan dengan keadilan antar golongan yang dituntut sila kedua.",
+  "keyTakeaway": "Sila kedua = martabat, keadilan, perlakuan setara tanpa diskriminasi."
+ },
+ {
+  "id": "cpns-x-tw18",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "difficulty": "Standard",
+  "timeTargetSec": 50,
+  "stem": "NKRI menganut wawasan nusantara, yang berarti ...",
+  "options": [
+   "Setiap pulau memiliki kedaulatan terpisah",
+   "Laut hanya dipandang sebagai pemisah antarpulau",
+   "Setiap daerah bebas menentukan batas wilayahnya sendiri",
+   "Batas wilayah ditentukan oleh negara tetangga",
+   "Darat, laut, dan udara dipandang sebagai satu kesatuan wilayah yang utuh"
+  ],
+  "correctIndex": 4,
+  "stepByStep": [
+   "Wawasan nusantara memandang wilayah Indonesia sebagai satu kesatuan utuh termasuk lautnya.",
+   "Kesatuan itu mencakup darat, laut, dan udara sebagai satu wilayah NKRI.",
+   "Jawaban: E."
+  ],
+  "distractorAnalysis": "Pandangan bahwa laut adalah pemisah antarpulau dikoreksi oleh Deklarasi Djuanda.",
+  "keyTakeaway": "Wawasan nusantara = darat, laut, udara sebagai satu kesatuan wilayah."
+ },
+ {
+  "id": "cpns-x-tw19",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "difficulty": "Advanced",
+  "timeTargetSec": 65,
+  "stem": "Sebuah daerah mengusulkan pembentukan provinsi baru. Menurut ketentuan sistem pemerintahan daerah, daerah otonom baru tersebut ditetapkan dengan ...",
+  "options": [
+   "Peraturan daerah provinsi induk",
+   "Keputusan DPRD provinsi",
+   "Peraturan Presiden",
+   "Undang-undang",
+   "Peraturan Menteri Dalam Negeri"
+  ],
+  "correctIndex": 3,
+  "stepByStep": [
+   "UU 23 Tahun 2014: pembentukan daerah otonom ditetapkan dengan undang-undang.",
+   "Usulan harus memenuhi syarat administratif, teknis, dan fisik serta mendapat persetujuan DPRD terkait.",
+   "Jawaban: D."
+  ],
+  "distractorAnalysis": "Peraturan Presiden bukan dasar hukum pembentukan daerah otonom baru.",
+  "keyTakeaway": "Daerah otonom baru dibentuk dengan undang-undang, bukan Perpres atau Perda."
+ },
+ {
+  "id": "cpns-x-tw20",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "difficulty": "Foundation",
+  "timeTargetSec": 45,
+  "stem": "Lambang negara Indonesia adalah ...",
+  "options": [
+   "Bendera Merah Putih",
+   "Garuda Pancasila",
+   "Lagu Indonesia Raya",
+   "Bahasa Indonesia",
+   "Kepala Negara"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Pasal 36A UUD 1945: lambang negara Indonesia adalah Garuda Pancasila dengan semboyan Bhinneka Tunggal Ika.",
+   "Bendera, bahasa, dan lagu kebangsaan diatur dalam pasal tersendiri.",
+   "Jawaban: B."
+  ],
+  "distractorAnalysis": "Bendera Merah Putih adalah bendera negara, bukan lambang negara.",
+  "keyTakeaway": "Lambang negara = Garuda Pancasila dengan semboyan Bhinneka Tunggal Ika."
+ },
+ {
+  "id": "cpns-x-tw21",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "difficulty": "Standard",
+  "timeTargetSec": 55,
+  "stem": "Alinea keempat Pembukaan UUD 1945 memuat tujuan negara, antara lain ...",
+  "options": [
+   "Melindungi segenap bangsa Indonesia dan seluruh tumpah darah Indonesia",
+   "Menjadikan satu agama sebagai agama resmi negara",
+   "Mendirikan kerajaan baru di wilayah kepulauan",
+   "Menghapus kewarganegaraan bagi penduduk asli",
+   "Menutup wilayah negara dari pergaulan internasional"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Alinea IV Pembukaan UUD 1945 memuat tujuan melindungi segenap bangsa, memajukan kesejahteraan umum, mencerdaskan kehidupan bangsa, dan ikut melaksanakan ketertiban dunia.",
+   "Jawaban: A."
+  ],
+  "distractorAnalysis": "Pembukaan UUD 1945 tidak menetapkan satu agama resmi; negara mengakui Ketuhanan Yang Maha Esa secara luas.",
+  "keyTakeaway": "Tujuan negara alinea IV: melindungi bangsa, kesejahteraan umum, mencerdaskan, ketertiban dunia."
+ },
+ {
+  "id": "cpns-x-tw22",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "difficulty": "Standard",
+  "timeTargetSec": 55,
+  "stem": "Perwujudan bela negara bagi seorang ASN di bidang pelayanan publik adalah ...",
+  "options": [
+   "Mengikuti wajib militer penuh waktu",
+   "Menunggu perintah atasan secara pasif",
+   "Bekerja jujur, disiplin, dan mengutamakan kepentingan masyarakat",
+   "Mengutamakan kesejahteraan pribadi lebih dulu",
+   "Menyebarkan berita tanpa memeriksa kebenarannya"
+  ],
+  "correctIndex": 2,
+  "stepByStep": [
+   "Bela negara nonfisik dilakukan sesuai profesi, termasuk pelayanan publik yang jujur dan disiplin.",
+   "Pengabdian terbaik kepada masyarakat adalah kontribusi nyata bagi bangsa.",
+   "Jawaban: C."
+  ],
+  "distractorAnalysis": "Bela negara tidak selalu berarti mengangkat senjata atau mengikuti militer penuh waktu.",
+  "keyTakeaway": "Bela negara sesuai profesi = bekerja jujur, disiplin, mengabdi kepada masyarakat."
+ },
+ {
+  "id": "cpns-x-tw23",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "difficulty": "Advanced",
+  "timeTargetSec": 65,
+  "stem": "Seorang pejabat menerima uang dari pengusaha yang sedang mengurus perizinan di dinasnya, lalu tidak pernah melaporkannya kepada KPK. Menurut ketentuan pemberantasan korupsi, penerimaan itu ...",
+  "options": [
+   "Tetap dianggap hadiah biasa asal nilainya kecil",
+   "Dianggap suap karena berhubungan dengan jabatan dan tidak dilaporkan",
+   "Menjadi pemasukan sah karena diberikan secara sukarela",
+   "Dibebaskan dari pelaporan karena berasal dari pihak swasta",
+   "Cukup dilaporkan kepada atasan langsung tanpa melibatkan KPK"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "UU 20 Tahun 2001 Pasal 12B: gratifikasi kepada pegawai negeri yang berhubungan dengan jabatan dianggap suap bila tidak dilaporkan.",
+   "Karena tidak dilaporkan dalam 30 hari kerja, penerimaan itu dianggap suap.",
+   "Jawaban: B."
+  ],
+  "distractorAnalysis": "Hubungan dengan jabatan membuat penerimaan itu wajib dilaporkan, jadi bukan sekadar hadiah biasa.",
+  "keyTakeaway": "Gratifikasi yang berhubungan dengan jabatan dan tidak dilaporkan dianggap suap."
+ },
+ {
+  "id": "cpns-x-tw24",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "difficulty": "Advanced",
+  "timeTargetSec": 60,
+  "stem": "Mahkamah Agung menguji isi sebuah peraturan daerah terhadap undang-undang. Kewenangan tersebut dikenal sebagai ...",
+  "options": [
+   "Uji formil",
+   "Uji kebijakan publik",
+   "Uji konstitusional",
+   "Uji materiil",
+   "Uji peraturan pengganti undang-undang"
+  ],
+  "correctIndex": 3,
+  "stepByStep": [
+   "Pasal 24A UUD 1945: MA berwenang menguji peraturan di bawah undang-undang terhadap undang-undang.",
+   "Pengujian isi peraturan terhadap peraturan yang lebih tinggi disebut uji materiil.",
+   "Jawaban: D."
+  ],
+  "distractorAnalysis": "Uji konstitusional adalah pengujian undang-undang terhadap UUD 1945 oleh Mahkamah Konstitusi.",
+  "keyTakeaway": "Perda vs aturan lebih tinggi → uji materiil oleh Mahkamah Agung."
+ },
+ {
+  "id": "cpns-x-tw25",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "difficulty": "Standard",
+  "timeTargetSec": 50,
+  "stem": "Seorang warga dari suku lain datang ke kampung dan mengikuti upacara adat setempat dengan penuh hormat tanpa meninggalkan identitas asalnya. Sikap ini mencerminkan ...",
+  "options": [
+   "Etnosentrisme",
+   "Sektarianisme",
+   "Toleransi dan penghormatan terhadap keragaman budaya",
+   "Paksaan budaya mayoritas",
+   "Asimilasi penuh yang menghapus budaya asal"
+  ],
+  "correctIndex": 2,
+  "stepByStep": [
+   "Menghormati adat daerah lain tanpa menghilangkan identitas asal adalah toleransi.",
+   "Sikap ini selaras dengan Bhinneka Tunggal Ika.",
+   "Jawaban: C."
+  ],
+  "distractorAnalysis": "Asimilasi penuh berarti melebur dan menghilangkan budaya asal, padahal warga itu tetap mempertahankan identitasnya.",
+  "keyTakeaway": "Menghormati budaya daerah lain tanpa kehilangan identitas = toleransi."
+ },
+ {
+  "id": "cpns-x-tw26",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "difficulty": "Standard",
+  "timeTargetSec": 50,
+  "stem": "Ketetapan MPR Nomor VI/MPR/2001 mengatur tentang ...",
+  "options": [
+   "Etika kehidupan berbangsa berlandaskan Pancasila",
+   "Kebebasan tanpa batas bagi pejabat negara",
+   "Prioritas golongan tertentu dalam birokrasi",
+   "Penghapusan lembaga perwakilan rakyat",
+   "Pengambilan keputusan ekonomi secara satu komando"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "TAP MPR No. VI/MPR/2001 mengatur etika kehidupan berbangsa, bernegara, dan bermasyarakat berlandaskan Pancasila.",
+   "Cakupannya meliputi etika politik, sosial, dan ekonomi yang luhur.",
+   "Jawaban: A."
+  ],
+  "distractorAnalysis": "Kebebasan tanpa batas bertentangan dengan semangat etika yang menuntut batas dan pertanggungjawaban.",
+  "keyTakeaway": "TAP MPR VI/MPR/2001 = etika kehidupan berbangsa berdasarkan Pancasila."
+ },
+ {
+  "id": "cpns-x-tw27",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "difficulty": "Foundation",
+  "timeTargetSec": 45,
+  "stem": "Sumber tertib hukum dan dasar hukum tertinggi di Indonesia adalah ...",
+  "options": [
+   "TAP MPR",
+   "Peraturan Presiden",
+   "Undang-undang",
+   "Peraturan daerah",
+   "UUD 1945"
+  ],
+  "correctIndex": 4,
+  "stepByStep": [
+   "UUD 1945 adalah hukum dasar tertinggi dan sumber tertib hukum di Indonesia.",
+   "Semua peraturan di bawahnya harus sesuai dan tidak bertentangan dengan UUD 1945.",
+   "Jawaban: E."
+  ],
+  "distractorAnalysis": "TAP MPR berada di bawah UUD 1945 dan tidak boleh bertentangan dengannya.",
+  "keyTakeaway": "Hierarki tertinggi: UUD 1945 > TAP MPR > UU/Perppu > PP > Perpres > Perda."
+ },
+ {
+  "id": "cpns-x-ti01",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "difficulty": "Standard",
+  "timeTargetSec": 55,
+  "stem": "Kata 'EKSPLISIT' berlawanan makna dengan 'IMPLISIT'. Kata yang berlawanan makna dengan 'SEIMBANG' adalah...",
+  "options": [
+   "Asimetris",
+   "Proporsional",
+   "Menceng",
+   "Setara",
+   "Teratur"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "'Eksplisit' dan 'implisit' adalah pasangan antonim (berlawanan makna).",
+   "Lawan dari 'seimbang' (bagian sama di kedua sisi) adalah 'asimetris'.",
+   "Maka pasangan yang benar adalah A."
+  ],
+  "distractorAnalysis": "'Menceng' mendekati tetapi kurang baku; 'proporsional', 'setara', dan 'teratur' justru searah makna dengan seimbang.",
+  "keyTakeaway": "Analogi antonim: cari kata yang maknanya berlawanan langsung, bukan semakna."
+ },
+ {
+  "id": "cpns-x-ti02",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "difficulty": "Standard",
+  "timeTargetSec": 55,
+  "stem": "PANAS berlawanan dengan DINGIN. Dengan pola yang sama, MATI berlawanan dengan...",
+  "options": [
+   "Tidur",
+   "Bangkai",
+   "Hidup",
+   "Sakit",
+   "Lelah"
+  ],
+  "correctIndex": 2,
+  "stepByStep": [
+   "Panas–dingin adalah pasangan antonim berlawanan langsung.",
+   "Lawan makna langsung dari 'mati' adalah 'hidup'.",
+   "Maka jawabannya C."
+  ],
+  "distractorAnalysis": "'Tidur', 'sakit', dan 'lelah' adalah keadaan berbeda, bukan berlawanan langsung; 'bangkai' searah dengan mati.",
+  "keyTakeaway": "Pasangan antonim harus berlawanan langsung, bukan sekadar situasi serupa."
+ },
+ {
+  "id": "cpns-x-ti03",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "difficulty": "Advanced",
+  "timeTargetSec": 70,
+  "stem": "Semua pejabat negeri wajib menjamin ketertiban umum. Bapak Budi adalah pejabat negeri. Simpulan yang paling tepat adalah...",
+  "options": [
+   "Bapak Budi wajib menjamin ketertiban umum",
+   "Bapak Budi tidak wajib menjamin ketertiban umum",
+   "Hanya sebagian pejabat negeri wajib menjamin ketertiban umum",
+   "Bapak Budi tidak mungkin pejabat negeri",
+   "Tidak dapat ditarik simpulan"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Premis 1 universal: semua pejabat negeri -> wajib menjamin ketertiban umum.",
+   "Premis 2: Bapak Budi anggota himpunan pejabat negeri.",
+   "Bapak Budi mewarisi sifat universal itu -> jawaban A."
+  ],
+  "distractorAnalysis": "Opsi B negasi premis; opsi C mempersempit premis universal; opsi D bertentangan dengan premis 2; opsi E keliru karena simpulan pasti bisa ditarik.",
+  "keyTakeaway": "Silogisme universal: 'Semua A adalah B' + 'C adalah A' -> 'C adalah B'."
+ },
+ {
+  "id": "cpns-x-ti04",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Semua pelayanan publik bersifat birokratis. Pelayanan KTP di kelurahan adalah pelayanan publik. Simpulan yang valid adalah...",
+  "options": [
+   "Pelayanan KTP di kelurahan bersifat birokratis",
+   "Pelayanan KTP di kelurahan tidak birokratis",
+   "Semua pelayanan birokratis adalah pelayanan publik",
+   "Sebagian pelayanan publik tidak birokratis",
+   "Tidak ada simpulan yang valid"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Premis 1: semua pelayanan publik -> birokratis.",
+   "Premis 2: pelayanan KTP di kelurahan masuk himpunan pelayanan publik.",
+   "Simpulan valid: pelayanan KTP di kelurahan bersifat birokratis -> A."
+  ],
+  "distractorAnalysis": "Opsi B negasi premis; opsi C membalik implikasi (konvers); opsi D melawan premis universal; opsi E mengabaikan premis.",
+  "keyTakeaway": "Jangan membalik arah implikasi; 'semua A adalah B' tidak berarti 'semua B adalah A'."
+ },
+ {
+  "id": "cpns-x-ti05",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "difficulty": "Standard",
+  "timeTargetSec": 55,
+  "stem": "Jika mesin dinyalakan, lampu indikator menyala. Diketahui lampu indikator tidak menyala. Simpulan yang valid adalah...",
+  "options": [
+   "Mesin pasti tidak dinyalakan",
+   "Mesin pasti dinyalakan",
+   "Lampu indikator mungkin rusak",
+   "Mesin bisa jadi dinyalakan",
+   "Tidak dapat disimpulkan apa pun"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Premis: mesin dinyalakan -> lampu indikator menyala (p -> q).",
+   "Fakta: lampu indikator tidak menyala (~q).",
+   "Modus tollens: ~q -> ~p, jadi mesin tidak dinyalakan -> A."
+  ],
+  "distractorAnalysis": "Opsi D menolak modus tollens yang valid; opsi B bertentangan dengan fakta; opsi C dan E mengabaikan aturan logika formal.",
+  "keyTakeaway": "Modus tollens: p -> q dan ~q menghasilkan ~p."
+ },
+ {
+  "id": "cpns-x-ti06",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "difficulty": "Foundation",
+  "timeTargetSec": 55,
+  "stem": "Jika hari Senin, maka ada upacara bendera. Hari ini bukan Senin. Simpulan yang paling tepat adalah...",
+  "options": [
+   "Hari ini tidak ada upacara bendera",
+   "Hari ini pasti ada upacara bendera",
+   "Semua hari ada upacara",
+   "Upacara hanya bisa Senin",
+   "Tidak dapat ditarik simpulan pasti"
+  ],
+  "correctIndex": 4,
+  "stepByStep": [
+   "Premis: Senin -> upacara (p -> q). Fakta: bukan Senin (~p).",
+   "Menolak anteseden (~p) tidak memaksa ~q; hari lain bisa saja tetap ada upacara.",
+   "Maka tidak ada simpulan pasti -> E."
+  ],
+  "distractorAnalysis": "Opsi A keliru karena ~p tidak memaksa ~q; opsi B juga tidak terjamin; opsi C dan D melampaui premis.",
+  "keyTakeaway": "Jangan menyimpulkan 'tidak q' hanya dari 'tidak p'; itu kesalahan menolak anteseden."
+ },
+ {
+  "id": "cpns-x-ti07",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "difficulty": "Standard",
+  "timeTargetSec": 55,
+  "stem": "Kategori 'BUAH' mencakup 'APEL'. Dengan pola yang sama, kategori 'HEWAN' mencakup...",
+  "options": [
+   "Makan",
+   "Air",
+   "Kucing",
+   "Tanah",
+   "Bunga"
+  ],
+  "correctIndex": 2,
+  "stepByStep": [
+   "Pasangan 'buah -> apel' adalah kategori -> anggota kategori.",
+   "Untuk 'hewan', pilih anggota yang benar-benar hewan.",
+   "'Kucing' adalah hewan -> C."
+  ],
+  "distractorAnalysis": "'Makan' dan 'air' adalah kebutuhan, 'tanah' bukan hewan, 'bunga' bagian tanaman.",
+  "keyTakeaway": "Analogi kategori-anggota: identifikasi kategori umum, lalu pilih contoh konkretnya."
+ },
+ {
+  "id": "cpns-x-ti08",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "difficulty": "Advanced",
+  "timeTargetSec": 70,
+  "stem": "Lima karyawan (A, B, C, D, E) duduk berderet satu baris. A di posisi paling kiri, E di paling kanan. B duduk tepat di kiri C. D tidak duduk bersebelahan dengan A. Siapa yang duduk di posisi ketiga?",
+  "options": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E"
+  ],
+  "correctIndex": 2,
+  "stepByStep": [
+   "Posisi 1 = A, posisi 5 = E. D bukan di posisi 2.",
+   "Pasangan B-C harus menempati (2,3) atau (3,4). Jika (3,4), D harus di posisi 2 -> melanggar syarat.",
+   "Maka B = 2, C = 3, D = 4, sehingga posisi ketiga = C."
+  ],
+  "distractorAnalysis": "Opsi B di posisi 2, D di posisi 4, A di posisi 1, E di posisi 5.",
+  "keyTakeaway": "Kunci posisi pasti lebih dulu, lalu uji pasangan bersebelahan."
+ },
+ {
+  "id": "cpns-x-ti09",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "difficulty": "Advanced",
+  "timeTargetSec": 70,
+  "stem": "Tidak ada siswa kelas A yang mengikuti klub catur. Budi adalah siswa kelas A. Simpulan yang pasti benar adalah...",
+  "options": [
+   "Budi mengikuti klub catur",
+   "Budi tidak mengikuti klub catur",
+   "Semua siswa kelas A ikut catur",
+   "Budi adalah ketua klub catur",
+   "Tidak dapat disimpulkan"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Premis 1: tidak ada siswa kelas A yang ikut klub catur.",
+   "Premis 2: Budi anggota kelas A.",
+   "Maka Budi pasti tidak ikut klub catur -> B."
+  ],
+  "distractorAnalysis": "Opsi A berlawanan dengan premis; opsi C melanggar premis 1; opsi D menambah klaim tak berdasar; opsi E salah karena simpulan pasti ada.",
+  "keyTakeaway": "Premis negatif universal: 'Tidak ada A yang B' + 'C anggota A' -> 'C bukan B'."
+ },
+ {
+  "id": "cpns-x-ti10",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "difficulty": "Standard",
+  "timeTargetSec": 55,
+  "stem": "Kaki digunakan untuk berjalan. Tangan digunakan untuk...",
+  "options": [
+   "Berjalan",
+   "Menulis",
+   "Menari",
+   "Menyelam",
+   "Melihat"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Analogi fungsi: kaki = alat utama untuk berjalan.",
+   "Tangan adalah alat utama untuk aktivitas seperti memegang dan menulis.",
+   "Aktivitas utama tangan pada pilihan adalah 'menulis' -> B."
+  ],
+  "distractorAnalysis": "'Berjalan' memakai kaki; 'menari', 'menyelam', dan 'melihat' bukan fungsi utama tangan.",
+  "keyTakeaway": "Analogi fungsi alat-aktivitas: petakan fungsi khas masing-masing anggota tubuh."
+ },
+ {
+  "id": "cpns-x-ti11",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "difficulty": "Standard",
+  "timeTargetSec": 55,
+  "stem": "Tentukan angka berikutnya pada deret: 2, 5, 10, 17, 26, ...",
+  "options": [
+   "35",
+   "37",
+   "38",
+   "39",
+   "40"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Selisih bertingkat: +3, +5, +7, +9 (naik 2).",
+   "Selisih berikutnya +11, sehingga 26 + 11 = 37.",
+   "Jawaban B."
+  ],
+  "distractorAnalysis": "35 lupa menambah 11; 38, 39, 40 memakai selisih keliru (+12, +13, +14).",
+  "keyTakeaway": "Deret dengan selisih bertingkat: hitung selisih pertama, lalu selisih kedua."
+ },
+ {
+  "id": "cpns-x-ti12",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "difficulty": "Standard",
+  "timeTargetSec": 55,
+  "stem": "Tentukan angka berikutnya pada deret: 4, 9, 16, 25, 36, ...",
+  "options": [
+   "45",
+   "47",
+   "49",
+   "51",
+   "54"
+  ],
+  "correctIndex": 2,
+  "stepByStep": [
+   "Suku-suku adalah kuadrat: 2^2, 3^2, 4^2, 5^2, 6^2.",
+   "Suku berikutnya 7^2 = 49.",
+   "Jawaban C."
+  ],
+  "distractorAnalysis": "45, 47, 51, 54 bukan kuadrat sempurna; 47 dan 51 mendekati tetapi salah.",
+  "keyTakeaway": "Kenali bilangan kuadrat sempurna; cek apakah suku berbentuk n^2."
+ },
+ {
+  "id": "cpns-x-ti13",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "difficulty": "Advanced",
+  "timeTargetSec": 70,
+  "stem": "Tentukan angka berikutnya pada deret: 3, 8, 15, 24, 35, ...",
+  "options": [
+   "46",
+   "47",
+   "48",
+   "49",
+   "50"
+  ],
+  "correctIndex": 2,
+  "stepByStep": [
+   "Pola n^2-1 untuk n = 2,3,4,5,6 -> 3,8,15,24,35.",
+   "Suku berikutnya 7^2-1 = 49-1 = 48.",
+   "Jawaban C."
+  ],
+  "distractorAnalysis": "46, 47, 49, 50 adalah bentuk kuadrat keliru atau penambahan salah (+11, +12, +13, +14).",
+  "keyTakeaway": "Deret n^2 +/- k: cocokkan tiap suku dengan kuadrat terdekat untuk menemukan pola."
+ },
+ {
+  "id": "cpns-x-ti14",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "difficulty": "Standard",
+  "timeTargetSec": 55,
+  "stem": "Seorang pedagang memiliki 3 apel. Ia membeli lagi 5 apel dari supplier. Berapa apel yang dimiliki pedagang sekarang?",
+  "options": [
+   "3",
+   "5",
+   "8",
+   "15",
+   "20"
+  ],
+  "correctIndex": 2,
+  "stepByStep": [
+   "Jumlah awal 3 apel, ditambah 5 apel.",
+   "3 + 5 = 8.",
+   "Jawaban C."
+  ],
+  "distractorAnalysis": "15 dan 20 memakai perkalian (3x5) yang tidak diminta; 3 dan 5 adalah angka awal tanpa operasi.",
+  "keyTakeaway": "Soal cerita sederhana: ekstrak bilangan awal dan perubahan, lalu operasikan sesuai kata kerja."
+ },
+ {
+  "id": "cpns-x-ti15",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "difficulty": "Advanced",
+  "timeTargetSec": 70,
+  "stem": "Kotak A berisi 15 batu, kotak B berisi 9 batu. Berapa batu yang harus dipindahkan dari A ke B agar jumlah keduanya sama?",
+  "options": [
+   "2",
+   "3",
+   "4",
+   "6",
+   "7"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Total 15 + 9 = 24; agar sama, tiap kotak harus berisi 24 / 2 = 12.",
+   "A harus turun dari 15 ke 12 -> pindahkan 15 - 12 = 3 batu.",
+   "Setelah itu B = 9 + 3 = 12 -> jawaban B."
+  ],
+  "distractorAnalysis": "2 memberi 13 dan 11; 4 memberi 11 dan 13 (tertukar); 6 memberi 9 dan 15; 7 memberi 8 dan 16 -> tidak sama.",
+  "keyTakeaway": "Soal keseimbangan: total tetap, cari rata-rata, hitung pergeseran dari kondisi awal."
+ },
+ {
+  "id": "cpns-x-ti16",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "difficulty": "Standard",
+  "timeTargetSec": 55,
+  "stem": "Jika 5 buku berharga Rp20.000 total, berapa harga 8 buku sejenis?",
+  "options": [
+   "Rp24.000",
+   "Rp30.000",
+   "Rp32.000",
+   "Rp36.000",
+   "Rp40.000"
+  ],
+  "correctIndex": 2,
+  "stepByStep": [
+   "Harga per buku = Rp20.000 / 5 = Rp4.000.",
+   "Harga 8 buku = Rp4.000 x 8 = Rp32.000.",
+   "Jawaban C."
+  ],
+  "distractorAnalysis": "24.000 = 3.000x8; 30.000 salah per-unit; 36.000 = 4.500x8; 40.000 = 5.000x8 -> semua salah harga satuan.",
+  "keyTakeaway": "Cari harga per satuan dulu, lalu kalikan dengan jumlah yang diminta."
+ },
+ {
+  "id": "cpns-x-ti17",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "difficulty": "Advanced",
+  "timeTargetSec": 65,
+  "stem": "Rasio gula : air dalam minuman adalah 1 : 5. Jika digunakan 12 sendok gula, berapa sendok air yang diperlukan?",
+  "options": [
+   "48",
+   "55",
+   "60",
+   "65",
+   "72"
+  ],
+  "correctIndex": 2,
+  "stepByStep": [
+   "Rasio 1 : 5 berarti 1 bagian gula butuh 5 bagian air.",
+   "Gula 12 sendok -> air = 12 x 5 = 60 sendok.",
+   "Jawaban C."
+  ],
+  "distractorAnalysis": "48 = 12x4; 55 dan 65 salah kelipatan; 72 = 12x6 -> salah faktor rasio.",
+  "keyTakeaway": "Rasio 1:n: kalikan jumlah bagian pertama dengan n untuk mendapat bagian kedua."
+ },
+ {
+  "id": "cpns-x-ti18",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "difficulty": "Foundation",
+  "timeTargetSec": 55,
+  "stem": "Sebuah motor menempuh 60 km dalam 1 jam. Dengan kecepatan sama, berapa jarak yang ditempuh dalam 45 menit?",
+  "options": [
+   "30 km",
+   "36 km",
+   "40 km",
+   "45 km",
+   "50 km"
+  ],
+  "correctIndex": 3,
+  "stepByStep": [
+   "Kecepatan = 60 km/jam = 1 km/menit.",
+   "Jarak = 1 km/menit x 45 menit = 45 km.",
+   "Jawaban D."
+  ],
+  "distractorAnalysis": "30 = setengah jam; 36 = 0,6x60; 40 = 2/3x60; 50 melebihi waktu 45 menit.",
+  "keyTakeaway": "Samakan satuan waktu sebelum mengalikan kecepatan dengan waktu."
+ },
+ {
+  "id": "cpns-x-ti19",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "difficulty": "Standard",
+  "timeTargetSec": 55,
+  "stem": "30% dari 350 siswa mengikuti ekstrakurikuler. Berapa siswa yang TIDAK mengikuti ekstrakurikuler?",
+  "options": [
+   "105",
+   "145",
+   "205",
+   "245",
+   "295"
+  ],
+  "correctIndex": 3,
+  "stepByStep": [
+   "30% x 350 = 0,3 x 350 = 105 siswa ekstrakurikuler.",
+   "Siswa non-ekstrakurikuler = 350 - 105 = 245.",
+   "Jawaban D."
+  ],
+  "distractorAnalysis": "105 hanya bagian ekstrakurikuler; 145, 205, 295 salah pengurangan terhadap total.",
+  "keyTakeaway": "Hitung bagian yang diketahui, lalu kurangkan dari total untuk mendapat sisa."
+ },
+ {
+  "id": "cpns-x-ti20",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "difficulty": "Foundation",
+  "timeTargetSec": 55,
+  "stem": "Persegi panjang berukuran panjang 8 cm dan lebar 5 cm. Keliling persegi panjang tersebut adalah...",
+  "options": [
+   "13 cm",
+   "26 cm",
+   "30 cm",
+   "40 cm",
+   "41 cm"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Rumus keliling: K = 2 x (panjang + lebar).",
+   "K = 2 x (8 + 5) = 2 x 13 = 26 cm.",
+   "Jawaban B."
+  ],
+  "distractorAnalysis": "13 = p+l tanpa dikali 2; 30 = 2x(8+7); 40 = 8x5 (luas); 41 = 8x5+1.",
+  "keyTakeaway": "Keliling persegi panjang = 2(p+l); jangan lupa mengalikan dengan 2."
+ },
+ {
+  "id": "cpns-x-ti21",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "difficulty": "Advanced",
+  "timeTargetSec": 70,
+  "stem": "Dalam kelas ada 20 siswa. Amin peringkat ke-8 dari atas. Peringkat Amin dari bawah adalah...",
+  "options": [
+   "12",
+   "13",
+   "14",
+   "15",
+   "16"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Siswa di atas Amin = 7 orang; Amin peringkat 8 dari atas.",
+   "Peringkat dari bawah = total - peringkat atas + 1 = 20 - 8 + 1 = 13.",
+   "Jawaban B."
+  ],
+  "distractorAnalysis": "12 lupa menambah Amin sendiri; 14, 15, 16 salah hitung (20-6, 20-5, 20-4).",
+  "keyTakeaway": "Peringkat dari bawah = total - peringkat dari atas + 1."
+ },
+ {
+  "id": "cpns-x-ti22",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "difficulty": "Standard",
+  "timeTargetSec": 55,
+  "stem": "Toko memberi diskon 20% untuk semua barang. Harga asal sepatu Rp120.000. Berapa harga setelah diskon?",
+  "options": [
+   "Rp96.000",
+   "Rp98.000",
+   "Rp100.000",
+   "Rp102.000",
+   "Rp108.000"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Diskon = 20% x 120.000 = 24.000.",
+   "Harga bayar = 120.000 - 24.000 = 96.000 (atau 80% x 120.000 = 96.000).",
+   "Jawaban A."
+  ],
+  "distractorAnalysis": "98.000, 100.000, 102.000 salah pengurangan; 108.000 hanya diskon 10%.",
+  "keyTakeaway": "Diskon: hitung persen dari harga awal lalu kurangi, atau langsung pakai sisa persen."
+ },
+ {
+  "id": "cpns-x-ti23",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "difficulty": "Standard",
+  "timeTargetSec": 55,
+  "stem": "Sebuah kereta berangkat pukul 08.00 dan tiba pukul 12.00 dengan jarak tempuh 300 km. Kecepatan rata-ratanya adalah...",
+  "options": [
+   "60 km/jam",
+   "70 km/jam",
+   "75 km/jam",
+   "80 km/jam",
+   "90 km/jam"
+  ],
+  "correctIndex": 2,
+  "stepByStep": [
+   "Waktu tempuh = 12.00 - 08.00 = 4 jam.",
+   "Kecepatan = jarak / waktu = 300 / 4 = 75 km/jam.",
+   "Jawaban C."
+  ],
+  "distractorAnalysis": "60 = 300/5; 70, 80, 90 berasal dari waktu atau pembagian keliru (300/3,75 atau 300/3,33).",
+  "keyTakeaway": "Kecepatan rata-rata = jarak / waktu; pastikan satuan jam konsisten."
+ },
+ {
+  "id": "cpns-x-ti24",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "difficulty": "Foundation",
+  "timeTargetSec": 55,
+  "stem": "Sebuah segitiga dibagi 3 bagian dengan rasio 2 : 3 : 5. Bagian terbesar berukuran 25 cm. Keliling segitiga tersebut adalah...",
+  "options": [
+   "45 cm",
+   "50 cm",
+   "55 cm",
+   "60 cm",
+   "65 cm"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Bagian terbesar = 5 bagian = 25 cm -> 1 bagian = 25 / 5 = 5 cm.",
+   "Bagian lain: 2x5 = 10 cm dan 3x5 = 15 cm.",
+   "Keliling = 10 + 15 + 25 = 50 cm -> jawaban B."
+  ],
+  "distractorAnalysis": "45 = 10+15+20; 55 = 10+15+30; 60 = 20+15+25; 65 melebihi total rasio x5.",
+  "keyTakeaway": "Pecah rasio: cari nilai 1 bagian dari bagian terbesar, hitung bagian lain, lalu jumlahkan."
+ },
+ {
+  "id": "cpns-x-ti25",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "difficulty": "Standard",
+  "timeTargetSec": 55,
+  "stem": "Deret figural: segitiga selalu berputar 90 derajat searah jarum jam. Sekarang segitiga menunjuk ke atas. Dua langkah kemudian, segitiga akan menunjuk ke...",
+  "options": [
+   "Kanan",
+   "Bawah",
+   "Kiri",
+   "Atas",
+   "Atas kanan"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Satu langkah: atas -> kanan (90 derajat searah jarum jam).",
+   "Dua langkah: kanan -> bawah.",
+   "Jadi dua langkah kemudian segitiga menunjuk ke bawah -> B."
+  ],
+  "distractorAnalysis": "'Kanan' baru satu langkah; 'kiri' tiga langkah; 'atas' butuh empat langkah; 'atas kanan' bukan hasil rotasi 90 derajat.",
+  "keyTakeaway": "Hitung langkah rotasi secara eksplisit; jangan berhenti di satu putaran."
+ },
+ {
+  "id": "cpns-x-ti26",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "difficulty": "Standard",
+  "timeTargetSec": 55,
+  "stem": "Pola figural: huruf 'L' menghadap ke kanan. Jika setiap langkah mencerminkan gambar secara horizontal, maka setelah satu pencerminan huruf L menghadap ke...",
+  "options": [
+   "Kanan",
+   "Atas",
+   "Kiri",
+   "Bawah",
+   "Dalam"
+  ],
+  "correctIndex": 2,
+  "stepByStep": [
+   "'L' menghadap kanan berarti sisi terbukanya ke kanan.",
+   "Pencerminan horizontal membalik kiri-kanan, sehingga sisi terbuka menjadi ke kiri.",
+   "Jawaban C."
+  ],
+  "distractorAnalysis": "'Atas'/'bawah' adalah hasil pencerminan vertikal; 'kanan' berarti tidak berubah; 'dalam' tidak relevan.",
+  "keyTakeaway": "Pencerminan horizontal membalik orientasi kiri-kanan; cek sisi terbuka."
+ },
+ {
+  "id": "cpns-x-ti27",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "difficulty": "Foundation",
+  "timeTargetSec": 55,
+  "stem": "Pola figural: segitiga pertama memiliki 3 titik, segitiga kedua 4 titik, segitiga ketiga 5 titik. Setiap langkah menambah satu titik. Segitiga keenam memiliki...",
+  "options": [
+   "7 titik",
+   "8 titik",
+   "9 titik",
+   "10 titik",
+   "11 titik"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Pola: suku ke-n = n + 2 titik. Cek: S1=3, S2=4, S3=5.",
+   "S6 = 6 + 2 = 8 titik.",
+   "Jawaban B."
+  ],
+  "distractorAnalysis": "7 = S5; 9, 10, 11 memakai tambahan 2 tiap langkah (pola salah).",
+  "keyTakeaway": "Jika pola menambah konstan (+1), suku ke-n = awal + (n-1); verifikasi dengan beberapa suku."
  }
 ]

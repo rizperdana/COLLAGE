@@ -19,6 +19,17 @@ const SKD_BLOCKS = [
   { subtest: "TIU", seconds: 30 * 60 },
   { subtest: "TKP", seconds: 40 * 60 }
 ];
+// Deterministic per-package shuffle: same package always yields the same order.
+function seededShuffle(arr, seed) {
+  const a = [...arr];
+  let s = (seed * 2654435761) >>> 0;
+  for (let i = a.length - 1; i > 0; i -= 1) {
+    s = (s * 1664525 + 1013904223) >>> 0;
+    const j = s % (i + 1);
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
 
 const session = {
   active: false,
@@ -266,6 +277,13 @@ async function renderLobby(container, ctx) {
           </p>
         </div>
       </div>
+      <div style="margin-top:14px;">
+        <span class="nav-section-label" style="padding:0;">Paket Tryout SKD (1–20)</span>
+        <select id="skd-package-select" style="padding:10px; border-radius:10px; background:var(--bg-surface); border:1px solid var(--border-strong);">
+          ${Array.from({ length: 20 }, (_, i) => `<option value="${i + 1}" ${(store.state.skdPackage || 1) === i + 1 ? "selected" : ""}>Paket ${i + 1}</option>`).join("")}
+        </select>
+        <p style="margin:8px 0 0; font-size:12px; color:var(--text-secondary);">Tiap paket mengacak urutan 110 soal SKD dengan seed berbeda — jawaban tidak bisa dihafal berdasarkan nomor.</p>
+      </div>
       <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:14px;">
         <button class="btn btn-primary" id="start-full-utbk">🎓 Mulai UTBK 7 Subtes (195 menit)</button>
         <button class="btn btn-secondary" id="start-full-skd">🏛️ Mulai SKD CAT BKN (100 menit)</button>
@@ -325,6 +343,9 @@ async function renderLobby(container, ctx) {
   container.querySelector("#skd-cat-select")?.addEventListener("change", (e) => {
     store.setSkdCategory(e.target.value);
   });
+  container.querySelector("#skd-package-select")?.addEventListener("change", (e) => {
+    store.setSkdPackage(e.target.value);
+  });
   container.querySelector("#start-cbt-btn")?.addEventListener("click", () => {
     if (!subPool.length) return;
     const items = [...subPool];
@@ -353,16 +374,19 @@ async function renderLobby(container, ctx) {
     const items = [];
     const blocks = [];
     const order = ["TWK", "TIU", "TKP"];
+    const pkg = Math.min(20, Math.max(1, Number(store.state.skdPackage) || 1));
+    const seed = 1000 + pkg;
     for (const def of SKD_BLOCKS) {
       const matches = all.filter((q) => q.subtest === def.subtest);
       if (!matches.length) continue;
+      const ordered = seededShuffle(matches, seed + SKD_BLOCKS.indexOf(def));
       const start = items.length;
-      items.push(...matches);
-      blocks.push({ subtest: def.subtest, start, end: items.length, seconds: def.seconds, label: `Subtes ${order.indexOf(def.subtest) + 1}/3: ${def.subtest}` });
+      items.push(...ordered);
+      blocks.push({ subtest: def.subtest, start, end: items.length, seconds: def.seconds, label: `Subtes ${order.indexOf(def.subtest) + 1}/3: ${def.subtest} • Paket ${pkg}` });
     }
     if (!items.length) return;
     session.mode = "full";
-    startSession(items, { mode: "full", blocks, label: "Simulasi Penuh SKD CAT BKN" }, container, ctx);
+    startSession(items, { mode: "full", blocks, label: `Simulasi Penuh SKD CAT BKN • Paket ${pkg}` }, container, ctx);
   });
   container.querySelector("#start-review")?.addEventListener("click", () => {
     const items = [...store.state.reviewQuestions];

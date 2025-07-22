@@ -175,9 +175,10 @@ export function renderStudyView(container, ctx) {
         <section style="background:var(--bg-elevated); border:1px solid var(--border-strong); border-radius:16px; padding:18px;">
           <span class="tag tag-violet" style="margin-bottom:8px;">CONTOH SOAL & PEMBAHASAN</span>
           <p style="font-weight:700; margin:0 0 12px;">${lesson.workedExample.problem}</p>
-          <ol style="margin:0 0 12px; padding-left:20px; display:grid; gap:6px; color:var(--text-secondary); font-size:14px;">
-            ${lesson.workedExample.steps.map((s) => `<li>${s}</li>`).join("")}
+          <ol id="worked-steps" style="margin:0 0 12px; padding-left:20px; display:grid; gap:6px; color:var(--text-secondary); font-size:14px;">
+            ${lesson.workedExample.steps.map((s) => `<li class="worked-step" style="opacity:0; transition:opacity 240ms ease;">${s}</li>`).join("")}
           </ol>
+          <button class="btn btn-secondary btn-sm" id="reveal-steps-btn" style="margin-bottom:12px;">▶ Tampilkan langkah (1/${lesson.workedExample.steps.length})</button>
           <div class="callout callout-amber" style="margin-bottom:10px;"><strong>⚠️ Awas Jebakan:</strong> ${lesson.workedExample.trap}</div>
           <div class="callout callout-emerald"><strong>Jawaban Akhir:</strong> <span class="mono" style="font-weight:700;">${lesson.workedExample.answer}</span></div>
         </section>
@@ -250,6 +251,22 @@ export function renderStudyView(container, ctx) {
   container.querySelector("#practice-lesson-btn")?.addEventListener("click", () => {
     presetPracticeFilter(lesson.track, "All");
     ctx.navigate("practice");
+  });
+
+  const revealBtn = container.querySelector("#reveal-steps-btn");
+  const workedSteps = [...container.querySelectorAll(".worked-step")];
+  let revealed = 0;
+  revealBtn?.addEventListener("click", () => {
+    if (revealed < workedSteps.length) {
+      workedSteps[revealed].style.opacity = "1";
+      revealed += 1;
+    }
+    if (revealed >= workedSteps.length) {
+      revealBtn.textContent = "✓ Semua langkah ditampilkan";
+      revealBtn.disabled = true;
+    } else {
+      revealBtn.textContent = `▶ Tampilkan langkah (${revealed + 1}/${workedSteps.length})`;
+    }
   });
 
   const focusClock = container.querySelector("#focus-clock");

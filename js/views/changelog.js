@@ -4,6 +4,7 @@ const RELEASES = [
   {
     v: "2026.12.28",
     items: [
+      "🧠 Contoh soal bisa dibuka langkah demi langkah (tombol <strong>Tampilkan langkah</strong>).",
       "📈 Akurasi per subtes di layar hasil tryout (UTBK/SMA/SMP).",
       "📡 Banner status offline + tombol Pasang Aplikasi (PWA).",
       "📌 Panduan pintasan keyboard lengkap — tekan <strong>?</strong>.",

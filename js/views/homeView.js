@@ -115,10 +115,20 @@ export function renderHomeView(container, ctx) {
         })
         .join("")}
     </div>
+
+    <article class="card card-clickable" data-open-world style="margin-top:14px; display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap;">
+      <div>
+        <span class="flag-badge">🌏 Ujian Dunia</span>
+        <h3 style="font-size:18px; margin:8px 0 4px;">Belajar &amp; Tryout untuk 71 ujian di seluruh dunia</h3>
+        <p style="margin:0; font-size:13px; color:var(--text-secondary);">Dari UTBK-SNBT hingga SAT, A-Level, Gaokao, Suneung — pilih negara dan ujiannya.</p>
+      </div>
+      <span style="color:var(--accent-primary); font-weight:700; white-space:nowrap;">Buka COLLAGE Dunia →</span>
+    </article>
   `;
 
   container.querySelectorAll("[data-jump]").forEach((btn) => btn.addEventListener("click", () => ctx.navigate(btn.dataset.jump)));
   container.querySelectorAll("[data-open-track]").forEach((card) => card.addEventListener("click", () => openTrackModal(card.dataset.openTrack, ctx)));
+  container.querySelector("[data-open-world]")?.addEventListener("click", () => { window.location.href = "v8/"; });
 }
 
 function openTrackModal(trackId, ctx) {

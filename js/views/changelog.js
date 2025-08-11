@@ -1,6 +1,13 @@
 // "Apa yang baru" — update notes shown once per app version, replayable from the sidebar.
-export const APP_VERSION = "2026.12.28";
+export const APP_VERSION = "2026.12.28.1";
 const RELEASES = [
+  {
+    v: "2026.12.28.1",
+    items: [
+      "🌏 Pintu ke <strong>COLLAGE Dunia</strong> — 71 ujian masuk perguruan tinggi lintas negara (SAT, A-Level, Gaokao, Suneung, dll).",
+      "🧭 Navigasi hash kini reaktif: tombol Back/Forward browser dan tautan <strong>#study</strong>, <strong>#practice</strong> langsung berpindah tampilan.",
+    ],
+  },
   {
     v: "2026.12.28",
     items: [

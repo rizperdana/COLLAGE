@@ -53,6 +53,16 @@ const ctx = {
     });
   },
 
+  syncFromHash() {
+    const viewName = window.location.hash.replace("#", "");
+    if (!VIEWS[viewName] || viewName === this.currentView) return;
+    if (this.currentView === "practice") cleanupPracticeTimer();
+    this.currentView = viewName;
+    this.syncNavActive();
+    this.renderCurrentView();
+    window.scrollTo({ top: 0 });
+  },
+
   syncTopbar() {
     const sel = document.getElementById("global-focus-select");
     if (sel) sel.value = store.state.focusTrack;
@@ -196,6 +206,7 @@ async function init() {
   ctx.syncSidebarProgress();
   ctx.syncNavActive();
   ctx.renderCurrentView();
+  window.addEventListener("hashchange", () => ctx.syncFromHash());
 
   maybeShowWelcome(store, modal, document.getElementById("global-modal-body"));
   maybeShowChangelog(store, modal, document.getElementById("global-modal-body"));

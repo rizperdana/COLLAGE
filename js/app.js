@@ -143,6 +143,7 @@ async function init() {
   });
 
   document.documentElement.setAttribute("data-theme", store.state.theme);
+  document.documentElement.setAttribute("data-lite", store.state.liteMode ? "1" : "0");
 
   const focusSelect = document.getElementById("global-focus-select");
   if (focusSelect) {
@@ -156,6 +157,7 @@ async function init() {
 
   document.querySelectorAll("[data-nav]").forEach((btn) => btn.addEventListener("click", () => ctx.navigate(btn.dataset.nav)));
   document.getElementById("theme-toggle-btn")?.addEventListener("click", () => { store.toggleTheme(); ctx.syncTopbar(); });
+  document.getElementById("lite-toggle-btn")?.addEventListener("click", () => { store.toggleLiteMode(); ctx.syncTopbar(); });
 
   const searchInput = document.getElementById("global-search-input");
   searchInput?.addEventListener("input", (e) => { ctx.searchQuery = e.target.value; ctx.renderCurrentView(); });
@@ -172,7 +174,7 @@ async function init() {
         <span class="tag tag-cyan">⌨️ PINTASAN KEYBOARD</span>
         <h3 style="margin:10px 0 14px;">Pintasan cepat</h3>
         <div style="display:grid; gap:8px; font-size:14px;">
-          ${[["/", "Fokus ke kolom pencarian"], ["T", "Ganti tema terang/gelap"], ["1 – 5", "Pilih jawaban saat tryout"], ["N", "Soal berikutnya"], ["Esc", "Tutup dialog"], ["?", "Buka pintasan ini"]].map(([k, d]) => `
+          ${[["/", "Fokus ke kolom pencarian"], ["T", "Ganti tema terang/gelap"], ["L", "Mode ringan — matikan efek"], ["1 – 5", "Pilih jawaban saat tryout"], ["N", "Soal berikutnya"], ["Esc", "Tutup dialog"], ["?", "Buka pintasan ini"]].map(([k, d]) => `
             <div style="display:flex; gap:12px; align-items:center;">
               <kbd style="min-width:58px; text-align:center; padding:3px 8px; border:1px solid var(--border-strong); border-radius:8px; font-weight:700;">${k}</kbd>
               <span style="color:var(--text-secondary);">${d}</span>
@@ -195,6 +197,7 @@ async function init() {
     if (e.key === "/") { e.preventDefault(); searchInput?.focus(); }
     else if (e.key === "?") { openShortcuts(); }
     else if (e.key.toLowerCase() === "t") { store.toggleTheme(); ctx.syncTopbar(); }
+    else if (e.key.toLowerCase() === "l") { store.toggleLiteMode(); ctx.syncTopbar(); }
     else if (ctx.currentView === "reels") { scrollReelsByKey(e.key); }
     else if (ctx.currentView === "practice") { handlePracticeKey(e.key, document.getElementById("view-root"), ctx); }
   });

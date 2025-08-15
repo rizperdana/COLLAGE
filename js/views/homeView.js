@@ -49,6 +49,7 @@ export function renderHomeView(container, ctx) {
         <button class="btn btn-secondary" data-jump="practice">⚡ Mulai Tryout CBT</button>
         <button class="btn btn-secondary" data-jump="study">📘 Materi Mendalam</button>
         <button class="btn btn-ghost" data-jump="rank">🏆 Peringkat (${tier.badge} ${tier.name})</button>
+        <button class="btn btn-secondary" data-drill="1">🔥 Drilling Harian</button>
       </div>
       <div class="hero-stats">
         <div class="stat-chip"><strong>${tier.badge} ${tier.name}</strong><span>${store.state.totalXp} XP • Rank Aktif</span></div>
@@ -127,6 +128,7 @@ export function renderHomeView(container, ctx) {
   `;
 
   container.querySelectorAll("[data-jump]").forEach((btn) => btn.addEventListener("click", () => ctx.navigate(btn.dataset.jump)));
+  container.querySelectorAll("[data-drill]").forEach((btn) => btn.addEventListener("click", () => { ctx.pendingDailyDrill = true; ctx.navigate("practice"); }));
   container.querySelectorAll("[data-open-track]").forEach((card) => card.addEventListener("click", () => openTrackModal(card.dataset.openTrack, ctx)));
   container.querySelector("[data-open-world]")?.addEventListener("click", () => { window.location.href = "v8/"; });
 }

@@ -3,6 +3,7 @@ const STORAGE_KEY = "collage_id_blood_v3";
 const DEFAULT_STATE = {
   theme: "dark",
   focusTrack: "utbk",
+  liteMode: false,
   userName: "Pejuang Ujian",
   skdCategory: 0, // 0=Umum, 1=Cumlaude/Diaspora, 2=Disabilitas/Papua
   skdTarget: 311,
@@ -56,6 +57,12 @@ export const store = {
     this.save();
   },
   toggleTheme() { this.setTheme(this.state.theme === "dark" ? "light" : "dark"); },
+  setLiteMode(on) {
+    this.state.liteMode = !!on;
+    document.documentElement.setAttribute("data-lite", on ? "1" : "0");
+    this.save();
+  },
+  toggleLiteMode() { this.setLiteMode(!this.state.liteMode); },
   setFocusTrack(trackId) { this.state.focusTrack = trackId; this.save(); },
   setSkdCategory(cat) { this.state.skdCategory = Number(cat) || 0; this.save(); },
   setSkdPackage(pkg) { this.state.skdPackage = Math.min(20, Math.max(1, Number(pkg) || 1)); this.save(); },

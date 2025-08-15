@@ -83,8 +83,40 @@ export function presetPracticeFilter(track, subtest) {
   session.filterSubtest = subtest || "All";
 }
 
+// Drilling Harian: 10 mixed questions from the focus track, seeded by date so
+// everyone gets the same set all day.
+export async function startDailyDrill(container, ctx) {
+  const target = store.state.focusTrack;
+  const all = await loadQuestions(target);
+  if (!all.length) return;
+  const today = new Date().toISOString().slice(0, 10);
+  const seed = Number(today.replace(/-/g, "")) + target.length;
+  const order = seededShuffle(all, seed);
+  // Round-robin across subtests so the 10 are mixed, not all from one subtest.
+  const bySub = new Map();
+  order.forEach((q) => {
+    if (!bySub.has(q.subtest)) bySub.set(q.subtest, []);
+    bySub.get(q.subtest).push(q);
+  });
+  const buckets = [...bySub.values()];
+  const picked = [];
+  for (let i = 0; picked.length < Math.min(10, all.length); i += 1) {
+    for (const b of buckets) {
+      if (picked.length >= 10) break;
+      if (b[i]) picked.push(b[i]);
+    }
+  }
+  session.mode = "study";
+  startSession(picked, { mode: "study", blocks: [], label: "Drilling Harian" }, container, ctx);
+}
+
 export function renderPracticeView(container, ctx) {
   if (!session.active) {
+    if (ctx.pendingDailyDrill) {
+      ctx.pendingDailyDrill = false;
+      startDailyDrill(container, ctx);
+      return;
+    }
     renderLobby(container, ctx);
     return;
   }
@@ -261,6 +293,7 @@ async function renderLobby(container, ctx) {
         <button class="btn btn-primary" id="start-cbt-btn" ${subPool.length === 0 ? "disabled" : ""}>
           Mulai Sesi (${subPool.length} Soal) →
         </button>
+        <button class="btn btn-secondary" id="start-daily-drill">🔥 Drilling Harian (10 soal campur)</button>
         <span class="mono" style="font-size:12px; color:var(--text-muted);">
           Estimasi: ~${estMinutes} menit • PG ${typeCounts.single || 0} • Kompleks ${typeCounts.complex || 0} • Isian ${typeCounts.short || 0} • Shortcut: 1–5 jawab, N lanjut
         </span>
@@ -347,6 +380,7 @@ async function renderLobby(container, ctx) {
     store.setSkdPackage(e.target.value);
   });
   container.querySelector("#start-cbt-btn")?.addEventListener("click", () => {
+  container.querySelector("#start-daily-drill")?.addEventListener("click", () => startDailyDrill(container, ctx));
     if (!subPool.length) return;
     const items = [...subPool];
     startSession(items, { mode: session.mode, blocks: [], label: "" }, container, ctx);
@@ -672,7 +706,7 @@ function renderActiveQuestion(container, ctx) {
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
       <div style="display:flex; align-items:center; gap:8px;">
         <button class="btn btn-ghost btn-sm" id="exit-cbt-btn">← Keluar</button>
-        <span class="tag tag-lime">${session.mode === "full" ? "SIMULASI PENUH" : session.mode === "exam" ? "TRYOUT CBT" : "LATIHAN"}</span>
+        <span class="tag tag-lime">${session.mode === "full" ? "SIMULASI PENUH" : session.mode === "exam" ? "TRYOUT CBT" : session.fullLabel === "Drilling Harian" ? "DRILLING HARIAN" : "LATIHAN"}</span>
         ${inFull ? `<span class="tag tag-violet">${ctx.escapeHtml(session.fullLabel)} • ${ctx.escapeHtml(block ? block.label : "")}</span>` : ""}
       </div>
       <span class="mono" style="font-size:13px; color:var(--text-secondary);">Soal ${session.currentIndex + 1} / ${session.items.length}</span>

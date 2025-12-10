@@ -1,6 +1,14 @@
 // "Apa yang baru" — update notes shown once per app version, replayable from the sidebar.
-export const APP_VERSION = "2026.12.28.1";
+export const APP_VERSION = "2026.12.28.2";
 const RELEASES = [
+  {
+    v: "2026.12.28.2",
+    items: [
+      "⚡ <strong>Drilling Harian</strong> — 10 soal acak campuran semua jalur, langsung dari beranda.",
+      "🔋 <strong>Mode Ringan</strong> untuk perangkat hemat: matikan bayangan & animasi. Tekan <strong>L</strong> atau tombol di topbar.",
+      "📘 6 modul CPNS SKD baru: TWK Pancasila & Bela Negara, TIU Deret/Silogisme/Analitis, TKP Pelayanan (total 51 modul).",
+    ],
+  },
   {
     v: "2026.12.28.1",
     items: [

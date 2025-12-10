@@ -3268,5 +3268,467 @@ export const CURRICULUM = [
       "correctIndex": 1,
       "explanation": "Pilihan majemuk kompleks memakai tabel Benar/Salah untuk setiap pernyataan."
     }
+  },
+  {
+    "id": "cpns-twk-pancasila",
+    "track": "cpns",
+    "pillar": "CPNS & Sekolah Kedinasan • TWK",
+    "title": "TWK Pancasila: Sejarah Perumusan, Lambang & Penerapan",
+    "level": "SKD CPNS 2026–2027",
+    "readTime": "5 min",
+    "exams": [
+      "CPNS",
+      "SKD"
+    ],
+    "summary": "Membedakan sila Pancasila serta mengaitkan tiap sila dengan perilaku ASN Modern di soal situasional",
+    "mentalModel": "Jangan hafal sila saja. Soal TWK Pancasila selalu memberi situasi, lalu minta sikap yang sesuai. Petakan kata kunci situasi ke sila: kebersamaan→gotong royong (3), musyawarah→(4), keadilan meritokrasi→(5), ketuhanan toleransi→(1), kemanusiaan empati HAM→(2).",
+    "howToSteps": [
+      {
+        "title": "Kenali tokoh dan tonggak perumusan",
+        "body": "BPUPK (29 Mei–1 Juni 1945) membahas dasar negara: Mr. Soepomo, Moh. Yamin, lalu Soekarno pada 1 Juni 1945. Panitia Sembilan menyusun Piagam Jakarta (22 Juni 1945). Sila pertama diubah menjadi \"Ketuhanan Yang Maha Esa\" pada sidang PPKI 18 Agustus 1945."
+      },
+      {
+        "title": "Petakan simbol ke sila",
+        "body": "Bintang→sila 1, Rantai→sila 2, Pohon Beringin→sila 3, Kepala Banteng→sila 4, Padi dan Kapas→sila 5. Simbol sering muncul di soal \"lambang yang sesuai dengan perilaku...\"."
+      },
+      {
+        "title": "Ubah scenario menjadi sila",
+        "body": "Temukan inti konflik dulu. Contoh: ASN membagi jalan rezeki merata antarkaryawan → sila 5. Toleransi ibadah di lingkungan kerja → sila 1. Musyawarah memilih ketua tim → sila 4."
+      }
+    ],
+    "formulas": [
+      {
+        "name": "Urutan tokoh BPUPK",
+        "expr": "Soepomo → Yamin → Soekarno (1 Juni)",
+        "note": "Kesalahan umum: menyebut Soekarno sebagai pengusul pertama"
+      },
+      {
+        "name": "Piagam Jakarta",
+        "expr": "22 Juni 1945 — Panitia Sembilan",
+        "note": "Pemecah momentum setelah BPUPK"
+      },
+      {
+        "name": "Perubahan sila 1",
+        "expr": "18 Agustus 1945 — PPKI",
+        "note": "Menjadi \"Ketuhanan Yang Maha Esa\" untuk menarik pihak timur"
+      }
+    ],
+    "workedExample": {
+      "problem": "Sebuah kantor dinas menerapkan pembagian tugas berdasarkan kinerja terukur, bukan senioritas. Sila yang paling kuat mencerminkan sikap ini adalah...",
+      "steps": [
+        "Kinerja terukur → penghargaan berdasarkan usul dan hasil, bukan kedekatan.",
+        "Sila 5: \"keadilan sosial bagi seluruh rakyat Indonesia\" menegaskan pemerataan kesempatan.",
+        "Kunci: \"Keadilan sosial\" memuat meritokrasi."
+      ],
+      "trap": "Sila 4 (musyawarah) sering terpilih karena ada rapat, padahal inti skenario adalah pemerataan kesempatan.",
+      "answer": "Sila kelima — keadilan sosial"
+    },
+    "proTips": [
+      "Hafalkan urutan simbol: Bintang–Rantai–Beringin–Banteng–Padi Kapas.",
+      "Jika dua sila tampak cocok, pilih yang lebih spesifik terhadap inti konflik.",
+      "Waspada pertanyaan \"awal dasar negara\" — jawab Pancasila 1 Juni 1945, bukan Piagam Jakarta."
+    ],
+    "quickCheck": {
+      "prompt": "Perilaku yang paling mencerminkan sila kedua Pancasila adalah...",
+      "options": [
+        "Menegakkan musyawarah di rapat warga",
+        "Menghormati warga suku lain dengan tanpa membeda-bedakan haknya",
+        "Mengutamakan senioritas dalam promosi",
+        "Membayar pajak tepat waktu"
+      ],
+      "correctIndex": 1,
+      "explanation": "Sila 2 menekankan kemanusiaan yang adil dan beradab; menghormati tanpa diskriminasi adalah contoh paling langsung."
+    }
+  },
+  {
+    "id": "cpns-tiu-deret",
+    "track": "cpns",
+    "pillar": "CPNS & Sekolah Kedinasan • TIU",
+    "title": "TIU Deret Angka: Pola Bertingkat, Campuran & Cepat",
+    "level": "SKD CPNS 2026–2027",
+    "readTime": "6 min",
+    "exams": [
+      "CPNS",
+      "SKD"
+    ],
+    "summary": "Memecahkan deret angka SKD dengan pola selisih, rasio, kuadrat, dan deret berselang dalam waktu kurang dari 45 detik",
+    "mentalModel": "Cek tiga hal secara berurutan: selisih tetap (aritmetika), rasio tetap (geometri), lalu selisih tingkat dua. Jika pola gagal di semua suku, pecah deret jadi dua deret berselang (ganjil-genap).",
+    "howToSteps": [
+      {
+        "title": "Hitung selisih antarsuku",
+        "body": "Tulis selisih di bawah barisan. Bila selisih konstan → aritmetika (Un = a + (n−1)b). Bila tidak konstan tapi berubah konstan → selisih tingkat dua (barisan kuadrat)."
+      },
+      {
+        "title": "Uji rasio dan pola kuadrat",
+        "body": "Bila rasio antarsuku tetap → geometri (Un = a·r^(n−1)). Kenali kuadrat: 1,4,9,16,25 → n²; 2,8,18,32 → 2n²."
+      },
+      {
+        "title": "Cek deret berselang",
+        "body": "Bila pola tunggal tidak cocok, tandai suku ganjil dan genap secara terpisah. Banyak deret SKD adalah dua pola yang disisipkan bergantian."
+      },
+      {
+        "title": "Batasi waktu",
+        "body": "Satu soal deret idealnya ≤40 detik. Jika pola belum ketemu setelah dua uji, tandai dan lanjut."
+      }
+    ],
+    "formulas": [
+      {
+        "name": "Aritmetika",
+        "expr": "Un = a + (n−1)b",
+        "note": "b = selisih tetap"
+      },
+      {
+        "name": "Geometri",
+        "expr": "Un = a·r^(n−1)",
+        "note": "r = rasio tetap"
+      },
+      {
+        "name": "Kuadrat",
+        "expr": "Un = an² + bn + c",
+        "note": "Deteksi lewat selisih tingkat dua konstan"
+      },
+      {
+        "name": "Selisih tingkat dua",
+        "expr": "Δ² konstan → deret kuadrat",
+        "note": "Hitung d1, d2 dari barisan lalu bedakan"
+      }
+    ],
+    "workedExample": {
+      "problem": "2, 5, 11, 23, ... Suku berikutnya?",
+      "steps": [
+        "Selisih: 5−2=3, 11−5=6, 23−11=12.",
+        "Selisih dengan rasio tetap 2 → pola geometri pada selisih.",
+        "Selisih berikutnya: 12×2=24 → 23+24=47."
+      ],
+      "trap": "Berhenti di \"selisih naik\" lalu tebak 35 tanpa memeriksa rasio selisih.",
+      "answer": "47"
+    },
+    "proTips": [
+      "Selalu tulis selisih — kebanyakan deret SKD selesai di satu langkah ini.",
+      "Angka besar tanpa pola linear → curigai kuadrat atau pangkat dua.",
+      "Deret berselang sering punya suku negatif di posisi ganjil/genap."
+    ],
+    "quickCheck": {
+      "prompt": "1, 3, 6, 10, 15, ... Suku berikutnya?",
+      "options": [
+        "18",
+        "20",
+        "21",
+        "25"
+      ],
+      "correctIndex": 2,
+      "explanation": "Selisih bertambah 1 tiap langkah (2,3,4,5) → selisih berikut 6 → 15+6=21."
+    }
+  },
+  {
+    "id": "cpns-tiu-silogisme",
+    "track": "cpns",
+    "pillar": "CPNS & Sekolah Kedinasan • TIU",
+    "title": "TIU Penalaran Logis: Silogisme, Ingkaran & Implikasi",
+    "level": "SKD CPNS 2026–2027",
+    "readTime": "5 min",
+    "exams": [
+      "CPNS",
+      "SKD"
+    ],
+    "summary": "Menyimpulkan sah atau tidaknya silogisme dan menentukan ingkaran pernyataan majemuk tanpa tertipu",
+    "mentalModel": "Semua silogisme valid punya bentuk baku. Ubah kalimat ke bentuk \"Semua A adalah B\" atau \"A → B\" dulu, baru cocokkan polanya. Ingkaran implikasi \"p → q\" adalah \"p dan ¬q\", bukan \"¬p → ¬q\".",
+    "howToSteps": [
+      {
+        "title": "Normalkan ke bentuk baku",
+        "body": "Ubah kalimat menjadi kuantor: Semua/Tidak ada/Sebagian X adalah Y. Lalu samakan urutan suku: Premis mayor (M–P), premis minor (S–M), simpulan (S–P)."
+      },
+      {
+        "title": "Kenali modus yang sah",
+        "body": "Modus ponens: p→q, p ⊢ q. Modus tollens: p→q, ¬q ⊢ ¬p. Silogisme hipotetis: p→q, q→r ⊢ p→r. Selain itu, curigai kekeliruan."
+      },
+      {
+        "title": "Ingkaran pernyataan majemuk",
+        "body": "¬(p ∧ q) = ¬p ∨ ¬q. ¬(p ∨ q) = ¬p ∧ ¬q. ¬(p → q) = p ∧ ¬q. ¬(∀x P(x)) = ∃x ¬P(x)."
+      },
+      {
+        "title": "Abaikan isi, fokus bentuk",
+        "body": "Soal SKD sering memakai kalimat \"aneh\" untuk mengalihkan. Ganti tiap pernyataan jadi huruf p, q, r, lalu uji bentuknya."
+      }
+    ],
+    "formulas": [
+      {
+        "name": "Kontraposisi",
+        "expr": "p → q ≡ ¬q → ¬p",
+        "note": "Konvers (q→p) dan invers (¬p→¬q) tidak setara"
+      },
+      {
+        "name": "Ingkaran implikasi",
+        "expr": "¬(p → q) ≡ p ∧ ¬q",
+        "note": "Kesalahan umum: ¬p → ¬q"
+      },
+      {
+        "name": "De Morgan",
+        "expr": "¬(p ∧ q) ≡ ¬p ∨ ¬q",
+        "note": "Balik operator sekaligus"
+      },
+      {
+        "name": "Negasi kuantor",
+        "expr": "¬(∀x P) ≡ ∃x ¬P",
+        "note": "Dan sebaliknya"
+      }
+    ],
+    "workedExample": {
+      "problem": "Jika ASN disiplin, pelayanan cepat. Pelayanan lambat. Simpulan?",
+      "steps": [
+        "p: ASN disiplin; q: pelayanan cepat.",
+        "Premis 1: p→q. Premis 2: ¬q.",
+        "Modus tollens → ¬p: ASN tidak disiplin."
+      ],
+      "trap": "Memilih \"ASN tidak disiplin, maka pelayanan lambat\" — arah salah (invers, tidak sah).",
+      "answer": "ASN tidak disiplin"
+    },
+    "proTips": [
+      "Premis \"tidak ada\" (E) dan \"sebagian\" (I) punya aturan khusus: dua premis negatif tidak menghasilkan simpulan sah.",
+      "Ubah semua implikasi ke ¬q → ¬p untuk cek cepat kesetaraan.",
+      "Fokus ke bentuk logika — isi kalimat hampir selalu jebakan."
+    ],
+    "quickCheck": {
+      "prompt": "Ingkaran dari \"Jika hujan, jalan basah\" adalah...",
+      "options": [
+        "Jika tidak hujan, jalan tidak basah",
+        "Hujan dan jalan tidak basah",
+        "Jika jalan basah, hujan",
+        "Tidak hujan atau jalan basah"
+      ],
+      "correctIndex": 1,
+      "explanation": "¬(p→q) ≡ p ∧ ¬q, yaitu hujan dan jalan tidak basah."
+    }
+  },
+  {
+    "id": "cpns-tkp-pelayanan",
+    "track": "cpns",
+    "pillar": "CPNS & Sekolah Kedinasan • TKP",
+    "title": "TKP Pelayanan Publik: Pola Poin 5 dan Kata Kunci",
+    "level": "SKD CPNS 2026–2027",
+    "readTime": "5 min",
+    "exams": [
+      "CPNS",
+      "SKD"
+    ],
+    "summary": "Mengenali pilihan bernilai 5 pada aspek Pelayanan Publik berdasarkan prinsip RAMAH, CEPAT, SOLUTIF, TAAT SOP, TANGGUNG JAWAB",
+    "mentalModel": "TKP tidak punya jawaban salah. Semua opsi bernilai 1–5, dan nilai 5 selalu memuat: proaktif, solutif, taat aturan, tanpa mengorbankan etika. Pilihan \"cepat\" tanpa SOP justru bernilai 3–4.",
+    "howToSteps": [
+      {
+        "title": "Kenali kategori aspek",
+        "body": "TKP SKD memiliki beberapa aspek yang diuji (mis. kejujuran, kerja sama, pelayanan publik, adaptasi, orisinalitas, inisiatif). Setiap aspek punya \"resep\" poin 5 sendiri."
+      },
+      {
+        "title": "Cari opsi yang proaktif + solutif",
+        "body": "Pilihan bernilai 5 biasanya menawarkan solusi nyata, melibatkan pihak relevan, dan tidak menunggu perintah. Pilihan pasif (\"menunggu atasan\") biasanya 2–3."
+      },
+      {
+        "title": "Hindari pilihan ekstrem atau melanggar",
+        "body": "Melanggar SOP, menyalahkan orang lain, atau kerja sendiri tanpa koordinasi turun nilainya. Jangan pilih \"tidak ikut campur\" untuk aspek pelayanan."
+      },
+      {
+        "title": "Teknik urutkan 5→1",
+        "body": "Nilai tiap opsi di kepala, lalu pilih yang paling lengkap unsurnya. Jika dua opsi bernilai 5, kerjakan soal berikutnya — jarang muncul dua bintang."
+      }
+    ],
+    "formulas": [
+      {
+        "name": "SAMKOTATAN",
+        "expr": "Sikap + Alur + Mandiri + Kerja sama + Tanggung jawab",
+        "note": "Mnemonik bantu cek kelengkapan opsi poin 5"
+      },
+      {
+        "name": "Prinsip pelayanan",
+        "expr": "Ramah • Cepat • Solutif • Taat SOP",
+        "note": "Kata kunci yang harus ada di opsi terbaik"
+      },
+      {
+        "name": "Sinyal nilai rendah",
+        "expr": "Menunggu • Menyalahkan • Pasif • Melanggar aturan",
+        "note": "Biasanya 1–3"
+      }
+    ],
+    "workedExample": {
+      "problem": "Warga mengeluh antrean lama di loket; sistem tiket rusak sementara. Sikap terbaik?",
+      "steps": [
+        "Masalah: antrean lama + sistem tiket rusak.",
+        "Opsi poin 5: proaktif, solutif, tetap tertib SOP.",
+        "Pilih: mengumumkan urutan manual sambil berkoordinasi memulihkan tiket — warga tetap terlayani."
+      ],
+      "trap": "\"Menyuruh warga sabar menunggu perbaikan\" — pasif, hanya nilai 2–3.",
+      "answer": "Organisasikan antrean manual dan koordinasikan perbaikan sistem"
+    },
+    "proTips": [
+      "Aspek TKP bersifat mandiri; jangan tertipu skenario satu soal untuk dua aspek.",
+      "Opsi yang menyelesaikan masalah sekaligus mematuhi prosedur hampir selalu 5.",
+      "Jangan habiskan >50 detik per soal TKP; total 45 soal / 100 menit untuk 3 aspek gabungan."
+    ],
+    "quickCheck": {
+      "prompt": "Rekan kerja baru kesulitan memakai aplikasi pelaporan. Tindakan bernilai 5?",
+      "options": [
+        "Mengambil alih tugasnya setiap kali agar cepat",
+        "Membiarkannya belajar sendiri",
+        "Membantu bertahap dengan panduan ringkas hingga mandiri",
+        "Melaporkan kepada atasan agar ditugaskan di tempat lain"
+      ],
+      "correctIndex": 2,
+      "explanation": "Proaktif, solutif, dan memberdayakan — sesuai prinsip pelayanan dan kerja sama."
+    }
+  },
+  {
+    "id": "cpns-twk-bela-negara",
+    "track": "cpns",
+    "pillar": "CPNS • TWK Sejarah & Pilar Negara",
+    "title": "TWK Bela Negara & Integritas: NIlai Dasar ASN BerAKHLAK",
+    "level": "SKD CPNS 2026–2027",
+    "readTime": "5 min",
+    "exams": [
+      "CPNS",
+      "SKD"
+    ],
+    "summary": "Menghubungkan nilai Bela Negara dan core values ASN BerAKHLAK dengan skenario perilaku nyata",
+    "mentalModel": "Bela Negara tidak selalu soal perang. Nilai SKD: cinta tanah air, kesadaran berbangsa-bernegara, setia pada Pancasila, rela berkorban, kemampuan awal bela negara. Untuk soal sikap, cari perilaku yang konkret, konsisten, dan tidak merugikan publik.",
+    "howToSteps": [
+      {
+        "title": "Hafalkan lima nilai dasar Bela Negara",
+        "body": "Cinta tanah air; kesadaran berbangsa dan bernegara; setia pada Pancasila sebagai ideologi; rela berkorban untuk bangsa dan negara; kemampuan awal belanegara (disiplin, fisik, mental)."
+      },
+      {
+        "title": "Kaitkan dengan BerAKHLAK",
+        "body": "Berorientasi Pelayanan, Akuntabel, Kompeten, Harmonis, Loyal, Adaptif, Kolaboratif. Soal integritas biasanya menanyakan sikap jujur dan akuntabel."
+      },
+      {
+        "title": "Terjemahkan ke perilaku sehari-hari",
+        "body": "Contoh: memakai produk dalam negeri → cinta tanah air. Menolak suap → integritas/loyal. Menyelesaikan tugas tepat waktu → akuntabel/kompeten."
+      },
+      {
+        "title": "Waspadai jawaban normatif kosong",
+        "body": "Opsi seperti \"mencintai tanah air sepenuh hati\" tanpa tindakan biasanya bernilai rendah. Pilih yang konkret."
+      }
+    ],
+    "formulas": [
+      {
+        "name": "Nilai Bela Negara",
+        "expr": "5 nilai dasar",
+        "note": "Cinta tanah air • Kesadaran • Setia Pancasila • Rela berkorban • Kemampuan awal"
+      },
+      {
+        "name": "BerAKHLAK",
+        "expr": "7 core values ASN",
+        "note": "Berorientasi Pelayanan, Akuntabel, Kompeten, Harmonis, Loyal, Adaptif, Kolaboratif"
+      },
+      {
+        "name": "Poin 5 integritas",
+        "expr": "Jujur + Konsisten + Bertanggung jawab",
+        "note": "Tanpa pamrih atau kepentingan pribadi"
+      }
+    ],
+    "workedExample": {
+      "problem": "Seorang ASN diminta atasan mempercepat surat izin tanpa memeriksa kelengkapan berkas. Sikap terbaik?",
+      "steps": [
+        "Ada dua nilai: loyal kepada atasan dan akuntabel/taat prosedur.",
+        "Opsi terbaik tetap memeriksa kelengkapan, namun menjelaskan alasannya kepada atasan.",
+        "Menyerah pada permintaan = tidak akuntabel; menolak mentah = kurang loyal."
+      ],
+      "trap": "\"Langsung memproses karena atasan meminta\" — melanggar SOP dan akuntabilitas.",
+      "answer": "Memeriksa kelengkapan lalu melapor singkat kepada atasan"
+    },
+    "proTips": [
+      "Bela negara paling sering diuji lewat sikap sehari-hari, bukan perang.",
+      "Hafalkan 7 nilai BerAKHLAK; soal \"nilai yang mencerminkan...\" kerap menguji ini.",
+      "Opsi yang menggabungkan prosedur + komunikasi biasanya terbaik."
+    ],
+    "quickCheck": {
+      "prompt": "Core values ASN \"Akuntabel\" paling tepat diwujudkan dengan...",
+      "options": [
+        "Bekerja cepat tanpa laporan",
+        "Menyelesaikan tugas sesuai prosedur dan dapat dipertanggungjawabkan",
+        "Selalu setuju dengan atasan",
+        "Bekerja tanpa koordinasi tim"
+      ],
+      "correctIndex": 1,
+      "explanation": "Akuntabel = dapat dipertanggungjawabkan; prosedur + pertanggungjawaban adalah intinya."
+    }
+  },
+  {
+    "id": "cpns-tiu-penalaran",
+    "track": "cpns",
+    "pillar": "CPNS & Sekolah Kedinasan • TIU",
+    "title": "TIU Penalaran Analitis: Urutan, Perbandingan & Jadwal",
+    "level": "SKD CPNS 2026–2027",
+    "readTime": "6 min",
+    "exams": [
+      "CPNS",
+      "SKD"
+    ],
+    "summary": "Menyelesaikan soal penalaran analitis (urutan posisi, jadwal, perbandingan) dengan penyusunan tabel dan eliminasi cepat",
+    "mentalModel": "Jangan coba menebak urutan di kepala. Tulis posisi 1..n sebagai slot kosong, lalu tempel syarat satu per satu. Simbol \"<\" untuk urutan, \"≠\" untuk larangan. Jawaban valid = satu-satunya yang memenuhi semua syarat.",
+    "howToSteps": [
+      {
+        "title": "Gambar struktur soal",
+        "body": "Tentukan jumlah objek/posisi (mis. 5 orang duduk berjajar). Buat slot 1–5. Tandai posisi yang langsung pasti dari syarat."
+      },
+      {
+        "title": "Terjemahkan setiap syarat",
+        "body": "\"A di sebelah B\" → posisi berurutan. \"C tidak di ujung\" → posisi 2..4. \"D lebih awal dari E\" → D<E. Tulis di samping tabel."
+      },
+      {
+        "title": "Tempelkan syarat paling ketat dulu",
+        "body": "Mulai dari syarat yang paling membatasi (mis. \"X tepat di tengah\"). Lalu sisa opsi berkurang drastis."
+      },
+      {
+        "title": "Uji pilihan jawaban",
+        "body": "Bila perlu, cek tiap opsi jawaban satu per satu terhadap syarat. Opsi yang melanggar satu syarat langsung coret."
+      }
+    ],
+    "formulas": [
+      {
+        "name": "Slot posisi",
+        "expr": "1..n",
+        "note": "Selalu gambar tabel posisi, jangan tebak"
+      },
+      {
+        "name": "Relasi urutan",
+        "expr": "A < B",
+        "note": "A lebih awal/di kiri B"
+      },
+      {
+        "name": "Larangan",
+        "expr": "X ≠ ujung",
+        "note": "Batasi domain posisi"
+      },
+      {
+        "name": "Eliminasi opsi",
+        "expr": "Coret opsi yang melanggar ≥1 syarat",
+        "note": "Cek cepat per opsi jika bingung"
+      }
+    ],
+    "workedExample": {
+      "problem": "Lima orang (A,B,C,D,E) duduk berjajar. B di tengah. A di sebelah B. C di ujung kiri. D tidak di ujung kanan. Siapa yang mungkin di ujung kanan?",
+      "steps": [
+        "Slot: 1 2 3 4 5. C di 1; B di 3; A di sebelah B → posisi 2 atau 4.",
+        "Sisa E dan D. D tidak di posisi 5.",
+        "Jika A di 2 → posisi 4,5 = D,E atau E,D; D tidak 5 → D=4, E=5. Jika A di 4 → posisi 2,5 = D,E; D bisa 2 atau 5.",
+        "Ujung kanan bisa E (dari kasus 1) atau D (kasus 2)."
+      ],
+      "trap": "Melupakan urutan kasus saat A di posisi 2 vs 4 — jawaban menjadi ragu.",
+      "answer": "Bisa E atau D, tergantung penempatan A"
+    },
+    "proTips": [
+      "Selalu gambar slot. Tanpa gambar, Anda akan salah tempel syarat.",
+      "Satu syarat sering langsung mengunci satu posisi — cari itu dulu.",
+      "Jika jawaban berupa \"yang mungkin\", cek semua opsi terhadap syarat; pilih yang tidak melanggar."
+    ],
+    "quickCheck": {
+      "prompt": "P, Q, R, S duduk berjajar. R di posisi 2. P tidak bersebelahan dengan S. S di ujung kanan. Siapa yang pasti di posisi 1 dan 3?",
+      "options": [
+        "P di 1, Q di 3",
+        "Q di 1, P di 3",
+        "S di 1, P di 3",
+        "Tidak dapat ditentukan"
+      ],
+      "correctIndex": 0,
+      "explanation": "Slot: 1, 2=R, 3, 4=S. Sisa posisi 1 dan 3 untuk P dan Q. P tidak bersebelahan S → P tidak di 3, jadi P=1 dan Q=3."
+    }
   }
 ];

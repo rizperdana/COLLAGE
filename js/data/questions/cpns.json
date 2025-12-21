@@ -2858,5 +2858,5345 @@
   ],
   "distractorAnalysis": "7 = S5; 9, 10, 11 memakai tambahan 2 tiap langkah (pola salah).",
   "keyTakeaway": "Jika pola menambah konstan (+1), suku ke-n = awal + (n-1); verifikasi dengan beberapa suku."
+ },
+ {
+  "id": "gen-cpns-1",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Numerik",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Deret: 4, 7, 10, 13, ...",
+  "options": [
+   "15",
+   "16",
+   "19",
+   "17",
+   "22"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Selisih tetap 3.",
+   "Suku berikut = 13 + 3 = 16."
+  ],
+  "distractorAnalysis": "Bukan selisih tetap? Periksa rasio.",
+  "keyTakeaway": "Cek selisih dulu; konstan = aritmetika."
+ },
+ {
+  "id": "gen-cpns-2",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Numerik",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Deret: 4, 10, 16, 22, ...",
+  "options": [
+   "27",
+   "28",
+   "34",
+   "29",
+   "40"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Selisih tetap 6.",
+   "Suku berikut = 22 + 6 = 28."
+  ],
+  "distractorAnalysis": "Bukan selisih tetap? Periksa rasio.",
+  "keyTakeaway": "Cek selisih dulu; konstan = aritmetika."
+ },
+ {
+  "id": "gen-cpns-3",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Numerik",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Deret: 7, 12, 17, 22, ...",
+  "options": [
+   "26",
+   "27",
+   "32",
+   "28",
+   "37"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Selisih tetap 5.",
+   "Suku berikut = 22 + 5 = 27."
+  ],
+  "distractorAnalysis": "Bukan selisih tetap? Periksa rasio.",
+  "keyTakeaway": "Cek selisih dulu; konstan = aritmetika."
+ },
+ {
+  "id": "gen-cpns-4",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Numerik",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Deret: 5, 12, 19, 26, ...",
+  "options": [
+   "32",
+   "33",
+   "40",
+   "34",
+   "47"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Selisih tetap 7.",
+   "Suku berikut = 26 + 7 = 33."
+  ],
+  "distractorAnalysis": "Bukan selisih tetap? Periksa rasio.",
+  "keyTakeaway": "Cek selisih dulu; konstan = aritmetika."
+ },
+ {
+  "id": "gen-cpns-5",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Numerik",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Deret: 7, 14, 21, 28, ...",
+  "options": [
+   "34",
+   "35",
+   "42",
+   "36",
+   "49"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Selisih tetap 7.",
+   "Suku berikut = 28 + 7 = 35."
+  ],
+  "distractorAnalysis": "Bukan selisih tetap? Periksa rasio.",
+  "keyTakeaway": "Cek selisih dulu; konstan = aritmetika."
+ },
+ {
+  "id": "gen-cpns-6",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Numerik",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Deret: 2, 8, 14, 20, ...",
+  "options": [
+   "25",
+   "26",
+   "32",
+   "27",
+   "38"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Selisih tetap 6.",
+   "Suku berikut = 20 + 6 = 26."
+  ],
+  "distractorAnalysis": "Bukan selisih tetap? Periksa rasio.",
+  "keyTakeaway": "Cek selisih dulu; konstan = aritmetika."
+ },
+ {
+  "id": "gen-cpns-7",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Numerik",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Deret: 6, 10, 14, 18, ...",
+  "options": [
+   "21",
+   "22",
+   "26",
+   "23",
+   "30"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Selisih tetap 4.",
+   "Suku berikut = 18 + 4 = 22."
+  ],
+  "distractorAnalysis": "Bukan selisih tetap? Periksa rasio.",
+  "keyTakeaway": "Cek selisih dulu; konstan = aritmetika."
+ },
+ {
+  "id": "gen-cpns-8",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Numerik",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Deret: 4, 8, 12, 16, ...",
+  "options": [
+   "19",
+   "20",
+   "24",
+   "21",
+   "28"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Selisih tetap 4.",
+   "Suku berikut = 16 + 4 = 20."
+  ],
+  "distractorAnalysis": "Bukan selisih tetap? Periksa rasio.",
+  "keyTakeaway": "Cek selisih dulu; konstan = aritmetika."
+ },
+ {
+  "id": "gen-cpns-9",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Numerik",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Deret: 2, 6, 10, 14, ...",
+  "options": [
+   "17",
+   "18",
+   "22",
+   "19",
+   "26"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Selisih tetap 4.",
+   "Suku berikut = 14 + 4 = 18."
+  ],
+  "distractorAnalysis": "Bukan selisih tetap? Periksa rasio.",
+  "keyTakeaway": "Cek selisih dulu; konstan = aritmetika."
+ },
+ {
+  "id": "gen-cpns-10",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Numerik",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Deret: 3, 8, 13, 18, ...",
+  "options": [
+   "22",
+   "23",
+   "28",
+   "24",
+   "33"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Selisih tetap 5.",
+   "Suku berikut = 18 + 5 = 23."
+  ],
+  "distractorAnalysis": "Bukan selisih tetap? Periksa rasio.",
+  "keyTakeaway": "Cek selisih dulu; konstan = aritmetika."
+ },
+ {
+  "id": "gen-cpns-11",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Numerik",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Deret: 5, 11, 17, 23, ...",
+  "options": [
+   "28",
+   "29",
+   "35",
+   "30",
+   "41"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Selisih tetap 6.",
+   "Suku berikut = 23 + 6 = 29."
+  ],
+  "distractorAnalysis": "Bukan selisih tetap? Periksa rasio.",
+  "keyTakeaway": "Cek selisih dulu; konstan = aritmetika."
+ },
+ {
+  "id": "gen-cpns-12",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Numerik",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Deret: 3, 10, 17, 24, ...",
+  "options": [
+   "30",
+   "31",
+   "38",
+   "32",
+   "45"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Selisih tetap 7.",
+   "Suku berikut = 24 + 7 = 31."
+  ],
+  "distractorAnalysis": "Bukan selisih tetap? Periksa rasio.",
+  "keyTakeaway": "Cek selisih dulu; konstan = aritmetika."
+ },
+ {
+  "id": "gen-cpns-13",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Numerik",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Deret: 5, 9, 13, 17, ...",
+  "options": [
+   "20",
+   "21",
+   "25",
+   "22",
+   "29"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Selisih tetap 4.",
+   "Suku berikut = 17 + 4 = 21."
+  ],
+  "distractorAnalysis": "Bukan selisih tetap? Periksa rasio.",
+  "keyTakeaway": "Cek selisih dulu; konstan = aritmetika."
+ },
+ {
+  "id": "gen-cpns-14",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Numerik",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Deret: 3, 9, 15, 21, ...",
+  "options": [
+   "26",
+   "27",
+   "33",
+   "28",
+   "39"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Selisih tetap 6.",
+   "Suku berikut = 21 + 6 = 27."
+  ],
+  "distractorAnalysis": "Bukan selisih tetap? Periksa rasio.",
+  "keyTakeaway": "Cek selisih dulu; konstan = aritmetika."
+ },
+ {
+  "id": "gen-cpns-15",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Numerik",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Deret: 2, 9, 16, 23, ...",
+  "options": [
+   "29",
+   "30",
+   "37",
+   "31",
+   "44"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Selisih tetap 7.",
+   "Suku berikut = 23 + 7 = 30."
+  ],
+  "distractorAnalysis": "Bukan selisih tetap? Periksa rasio.",
+  "keyTakeaway": "Cek selisih dulu; konstan = aritmetika."
+ },
+ {
+  "id": "gen-cpns-16",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Numerik",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Deret: 5, 7, 9, 11, ...",
+  "options": [
+   "12",
+   "13",
+   "15",
+   "14",
+   "17"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Selisih tetap 2.",
+   "Suku berikut = 11 + 2 = 13."
+  ],
+  "distractorAnalysis": "Bukan selisih tetap? Periksa rasio.",
+  "keyTakeaway": "Cek selisih dulu; konstan = aritmetika."
+ },
+ {
+  "id": "gen-cpns-17",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Numerik",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Deret: 8, 11, 14, 17, ...",
+  "options": [
+   "19",
+   "20",
+   "23",
+   "21",
+   "26"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Selisih tetap 3.",
+   "Suku berikut = 17 + 3 = 20."
+  ],
+  "distractorAnalysis": "Bukan selisih tetap? Periksa rasio.",
+  "keyTakeaway": "Cek selisih dulu; konstan = aritmetika."
+ },
+ {
+  "id": "gen-cpns-18",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Numerik",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Deret: 8, 12, 16, 20, ...",
+  "options": [
+   "23",
+   "24",
+   "28",
+   "25",
+   "32"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Selisih tetap 4.",
+   "Suku berikut = 20 + 4 = 24."
+  ],
+  "distractorAnalysis": "Bukan selisih tetap? Periksa rasio.",
+  "keyTakeaway": "Cek selisih dulu; konstan = aritmetika."
+ },
+ {
+  "id": "gen-cpns-19",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Numerik",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Deret: 4, 6, 8, 10, ...",
+  "options": [
+   "11",
+   "12",
+   "14",
+   "13",
+   "16"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Selisih tetap 2.",
+   "Suku berikut = 10 + 2 = 12."
+  ],
+  "distractorAnalysis": "Bukan selisih tetap? Periksa rasio.",
+  "keyTakeaway": "Cek selisih dulu; konstan = aritmetika."
+ },
+ {
+  "id": "gen-cpns-20",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Numerik",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Deret: 6, 13, 20, 27, ...",
+  "options": [
+   "33",
+   "34",
+   "41",
+   "35",
+   "48"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Selisih tetap 7.",
+   "Suku berikut = 27 + 7 = 34."
+  ],
+  "distractorAnalysis": "Bukan selisih tetap? Periksa rasio.",
+  "keyTakeaway": "Cek selisih dulu; konstan = aritmetika."
+ },
+ {
+  "id": "gen-cpns-21",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Numerik",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Deret: 5, 12, 19, 26, ...",
+  "options": [
+   "32",
+   "33",
+   "40",
+   "34",
+   "47"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Selisih tetap 7.",
+   "Suku berikut = 26 + 7 = 33."
+  ],
+  "distractorAnalysis": "Bukan selisih tetap? Periksa rasio.",
+  "keyTakeaway": "Cek selisih dulu; konstan = aritmetika."
+ },
+ {
+  "id": "gen-cpns-22",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Numerik",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Deret: 4, 10, 16, 22, ...",
+  "options": [
+   "27",
+   "28",
+   "34",
+   "29",
+   "40"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Selisih tetap 6.",
+   "Suku berikut = 22 + 6 = 28."
+  ],
+  "distractorAnalysis": "Bukan selisih tetap? Periksa rasio.",
+  "keyTakeaway": "Cek selisih dulu; konstan = aritmetika."
+ },
+ {
+  "id": "gen-cpns-23",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Numerik",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Deret: 3, 6, 9, 12, ...",
+  "options": [
+   "14",
+   "15",
+   "18",
+   "16",
+   "21"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Selisih tetap 3.",
+   "Suku berikut = 12 + 3 = 15."
+  ],
+  "distractorAnalysis": "Bukan selisih tetap? Periksa rasio.",
+  "keyTakeaway": "Cek selisih dulu; konstan = aritmetika."
+ },
+ {
+  "id": "gen-cpns-24",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Numerik",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Deret: 9, 15, 21, 27, ...",
+  "options": [
+   "32",
+   "33",
+   "39",
+   "34",
+   "45"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Selisih tetap 6.",
+   "Suku berikut = 27 + 6 = 33."
+  ],
+  "distractorAnalysis": "Bukan selisih tetap? Periksa rasio.",
+  "keyTakeaway": "Cek selisih dulu; konstan = aritmetika."
+ },
+ {
+  "id": "gen-cpns-25",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Numerik",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Deret: 5, 11, 17, 23, ...",
+  "options": [
+   "28",
+   "29",
+   "35",
+   "30",
+   "41"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Selisih tetap 6.",
+   "Suku berikut = 23 + 6 = 29."
+  ],
+  "distractorAnalysis": "Bukan selisih tetap? Periksa rasio.",
+  "keyTakeaway": "Cek selisih dulu; konstan = aritmetika."
+ },
+ {
+  "id": "gen-cpns-26",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Numerik",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Deret: 8, 11, 14, 17, ...",
+  "options": [
+   "19",
+   "20",
+   "23",
+   "21",
+   "26"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Selisih tetap 3.",
+   "Suku berikut = 17 + 3 = 20."
+  ],
+  "distractorAnalysis": "Bukan selisih tetap? Periksa rasio.",
+  "keyTakeaway": "Cek selisih dulu; konstan = aritmetika."
+ },
+ {
+  "id": "gen-cpns-27",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Numerik",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Deret: 3, 5, 7, 9, ...",
+  "options": [
+   "10",
+   "11",
+   "13",
+   "12",
+   "15"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Selisih tetap 2.",
+   "Suku berikut = 9 + 2 = 11."
+  ],
+  "distractorAnalysis": "Bukan selisih tetap? Periksa rasio.",
+  "keyTakeaway": "Cek selisih dulu; konstan = aritmetika."
+ },
+ {
+  "id": "gen-cpns-28",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Numerik",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Deret: 2, 7, 12, 17, ...",
+  "options": [
+   "21",
+   "22",
+   "27",
+   "23",
+   "32"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Selisih tetap 5.",
+   "Suku berikut = 17 + 5 = 22."
+  ],
+  "distractorAnalysis": "Bukan selisih tetap? Periksa rasio.",
+  "keyTakeaway": "Cek selisih dulu; konstan = aritmetika."
+ },
+ {
+  "id": "gen-cpns-29",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Numerik",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Deret: 2, 9, 16, 23, ...",
+  "options": [
+   "29",
+   "30",
+   "37",
+   "31",
+   "44"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Selisih tetap 7.",
+   "Suku berikut = 23 + 7 = 30."
+  ],
+  "distractorAnalysis": "Bukan selisih tetap? Periksa rasio.",
+  "keyTakeaway": "Cek selisih dulu; konstan = aritmetika."
+ },
+ {
+  "id": "gen-cpns-30",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Numerik",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Deret: 3, 8, 13, 18, ...",
+  "options": [
+   "22",
+   "23",
+   "28",
+   "24",
+   "33"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Selisih tetap 5.",
+   "Suku berikut = 18 + 5 = 23."
+  ],
+  "distractorAnalysis": "Bukan selisih tetap? Periksa rasio.",
+  "keyTakeaway": "Cek selisih dulu; konstan = aritmetika."
+ },
+ {
+  "id": "gen-cpns-31",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Numerik",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Deret: 9, 13, 17, 21, ...",
+  "options": [
+   "24",
+   "25",
+   "29",
+   "26",
+   "33"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Selisih tetap 4.",
+   "Suku berikut = 21 + 4 = 25."
+  ],
+  "distractorAnalysis": "Bukan selisih tetap? Periksa rasio.",
+  "keyTakeaway": "Cek selisih dulu; konstan = aritmetika."
+ },
+ {
+  "id": "gen-cpns-32",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Numerik",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Deret: 7, 11, 15, 19, ...",
+  "options": [
+   "22",
+   "23",
+   "27",
+   "24",
+   "31"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Selisih tetap 4.",
+   "Suku berikut = 19 + 4 = 23."
+  ],
+  "distractorAnalysis": "Bukan selisih tetap? Periksa rasio.",
+  "keyTakeaway": "Cek selisih dulu; konstan = aritmetika."
+ },
+ {
+  "id": "gen-cpns-33",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Numerik",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Deret: 8, 14, 20, 26, ...",
+  "options": [
+   "31",
+   "32",
+   "38",
+   "33",
+   "44"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Selisih tetap 6.",
+   "Suku berikut = 26 + 6 = 32."
+  ],
+  "distractorAnalysis": "Bukan selisih tetap? Periksa rasio.",
+  "keyTakeaway": "Cek selisih dulu; konstan = aritmetika."
+ },
+ {
+  "id": "gen-cpns-34",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Numerik",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Deret: 7, 11, 15, 19, ...",
+  "options": [
+   "22",
+   "23",
+   "27",
+   "24",
+   "31"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Selisih tetap 4.",
+   "Suku berikut = 19 + 4 = 23."
+  ],
+  "distractorAnalysis": "Bukan selisih tetap? Periksa rasio.",
+  "keyTakeaway": "Cek selisih dulu; konstan = aritmetika."
+ },
+ {
+  "id": "gen-cpns-35",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Numerik",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Deret: 8, 15, 22, 29, ...",
+  "options": [
+   "35",
+   "36",
+   "43",
+   "37",
+   "50"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Selisih tetap 7.",
+   "Suku berikut = 29 + 7 = 36."
+  ],
+  "distractorAnalysis": "Bukan selisih tetap? Periksa rasio.",
+  "keyTakeaway": "Cek selisih dulu; konstan = aritmetika."
+ },
+ {
+  "id": "gen-cpns-36",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Numerik",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Deret: 5, 8, 11, 14, ...",
+  "options": [
+   "16",
+   "17",
+   "20",
+   "18",
+   "23"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Selisih tetap 3.",
+   "Suku berikut = 14 + 3 = 17."
+  ],
+  "distractorAnalysis": "Bukan selisih tetap? Periksa rasio.",
+  "keyTakeaway": "Cek selisih dulu; konstan = aritmetika."
+ },
+ {
+  "id": "gen-cpns-37",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Numerik",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Deret: 3, 6, 9, 12, ...",
+  "options": [
+   "14",
+   "15",
+   "18",
+   "16",
+   "21"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Selisih tetap 3.",
+   "Suku berikut = 12 + 3 = 15."
+  ],
+  "distractorAnalysis": "Bukan selisih tetap? Periksa rasio.",
+  "keyTakeaway": "Cek selisih dulu; konstan = aritmetika."
+ },
+ {
+  "id": "gen-cpns-38",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Numerik",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Deret: 4, 9, 14, 19, ...",
+  "options": [
+   "23",
+   "24",
+   "29",
+   "25",
+   "34"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Selisih tetap 5.",
+   "Suku berikut = 19 + 5 = 24."
+  ],
+  "distractorAnalysis": "Bukan selisih tetap? Periksa rasio.",
+  "keyTakeaway": "Cek selisih dulu; konstan = aritmetika."
+ },
+ {
+  "id": "gen-cpns-39",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Numerik",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Deret: 6, 13, 20, 27, ...",
+  "options": [
+   "33",
+   "34",
+   "41",
+   "35",
+   "48"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Selisih tetap 7.",
+   "Suku berikut = 27 + 7 = 34."
+  ],
+  "distractorAnalysis": "Bukan selisih tetap? Periksa rasio.",
+  "keyTakeaway": "Cek selisih dulu; konstan = aritmetika."
+ },
+ {
+  "id": "gen-cpns-40",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Numerik",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Deret: 4, 8, 12, 16, ...",
+  "options": [
+   "19",
+   "20",
+   "24",
+   "21",
+   "28"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Selisih tetap 4.",
+   "Suku berikut = 16 + 4 = 20."
+  ],
+  "distractorAnalysis": "Bukan selisih tetap? Periksa rasio.",
+  "keyTakeaway": "Cek selisih dulu; konstan = aritmetika."
+ },
+ {
+  "id": "gen-cpns-41",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Verbal",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Premis: Semua A adalah B. Sebagian B adalah C. Simpulan yang sah?",
+  "options": [
+   "Semua A adalah C",
+   "Sebagian A adalah C",
+   "Tidak dapat disimpulkan",
+   "Semua C adalah A",
+   "Tidak ada A adalah C"
+  ],
+  "correctIndex": 2,
+  "stepByStep": [
+   "Ubah premis ke bentuk logika.",
+   "Uji kaidah modus ponens/tollens atau silogisme."
+  ],
+  "distractorAnalysis": "Arah implikasi terbalik atau invers yang tidak sah.",
+  "keyTakeaway": "Fokus bentuk logika, bukan isi kalimat."
+ },
+ {
+  "id": "gen-cpns-42",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Verbal",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Premis: Jika p, maka q. p benar. Simpulan yang sah?",
+  "options": [
+   "p benar",
+   "q benar",
+   "¬q benar",
+   "p salah",
+   "Tidak dapat disimpulkan"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Ubah premis ke bentuk logika.",
+   "Uji kaidah modus ponens/tollens atau silogisme."
+  ],
+  "distractorAnalysis": "Arah implikasi terbalik atau invers yang tidak sah.",
+  "keyTakeaway": "Fokus bentuk logika, bukan isi kalimat."
+ },
+ {
+  "id": "gen-cpns-43",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Verbal",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Premis: Jika p, maka q. q salah. Simpulan yang sah?",
+  "options": [
+   "p benar",
+   "q benar",
+   "p salah",
+   "Tidak dapat disimpulkan",
+   "q salah"
+  ],
+  "correctIndex": 2,
+  "stepByStep": [
+   "Ubah premis ke bentuk logika.",
+   "Uji kaidah modus ponens/tollens atau silogisme."
+  ],
+  "distractorAnalysis": "Arah implikasi terbalik atau invers yang tidak sah.",
+  "keyTakeaway": "Fokus bentuk logika, bukan isi kalimat."
+ },
+ {
+  "id": "gen-cpns-44",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Verbal",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Premis: Tidak ada A adalah B. Semua C adalah A. Simpulan yang sah?",
+  "options": [
+   "Sebagian C adalah B",
+   "Tidak ada C adalah B",
+   "Semua C adalah B",
+   "Sebagian B adalah C",
+   "Tidak dapat disimpulkan"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Ubah premis ke bentuk logika.",
+   "Uji kaidah modus ponens/tollens atau silogisme."
+  ],
+  "distractorAnalysis": "Arah implikasi terbalik atau invers yang tidak sah.",
+  "keyTakeaway": "Fokus bentuk logika, bukan isi kalimat."
+ },
+ {
+  "id": "gen-cpns-45",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Verbal",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Premis: p atau q. ¬p. Simpulan yang sah?",
+  "options": [
+   "p benar",
+   "q benar",
+   "¬q benar",
+   "Tidak dapat disimpulkan",
+   "p dan q benar"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Ubah premis ke bentuk logika.",
+   "Uji kaidah modus ponens/tollens atau silogisme."
+  ],
+  "distractorAnalysis": "Arah implikasi terbalik atau invers yang tidak sah.",
+  "keyTakeaway": "Fokus bentuk logika, bukan isi kalimat."
+ },
+ {
+  "id": "gen-cpns-46",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Verbal",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Premis: Semua A adalah B. Sebagian B adalah C. Simpulan yang sah?",
+  "options": [
+   "Semua A adalah C",
+   "Sebagian A adalah C",
+   "Tidak dapat disimpulkan",
+   "Semua C adalah A",
+   "Tidak ada A adalah C"
+  ],
+  "correctIndex": 2,
+  "stepByStep": [
+   "Ubah premis ke bentuk logika.",
+   "Uji kaidah modus ponens/tollens atau silogisme."
+  ],
+  "distractorAnalysis": "Arah implikasi terbalik atau invers yang tidak sah.",
+  "keyTakeaway": "Fokus bentuk logika, bukan isi kalimat."
+ },
+ {
+  "id": "gen-cpns-47",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Verbal",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Premis: Jika p, maka q. p benar. Simpulan yang sah?",
+  "options": [
+   "p benar",
+   "q benar",
+   "¬q benar",
+   "p salah",
+   "Tidak dapat disimpulkan"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Ubah premis ke bentuk logika.",
+   "Uji kaidah modus ponens/tollens atau silogisme."
+  ],
+  "distractorAnalysis": "Arah implikasi terbalik atau invers yang tidak sah.",
+  "keyTakeaway": "Fokus bentuk logika, bukan isi kalimat."
+ },
+ {
+  "id": "gen-cpns-48",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Verbal",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Premis: Jika p, maka q. q salah. Simpulan yang sah?",
+  "options": [
+   "p benar",
+   "q benar",
+   "p salah",
+   "Tidak dapat disimpulkan",
+   "q salah"
+  ],
+  "correctIndex": 2,
+  "stepByStep": [
+   "Ubah premis ke bentuk logika.",
+   "Uji kaidah modus ponens/tollens atau silogisme."
+  ],
+  "distractorAnalysis": "Arah implikasi terbalik atau invers yang tidak sah.",
+  "keyTakeaway": "Fokus bentuk logika, bukan isi kalimat."
+ },
+ {
+  "id": "gen-cpns-49",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Verbal",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Premis: Tidak ada A adalah B. Semua C adalah A. Simpulan yang sah?",
+  "options": [
+   "Sebagian C adalah B",
+   "Tidak ada C adalah B",
+   "Semua C adalah B",
+   "Sebagian B adalah C",
+   "Tidak dapat disimpulkan"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Ubah premis ke bentuk logika.",
+   "Uji kaidah modus ponens/tollens atau silogisme."
+  ],
+  "distractorAnalysis": "Arah implikasi terbalik atau invers yang tidak sah.",
+  "keyTakeaway": "Fokus bentuk logika, bukan isi kalimat."
+ },
+ {
+  "id": "gen-cpns-50",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Verbal",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Premis: p atau q. ¬p. Simpulan yang sah?",
+  "options": [
+   "p benar",
+   "q benar",
+   "¬q benar",
+   "Tidak dapat disimpulkan",
+   "p dan q benar"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Ubah premis ke bentuk logika.",
+   "Uji kaidah modus ponens/tollens atau silogisme."
+  ],
+  "distractorAnalysis": "Arah implikasi terbalik atau invers yang tidak sah.",
+  "keyTakeaway": "Fokus bentuk logika, bukan isi kalimat."
+ },
+ {
+  "id": "gen-cpns-51",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Verbal",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Premis: Semua A adalah B. Sebagian B adalah C. Simpulan yang sah?",
+  "options": [
+   "Semua A adalah C",
+   "Sebagian A adalah C",
+   "Tidak dapat disimpulkan",
+   "Semua C adalah A",
+   "Tidak ada A adalah C"
+  ],
+  "correctIndex": 2,
+  "stepByStep": [
+   "Ubah premis ke bentuk logika.",
+   "Uji kaidah modus ponens/tollens atau silogisme."
+  ],
+  "distractorAnalysis": "Arah implikasi terbalik atau invers yang tidak sah.",
+  "keyTakeaway": "Fokus bentuk logika, bukan isi kalimat."
+ },
+ {
+  "id": "gen-cpns-52",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Verbal",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Premis: Jika p, maka q. p benar. Simpulan yang sah?",
+  "options": [
+   "p benar",
+   "q benar",
+   "¬q benar",
+   "p salah",
+   "Tidak dapat disimpulkan"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Ubah premis ke bentuk logika.",
+   "Uji kaidah modus ponens/tollens atau silogisme."
+  ],
+  "distractorAnalysis": "Arah implikasi terbalik atau invers yang tidak sah.",
+  "keyTakeaway": "Fokus bentuk logika, bukan isi kalimat."
+ },
+ {
+  "id": "gen-cpns-53",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Verbal",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Premis: Jika p, maka q. q salah. Simpulan yang sah?",
+  "options": [
+   "p benar",
+   "q benar",
+   "p salah",
+   "Tidak dapat disimpulkan",
+   "q salah"
+  ],
+  "correctIndex": 2,
+  "stepByStep": [
+   "Ubah premis ke bentuk logika.",
+   "Uji kaidah modus ponens/tollens atau silogisme."
+  ],
+  "distractorAnalysis": "Arah implikasi terbalik atau invers yang tidak sah.",
+  "keyTakeaway": "Fokus bentuk logika, bukan isi kalimat."
+ },
+ {
+  "id": "gen-cpns-54",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Verbal",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Premis: Tidak ada A adalah B. Semua C adalah A. Simpulan yang sah?",
+  "options": [
+   "Sebagian C adalah B",
+   "Tidak ada C adalah B",
+   "Semua C adalah B",
+   "Sebagian B adalah C",
+   "Tidak dapat disimpulkan"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Ubah premis ke bentuk logika.",
+   "Uji kaidah modus ponens/tollens atau silogisme."
+  ],
+  "distractorAnalysis": "Arah implikasi terbalik atau invers yang tidak sah.",
+  "keyTakeaway": "Fokus bentuk logika, bukan isi kalimat."
+ },
+ {
+  "id": "gen-cpns-55",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Verbal",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Premis: p atau q. ¬p. Simpulan yang sah?",
+  "options": [
+   "p benar",
+   "q benar",
+   "¬q benar",
+   "Tidak dapat disimpulkan",
+   "p dan q benar"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Ubah premis ke bentuk logika.",
+   "Uji kaidah modus ponens/tollens atau silogisme."
+  ],
+  "distractorAnalysis": "Arah implikasi terbalik atau invers yang tidak sah.",
+  "keyTakeaway": "Fokus bentuk logika, bukan isi kalimat."
+ },
+ {
+  "id": "gen-cpns-56",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Verbal",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Premis: Semua A adalah B. Sebagian B adalah C. Simpulan yang sah?",
+  "options": [
+   "Semua A adalah C",
+   "Sebagian A adalah C",
+   "Tidak dapat disimpulkan",
+   "Semua C adalah A",
+   "Tidak ada A adalah C"
+  ],
+  "correctIndex": 2,
+  "stepByStep": [
+   "Ubah premis ke bentuk logika.",
+   "Uji kaidah modus ponens/tollens atau silogisme."
+  ],
+  "distractorAnalysis": "Arah implikasi terbalik atau invers yang tidak sah.",
+  "keyTakeaway": "Fokus bentuk logika, bukan isi kalimat."
+ },
+ {
+  "id": "gen-cpns-57",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Verbal",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Premis: Jika p, maka q. p benar. Simpulan yang sah?",
+  "options": [
+   "p benar",
+   "q benar",
+   "¬q benar",
+   "p salah",
+   "Tidak dapat disimpulkan"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Ubah premis ke bentuk logika.",
+   "Uji kaidah modus ponens/tollens atau silogisme."
+  ],
+  "distractorAnalysis": "Arah implikasi terbalik atau invers yang tidak sah.",
+  "keyTakeaway": "Fokus bentuk logika, bukan isi kalimat."
+ },
+ {
+  "id": "gen-cpns-58",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Verbal",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Premis: Jika p, maka q. q salah. Simpulan yang sah?",
+  "options": [
+   "p benar",
+   "q benar",
+   "p salah",
+   "Tidak dapat disimpulkan",
+   "q salah"
+  ],
+  "correctIndex": 2,
+  "stepByStep": [
+   "Ubah premis ke bentuk logika.",
+   "Uji kaidah modus ponens/tollens atau silogisme."
+  ],
+  "distractorAnalysis": "Arah implikasi terbalik atau invers yang tidak sah.",
+  "keyTakeaway": "Fokus bentuk logika, bukan isi kalimat."
+ },
+ {
+  "id": "gen-cpns-59",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Verbal",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Premis: Tidak ada A adalah B. Semua C adalah A. Simpulan yang sah?",
+  "options": [
+   "Sebagian C adalah B",
+   "Tidak ada C adalah B",
+   "Semua C adalah B",
+   "Sebagian B adalah C",
+   "Tidak dapat disimpulkan"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Ubah premis ke bentuk logika.",
+   "Uji kaidah modus ponens/tollens atau silogisme."
+  ],
+  "distractorAnalysis": "Arah implikasi terbalik atau invers yang tidak sah.",
+  "keyTakeaway": "Fokus bentuk logika, bukan isi kalimat."
+ },
+ {
+  "id": "gen-cpns-60",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Verbal",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Premis: p atau q. ¬p. Simpulan yang sah?",
+  "options": [
+   "p benar",
+   "q benar",
+   "¬q benar",
+   "Tidak dapat disimpulkan",
+   "p dan q benar"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Ubah premis ke bentuk logika.",
+   "Uji kaidah modus ponens/tollens atau silogisme."
+  ],
+  "distractorAnalysis": "Arah implikasi terbalik atau invers yang tidak sah.",
+  "keyTakeaway": "Fokus bentuk logika, bukan isi kalimat."
+ },
+ {
+  "id": "gen-cpns-61",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Figural",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Sebuah panah menghadap utara lalu diputar 90° searah jarum jam. Arah panah sekarang?",
+  "options": [
+   "180°",
+   "90°",
+   "270°",
+   "225°",
+   "270°"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Putaran jam positif.",
+   "Hitung arah = utara + rotasi mod 360."
+  ],
+  "distractorAnalysis": "Salah arah putaran atau lupa mod 360.",
+  "keyTakeaway": "Normalisasi sudut ke 0–360."
+ },
+ {
+  "id": "gen-cpns-62",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Figural",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Sebuah panah menghadap utara lalu diputar 180° searah jarum jam. Arah panah sekarang?",
+  "options": [
+   "270°",
+   "180°",
+   "90°",
+   "225°",
+   "270°"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Putaran jam positif.",
+   "Hitung arah = utara + rotasi mod 360."
+  ],
+  "distractorAnalysis": "Salah arah putaran atau lupa mod 360.",
+  "keyTakeaway": "Normalisasi sudut ke 0–360."
+ },
+ {
+  "id": "gen-cpns-63",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Figural",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Sebuah panah menghadap utara lalu diputar 270° searah jarum jam. Arah panah sekarang?",
+  "options": [
+   "360°",
+   "270°",
+   "90°",
+   "180°",
+   "270°"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Putaran jam positif.",
+   "Hitung arah = utara + rotasi mod 360."
+  ],
+  "distractorAnalysis": "Salah arah putaran atau lupa mod 360.",
+  "keyTakeaway": "Normalisasi sudut ke 0–360."
+ },
+ {
+  "id": "gen-cpns-64",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Figural",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Sebuah panah menghadap utara lalu diputar 0° searah jarum jam. Arah panah sekarang?",
+  "options": [
+   "90°",
+   "0°",
+   "180°",
+   "270°",
+   "270°"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Putaran jam positif.",
+   "Hitung arah = utara + rotasi mod 360."
+  ],
+  "distractorAnalysis": "Salah arah putaran atau lupa mod 360.",
+  "keyTakeaway": "Normalisasi sudut ke 0–360."
+ },
+ {
+  "id": "gen-cpns-65",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Figural",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Sebuah panah menghadap utara lalu diputar 90° searah jarum jam. Arah panah sekarang?",
+  "options": [
+   "180°",
+   "90°",
+   "270°",
+   "225°",
+   "270°"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Putaran jam positif.",
+   "Hitung arah = utara + rotasi mod 360."
+  ],
+  "distractorAnalysis": "Salah arah putaran atau lupa mod 360.",
+  "keyTakeaway": "Normalisasi sudut ke 0–360."
+ },
+ {
+  "id": "gen-cpns-66",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Figural",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Sebuah panah menghadap utara lalu diputar 180° searah jarum jam. Arah panah sekarang?",
+  "options": [
+   "270°",
+   "180°",
+   "90°",
+   "225°",
+   "270°"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Putaran jam positif.",
+   "Hitung arah = utara + rotasi mod 360."
+  ],
+  "distractorAnalysis": "Salah arah putaran atau lupa mod 360.",
+  "keyTakeaway": "Normalisasi sudut ke 0–360."
+ },
+ {
+  "id": "gen-cpns-67",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Figural",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Sebuah panah menghadap utara lalu diputar 270° searah jarum jam. Arah panah sekarang?",
+  "options": [
+   "360°",
+   "270°",
+   "90°",
+   "180°",
+   "270°"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Putaran jam positif.",
+   "Hitung arah = utara + rotasi mod 360."
+  ],
+  "distractorAnalysis": "Salah arah putaran atau lupa mod 360.",
+  "keyTakeaway": "Normalisasi sudut ke 0–360."
+ },
+ {
+  "id": "gen-cpns-68",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Figural",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Sebuah panah menghadap utara lalu diputar 0° searah jarum jam. Arah panah sekarang?",
+  "options": [
+   "90°",
+   "0°",
+   "180°",
+   "270°",
+   "270°"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Putaran jam positif.",
+   "Hitung arah = utara + rotasi mod 360."
+  ],
+  "distractorAnalysis": "Salah arah putaran atau lupa mod 360.",
+  "keyTakeaway": "Normalisasi sudut ke 0–360."
+ },
+ {
+  "id": "gen-cpns-69",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Figural",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Sebuah panah menghadap utara lalu diputar 90° searah jarum jam. Arah panah sekarang?",
+  "options": [
+   "180°",
+   "90°",
+   "270°",
+   "225°",
+   "270°"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Putaran jam positif.",
+   "Hitung arah = utara + rotasi mod 360."
+  ],
+  "distractorAnalysis": "Salah arah putaran atau lupa mod 360.",
+  "keyTakeaway": "Normalisasi sudut ke 0–360."
+ },
+ {
+  "id": "gen-cpns-70",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Figural",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Sebuah panah menghadap utara lalu diputar 180° searah jarum jam. Arah panah sekarang?",
+  "options": [
+   "270°",
+   "180°",
+   "90°",
+   "225°",
+   "270°"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Putaran jam positif.",
+   "Hitung arah = utara + rotasi mod 360."
+  ],
+  "distractorAnalysis": "Salah arah putaran atau lupa mod 360.",
+  "keyTakeaway": "Normalisasi sudut ke 0–360."
+ },
+ {
+  "id": "gen-cpns-71",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Figural",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Sebuah panah menghadap utara lalu diputar 270° searah jarum jam. Arah panah sekarang?",
+  "options": [
+   "360°",
+   "270°",
+   "90°",
+   "180°",
+   "270°"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Putaran jam positif.",
+   "Hitung arah = utara + rotasi mod 360."
+  ],
+  "distractorAnalysis": "Salah arah putaran atau lupa mod 360.",
+  "keyTakeaway": "Normalisasi sudut ke 0–360."
+ },
+ {
+  "id": "gen-cpns-72",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Figural",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Sebuah panah menghadap utara lalu diputar 0° searah jarum jam. Arah panah sekarang?",
+  "options": [
+   "90°",
+   "0°",
+   "180°",
+   "270°",
+   "270°"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Putaran jam positif.",
+   "Hitung arah = utara + rotasi mod 360."
+  ],
+  "distractorAnalysis": "Salah arah putaran atau lupa mod 360.",
+  "keyTakeaway": "Normalisasi sudut ke 0–360."
+ },
+ {
+  "id": "gen-cpns-73",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Figural",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Sebuah panah menghadap utara lalu diputar 90° searah jarum jam. Arah panah sekarang?",
+  "options": [
+   "180°",
+   "90°",
+   "270°",
+   "225°",
+   "270°"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Putaran jam positif.",
+   "Hitung arah = utara + rotasi mod 360."
+  ],
+  "distractorAnalysis": "Salah arah putaran atau lupa mod 360.",
+  "keyTakeaway": "Normalisasi sudut ke 0–360."
+ },
+ {
+  "id": "gen-cpns-74",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Figural",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Sebuah panah menghadap utara lalu diputar 180° searah jarum jam. Arah panah sekarang?",
+  "options": [
+   "270°",
+   "180°",
+   "90°",
+   "225°",
+   "270°"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Putaran jam positif.",
+   "Hitung arah = utara + rotasi mod 360."
+  ],
+  "distractorAnalysis": "Salah arah putaran atau lupa mod 360.",
+  "keyTakeaway": "Normalisasi sudut ke 0–360."
+ },
+ {
+  "id": "gen-cpns-75",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Figural",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Sebuah panah menghadap utara lalu diputar 270° searah jarum jam. Arah panah sekarang?",
+  "options": [
+   "360°",
+   "270°",
+   "90°",
+   "180°",
+   "270°"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Putaran jam positif.",
+   "Hitung arah = utara + rotasi mod 360."
+  ],
+  "distractorAnalysis": "Salah arah putaran atau lupa mod 360.",
+  "keyTakeaway": "Normalisasi sudut ke 0–360."
+ },
+ {
+  "id": "gen-cpns-76",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Figural",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Sebuah panah menghadap utara lalu diputar 0° searah jarum jam. Arah panah sekarang?",
+  "options": [
+   "90°",
+   "0°",
+   "180°",
+   "270°",
+   "270°"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Putaran jam positif.",
+   "Hitung arah = utara + rotasi mod 360."
+  ],
+  "distractorAnalysis": "Salah arah putaran atau lupa mod 360.",
+  "keyTakeaway": "Normalisasi sudut ke 0–360."
+ },
+ {
+  "id": "gen-cpns-77",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Figural",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Sebuah panah menghadap utara lalu diputar 90° searah jarum jam. Arah panah sekarang?",
+  "options": [
+   "180°",
+   "90°",
+   "270°",
+   "225°",
+   "270°"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Putaran jam positif.",
+   "Hitung arah = utara + rotasi mod 360."
+  ],
+  "distractorAnalysis": "Salah arah putaran atau lupa mod 360.",
+  "keyTakeaway": "Normalisasi sudut ke 0–360."
+ },
+ {
+  "id": "gen-cpns-78",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Figural",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Sebuah panah menghadap utara lalu diputar 180° searah jarum jam. Arah panah sekarang?",
+  "options": [
+   "270°",
+   "180°",
+   "90°",
+   "225°",
+   "270°"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Putaran jam positif.",
+   "Hitung arah = utara + rotasi mod 360."
+  ],
+  "distractorAnalysis": "Salah arah putaran atau lupa mod 360.",
+  "keyTakeaway": "Normalisasi sudut ke 0–360."
+ },
+ {
+  "id": "gen-cpns-79",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Figural",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Sebuah panah menghadap utara lalu diputar 270° searah jarum jam. Arah panah sekarang?",
+  "options": [
+   "360°",
+   "270°",
+   "90°",
+   "180°",
+   "270°"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Putaran jam positif.",
+   "Hitung arah = utara + rotasi mod 360."
+  ],
+  "distractorAnalysis": "Salah arah putaran atau lupa mod 360.",
+  "keyTakeaway": "Normalisasi sudut ke 0–360."
+ },
+ {
+  "id": "gen-cpns-80",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TIU",
+  "subcategory": "Kemampuan Figural",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Sebuah panah menghadap utara lalu diputar 0° searah jarum jam. Arah panah sekarang?",
+  "options": [
+   "90°",
+   "0°",
+   "180°",
+   "270°",
+   "270°"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Putaran jam positif.",
+   "Hitung arah = utara + rotasi mod 360."
+  ],
+  "distractorAnalysis": "Salah arah putaran atau lupa mod 360.",
+  "keyTakeaway": "Normalisasi sudut ke 0–360."
+ },
+ {
+  "id": "gen-cpns-81",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Nasionalisme",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Sikap yang mencerminkan nasionalisme dalam kerja ASN?",
+  "options": [
+   "Mengutamakan produk dalam negeri sambil tetap terbuka",
+   "Menganggap suku sendiri paling unggul",
+   "Menolak semua budaya asing",
+   "Bekerja sendiri tanpa tim",
+   "Mengabaikan aturan demi kepentingan bangsa"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-82",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Nasionalisme",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Lambang nasionalisme Indonesia yang tepat?",
+  "options": [
+   "Sumpah Pemuda 1928",
+   "Piagam Jakarta",
+   "Konferensi Meja Bundar",
+   "Pemilu 1955",
+   "Dekrit Presiden 1959"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-83",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Integritas",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "ASN menolak suap dari pengusaha meski proyeknya mendesak. Nilai yang ditunjukkan?",
+  "options": [
+   "Integritas",
+   "Nasionalisme",
+   "Bela Negara",
+   "Loyalitas buta",
+   "Harmonis"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-84",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Integritas",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Indikator integritas ASN paling tepat adalah...",
+  "options": [
+   "Konsisten antara ucapan dan tindakan serta taat aturan",
+   "Selalu setuju dengan atasan",
+   "Menyelesaikan tugas tepat waktu saja",
+   "Diam saat melihat pelanggaran",
+   "Mengutamakan teman satu daerah"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-85",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Bela Negara",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Kegiatan paling mencerminkan bela negara bagi ASN?",
+  "options": [
+   "Melayani warga dengan disiplin dan penuh tanggung jawab",
+   "Ikut latihan militer saja",
+   "Memasang bendera setiap hari",
+   "Mengikuti upacara setiap Senin",
+   "Menghafal Pancasila"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-86",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Bela Negara",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Nilai dasar bela negara yang mencerminkan disiplin dan kesiapan mental?",
+  "options": [
+   "Kemampuan awal belanegara",
+   "Cinta tanah air",
+   "Rela berkorban",
+   "Setia pada Pancasila",
+   "Kesadaran berbangsa"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-87",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Empat Konsensus Kebangsaan",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Empat konsensus kebangsaan Indonesia adalah...",
+  "options": [
+   "Pancasila, UUD 1945, NKRI, Bhinneka Tunggal Ika",
+   "Pancasila, Sumpah Pemuda, NKRI, Bhinneka Tunggal Ika",
+   "Pancasila, UUD, Piagam Jakarta, NKRI",
+   "Pancasila, UUD 1945, Dekrit 1959, NKRI",
+   "Pancasila, Sumpah Pemuda, UUD, NKRI"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-88",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Empat Konsensus Kebangsaan",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Makna Bhinneka Tunggal Ika adalah...",
+  "options": [
+   "Berbeda-beda tetapi tetap satu",
+   "Satu bangsa satu bahasa",
+   "Bersatu dalam satu ideologi",
+   "Kesatuan wilayah NKRI",
+   "Musyawarah mufakat"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-89",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Bahasa Indonesia",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Kalimat baku yang tepat adalah...",
+  "options": [
+   "Para peserta diharapkan hadir tepat waktu.",
+   "Para peserta-peserta diharapkan hadir tepat waktu.",
+   "Para peserta diharapkan hadir tepat waktunya.",
+   "Para peserta-peserta diharapkan hadir.",
+   "Para peserta diharapkan tepat waktu hadir."
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-90",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Bahasa Indonesia",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Kata baku yang benar adalah...",
+  "options": [
+   "analisis",
+   "analisa",
+   "apotik",
+   "praktek",
+   "jaman"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-91",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Nasionalisme",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Sikap yang mencerminkan nasionalisme dalam kerja ASN?",
+  "options": [
+   "Mengutamakan produk dalam negeri sambil tetap terbuka",
+   "Menganggap suku sendiri paling unggul",
+   "Menolak semua budaya asing",
+   "Bekerja sendiri tanpa tim",
+   "Mengabaikan aturan demi kepentingan bangsa"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-92",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Nasionalisme",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Lambang nasionalisme Indonesia yang tepat?",
+  "options": [
+   "Sumpah Pemuda 1928",
+   "Piagam Jakarta",
+   "Konferensi Meja Bundar",
+   "Pemilu 1955",
+   "Dekrit Presiden 1959"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-93",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Integritas",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "ASN menolak suap dari pengusaha meski proyeknya mendesak. Nilai yang ditunjukkan?",
+  "options": [
+   "Integritas",
+   "Nasionalisme",
+   "Bela Negara",
+   "Loyalitas buta",
+   "Harmonis"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-94",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Integritas",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Indikator integritas ASN paling tepat adalah...",
+  "options": [
+   "Konsisten antara ucapan dan tindakan serta taat aturan",
+   "Selalu setuju dengan atasan",
+   "Menyelesaikan tugas tepat waktu saja",
+   "Diam saat melihat pelanggaran",
+   "Mengutamakan teman satu daerah"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-95",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Bela Negara",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Kegiatan paling mencerminkan bela negara bagi ASN?",
+  "options": [
+   "Melayani warga dengan disiplin dan penuh tanggung jawab",
+   "Ikut latihan militer saja",
+   "Memasang bendera setiap hari",
+   "Mengikuti upacara setiap Senin",
+   "Menghafal Pancasila"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-96",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Bela Negara",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Nilai dasar bela negara yang mencerminkan disiplin dan kesiapan mental?",
+  "options": [
+   "Kemampuan awal belanegara",
+   "Cinta tanah air",
+   "Rela berkorban",
+   "Setia pada Pancasila",
+   "Kesadaran berbangsa"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-97",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Empat Konsensus Kebangsaan",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Empat konsensus kebangsaan Indonesia adalah...",
+  "options": [
+   "Pancasila, UUD 1945, NKRI, Bhinneka Tunggal Ika",
+   "Pancasila, Sumpah Pemuda, NKRI, Bhinneka Tunggal Ika",
+   "Pancasila, UUD, Piagam Jakarta, NKRI",
+   "Pancasila, UUD 1945, Dekrit 1959, NKRI",
+   "Pancasila, Sumpah Pemuda, UUD, NKRI"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-98",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Empat Konsensus Kebangsaan",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Makna Bhinneka Tunggal Ika adalah...",
+  "options": [
+   "Berbeda-beda tetapi tetap satu",
+   "Satu bangsa satu bahasa",
+   "Bersatu dalam satu ideologi",
+   "Kesatuan wilayah NKRI",
+   "Musyawarah mufakat"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-99",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Bahasa Indonesia",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Kalimat baku yang tepat adalah...",
+  "options": [
+   "Para peserta diharapkan hadir tepat waktu.",
+   "Para peserta-peserta diharapkan hadir tepat waktu.",
+   "Para peserta diharapkan hadir tepat waktunya.",
+   "Para peserta-peserta diharapkan hadir.",
+   "Para peserta diharapkan tepat waktu hadir."
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-100",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Bahasa Indonesia",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Kata baku yang benar adalah...",
+  "options": [
+   "analisis",
+   "analisa",
+   "apotik",
+   "praktek",
+   "jaman"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-101",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Nasionalisme",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Sikap yang mencerminkan nasionalisme dalam kerja ASN?",
+  "options": [
+   "Mengutamakan produk dalam negeri sambil tetap terbuka",
+   "Menganggap suku sendiri paling unggul",
+   "Menolak semua budaya asing",
+   "Bekerja sendiri tanpa tim",
+   "Mengabaikan aturan demi kepentingan bangsa"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-102",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Nasionalisme",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Lambang nasionalisme Indonesia yang tepat?",
+  "options": [
+   "Sumpah Pemuda 1928",
+   "Piagam Jakarta",
+   "Konferensi Meja Bundar",
+   "Pemilu 1955",
+   "Dekrit Presiden 1959"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-103",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Integritas",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "ASN menolak suap dari pengusaha meski proyeknya mendesak. Nilai yang ditunjukkan?",
+  "options": [
+   "Integritas",
+   "Nasionalisme",
+   "Bela Negara",
+   "Loyalitas buta",
+   "Harmonis"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-104",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Integritas",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Indikator integritas ASN paling tepat adalah...",
+  "options": [
+   "Konsisten antara ucapan dan tindakan serta taat aturan",
+   "Selalu setuju dengan atasan",
+   "Menyelesaikan tugas tepat waktu saja",
+   "Diam saat melihat pelanggaran",
+   "Mengutamakan teman satu daerah"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-105",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Bela Negara",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Kegiatan paling mencerminkan bela negara bagi ASN?",
+  "options": [
+   "Melayani warga dengan disiplin dan penuh tanggung jawab",
+   "Ikut latihan militer saja",
+   "Memasang bendera setiap hari",
+   "Mengikuti upacara setiap Senin",
+   "Menghafal Pancasila"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-106",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Bela Negara",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Nilai dasar bela negara yang mencerminkan disiplin dan kesiapan mental?",
+  "options": [
+   "Kemampuan awal belanegara",
+   "Cinta tanah air",
+   "Rela berkorban",
+   "Setia pada Pancasila",
+   "Kesadaran berbangsa"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-107",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Empat Konsensus Kebangsaan",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Empat konsensus kebangsaan Indonesia adalah...",
+  "options": [
+   "Pancasila, UUD 1945, NKRI, Bhinneka Tunggal Ika",
+   "Pancasila, Sumpah Pemuda, NKRI, Bhinneka Tunggal Ika",
+   "Pancasila, UUD, Piagam Jakarta, NKRI",
+   "Pancasila, UUD 1945, Dekrit 1959, NKRI",
+   "Pancasila, Sumpah Pemuda, UUD, NKRI"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-108",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Empat Konsensus Kebangsaan",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Makna Bhinneka Tunggal Ika adalah...",
+  "options": [
+   "Berbeda-beda tetapi tetap satu",
+   "Satu bangsa satu bahasa",
+   "Bersatu dalam satu ideologi",
+   "Kesatuan wilayah NKRI",
+   "Musyawarah mufakat"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-109",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Bahasa Indonesia",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Kalimat baku yang tepat adalah...",
+  "options": [
+   "Para peserta diharapkan hadir tepat waktu.",
+   "Para peserta-peserta diharapkan hadir tepat waktu.",
+   "Para peserta diharapkan hadir tepat waktunya.",
+   "Para peserta-peserta diharapkan hadir.",
+   "Para peserta diharapkan tepat waktu hadir."
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-110",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Bahasa Indonesia",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Kata baku yang benar adalah...",
+  "options": [
+   "analisis",
+   "analisa",
+   "apotik",
+   "praktek",
+   "jaman"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-111",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Nasionalisme",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Sikap yang mencerminkan nasionalisme dalam kerja ASN?",
+  "options": [
+   "Mengutamakan produk dalam negeri sambil tetap terbuka",
+   "Menganggap suku sendiri paling unggul",
+   "Menolak semua budaya asing",
+   "Bekerja sendiri tanpa tim",
+   "Mengabaikan aturan demi kepentingan bangsa"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-112",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Nasionalisme",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Lambang nasionalisme Indonesia yang tepat?",
+  "options": [
+   "Sumpah Pemuda 1928",
+   "Piagam Jakarta",
+   "Konferensi Meja Bundar",
+   "Pemilu 1955",
+   "Dekrit Presiden 1959"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-113",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Integritas",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "ASN menolak suap dari pengusaha meski proyeknya mendesak. Nilai yang ditunjukkan?",
+  "options": [
+   "Integritas",
+   "Nasionalisme",
+   "Bela Negara",
+   "Loyalitas buta",
+   "Harmonis"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-114",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Integritas",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Indikator integritas ASN paling tepat adalah...",
+  "options": [
+   "Konsisten antara ucapan dan tindakan serta taat aturan",
+   "Selalu setuju dengan atasan",
+   "Menyelesaikan tugas tepat waktu saja",
+   "Diam saat melihat pelanggaran",
+   "Mengutamakan teman satu daerah"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-115",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Bela Negara",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Kegiatan paling mencerminkan bela negara bagi ASN?",
+  "options": [
+   "Melayani warga dengan disiplin dan penuh tanggung jawab",
+   "Ikut latihan militer saja",
+   "Memasang bendera setiap hari",
+   "Mengikuti upacara setiap Senin",
+   "Menghafal Pancasila"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-116",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Bela Negara",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Nilai dasar bela negara yang mencerminkan disiplin dan kesiapan mental?",
+  "options": [
+   "Kemampuan awal belanegara",
+   "Cinta tanah air",
+   "Rela berkorban",
+   "Setia pada Pancasila",
+   "Kesadaran berbangsa"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-117",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Empat Konsensus Kebangsaan",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Empat konsensus kebangsaan Indonesia adalah...",
+  "options": [
+   "Pancasila, UUD 1945, NKRI, Bhinneka Tunggal Ika",
+   "Pancasila, Sumpah Pemuda, NKRI, Bhinneka Tunggal Ika",
+   "Pancasila, UUD, Piagam Jakarta, NKRI",
+   "Pancasila, UUD 1945, Dekrit 1959, NKRI",
+   "Pancasila, Sumpah Pemuda, UUD, NKRI"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-118",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Empat Konsensus Kebangsaan",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Makna Bhinneka Tunggal Ika adalah...",
+  "options": [
+   "Berbeda-beda tetapi tetap satu",
+   "Satu bangsa satu bahasa",
+   "Bersatu dalam satu ideologi",
+   "Kesatuan wilayah NKRI",
+   "Musyawarah mufakat"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-119",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Bahasa Indonesia",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Kalimat baku yang tepat adalah...",
+  "options": [
+   "Para peserta diharapkan hadir tepat waktu.",
+   "Para peserta-peserta diharapkan hadir tepat waktu.",
+   "Para peserta diharapkan hadir tepat waktunya.",
+   "Para peserta-peserta diharapkan hadir.",
+   "Para peserta diharapkan tepat waktu hadir."
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-120",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Bahasa Indonesia",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Kata baku yang benar adalah...",
+  "options": [
+   "analisis",
+   "analisa",
+   "apotik",
+   "praktek",
+   "jaman"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-121",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Nasionalisme",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Sikap yang mencerminkan nasionalisme dalam kerja ASN?",
+  "options": [
+   "Mengutamakan produk dalam negeri sambil tetap terbuka",
+   "Menganggap suku sendiri paling unggul",
+   "Menolak semua budaya asing",
+   "Bekerja sendiri tanpa tim",
+   "Mengabaikan aturan demi kepentingan bangsa"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-122",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Nasionalisme",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Lambang nasionalisme Indonesia yang tepat?",
+  "options": [
+   "Sumpah Pemuda 1928",
+   "Piagam Jakarta",
+   "Konferensi Meja Bundar",
+   "Pemilu 1955",
+   "Dekrit Presiden 1959"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-123",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Integritas",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "ASN menolak suap dari pengusaha meski proyeknya mendesak. Nilai yang ditunjukkan?",
+  "options": [
+   "Integritas",
+   "Nasionalisme",
+   "Bela Negara",
+   "Loyalitas buta",
+   "Harmonis"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-124",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Integritas",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Indikator integritas ASN paling tepat adalah...",
+  "options": [
+   "Konsisten antara ucapan dan tindakan serta taat aturan",
+   "Selalu setuju dengan atasan",
+   "Menyelesaikan tugas tepat waktu saja",
+   "Diam saat melihat pelanggaran",
+   "Mengutamakan teman satu daerah"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-125",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Bela Negara",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Kegiatan paling mencerminkan bela negara bagi ASN?",
+  "options": [
+   "Melayani warga dengan disiplin dan penuh tanggung jawab",
+   "Ikut latihan militer saja",
+   "Memasang bendera setiap hari",
+   "Mengikuti upacara setiap Senin",
+   "Menghafal Pancasila"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-126",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Bela Negara",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Nilai dasar bela negara yang mencerminkan disiplin dan kesiapan mental?",
+  "options": [
+   "Kemampuan awal belanegara",
+   "Cinta tanah air",
+   "Rela berkorban",
+   "Setia pada Pancasila",
+   "Kesadaran berbangsa"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-127",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Empat Konsensus Kebangsaan",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Empat konsensus kebangsaan Indonesia adalah...",
+  "options": [
+   "Pancasila, UUD 1945, NKRI, Bhinneka Tunggal Ika",
+   "Pancasila, Sumpah Pemuda, NKRI, Bhinneka Tunggal Ika",
+   "Pancasila, UUD, Piagam Jakarta, NKRI",
+   "Pancasila, UUD 1945, Dekrit 1959, NKRI",
+   "Pancasila, Sumpah Pemuda, UUD, NKRI"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-128",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Empat Konsensus Kebangsaan",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Makna Bhinneka Tunggal Ika adalah...",
+  "options": [
+   "Berbeda-beda tetapi tetap satu",
+   "Satu bangsa satu bahasa",
+   "Bersatu dalam satu ideologi",
+   "Kesatuan wilayah NKRI",
+   "Musyawarah mufakat"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-129",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Bahasa Indonesia",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Kalimat baku yang tepat adalah...",
+  "options": [
+   "Para peserta diharapkan hadir tepat waktu.",
+   "Para peserta-peserta diharapkan hadir tepat waktu.",
+   "Para peserta diharapkan hadir tepat waktunya.",
+   "Para peserta-peserta diharapkan hadir.",
+   "Para peserta diharapkan tepat waktu hadir."
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-130",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Bahasa Indonesia",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Kata baku yang benar adalah...",
+  "options": [
+   "analisis",
+   "analisa",
+   "apotik",
+   "praktek",
+   "jaman"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-131",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Nasionalisme",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Sikap yang mencerminkan nasionalisme dalam kerja ASN?",
+  "options": [
+   "Mengutamakan produk dalam negeri sambil tetap terbuka",
+   "Menganggap suku sendiri paling unggul",
+   "Menolak semua budaya asing",
+   "Bekerja sendiri tanpa tim",
+   "Mengabaikan aturan demi kepentingan bangsa"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-132",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Nasionalisme",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Lambang nasionalisme Indonesia yang tepat?",
+  "options": [
+   "Sumpah Pemuda 1928",
+   "Piagam Jakarta",
+   "Konferensi Meja Bundar",
+   "Pemilu 1955",
+   "Dekrit Presiden 1959"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-133",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Integritas",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "ASN menolak suap dari pengusaha meski proyeknya mendesak. Nilai yang ditunjukkan?",
+  "options": [
+   "Integritas",
+   "Nasionalisme",
+   "Bela Negara",
+   "Loyalitas buta",
+   "Harmonis"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-134",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Integritas",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Indikator integritas ASN paling tepat adalah...",
+  "options": [
+   "Konsisten antara ucapan dan tindakan serta taat aturan",
+   "Selalu setuju dengan atasan",
+   "Menyelesaikan tugas tepat waktu saja",
+   "Diam saat melihat pelanggaran",
+   "Mengutamakan teman satu daerah"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-135",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Bela Negara",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Kegiatan paling mencerminkan bela negara bagi ASN?",
+  "options": [
+   "Melayani warga dengan disiplin dan penuh tanggung jawab",
+   "Ikut latihan militer saja",
+   "Memasang bendera setiap hari",
+   "Mengikuti upacara setiap Senin",
+   "Menghafal Pancasila"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-136",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Bela Negara",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Nilai dasar bela negara yang mencerminkan disiplin dan kesiapan mental?",
+  "options": [
+   "Kemampuan awal belanegara",
+   "Cinta tanah air",
+   "Rela berkorban",
+   "Setia pada Pancasila",
+   "Kesadaran berbangsa"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-137",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Empat Konsensus Kebangsaan",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Empat konsensus kebangsaan Indonesia adalah...",
+  "options": [
+   "Pancasila, UUD 1945, NKRI, Bhinneka Tunggal Ika",
+   "Pancasila, Sumpah Pemuda, NKRI, Bhinneka Tunggal Ika",
+   "Pancasila, UUD, Piagam Jakarta, NKRI",
+   "Pancasila, UUD 1945, Dekrit 1959, NKRI",
+   "Pancasila, Sumpah Pemuda, UUD, NKRI"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-138",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Empat Konsensus Kebangsaan",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Makna Bhinneka Tunggal Ika adalah...",
+  "options": [
+   "Berbeda-beda tetapi tetap satu",
+   "Satu bangsa satu bahasa",
+   "Bersatu dalam satu ideologi",
+   "Kesatuan wilayah NKRI",
+   "Musyawarah mufakat"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-139",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Bahasa Indonesia",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Kalimat baku yang tepat adalah...",
+  "options": [
+   "Para peserta diharapkan hadir tepat waktu.",
+   "Para peserta-peserta diharapkan hadir tepat waktu.",
+   "Para peserta diharapkan hadir tepat waktunya.",
+   "Para peserta-peserta diharapkan hadir.",
+   "Para peserta diharapkan tepat waktu hadir."
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-140",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Bahasa Indonesia",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Kata baku yang benar adalah...",
+  "options": [
+   "analisis",
+   "analisa",
+   "apotik",
+   "praktek",
+   "jaman"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-141",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Nasionalisme",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Sikap yang mencerminkan nasionalisme dalam kerja ASN?",
+  "options": [
+   "Mengutamakan produk dalam negeri sambil tetap terbuka",
+   "Menganggap suku sendiri paling unggul",
+   "Menolak semua budaya asing",
+   "Bekerja sendiri tanpa tim",
+   "Mengabaikan aturan demi kepentingan bangsa"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-142",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Nasionalisme",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Lambang nasionalisme Indonesia yang tepat?",
+  "options": [
+   "Sumpah Pemuda 1928",
+   "Piagam Jakarta",
+   "Konferensi Meja Bundar",
+   "Pemilu 1955",
+   "Dekrit Presiden 1959"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-143",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Integritas",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "ASN menolak suap dari pengusaha meski proyeknya mendesak. Nilai yang ditunjukkan?",
+  "options": [
+   "Integritas",
+   "Nasionalisme",
+   "Bela Negara",
+   "Loyalitas buta",
+   "Harmonis"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-144",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Integritas",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Indikator integritas ASN paling tepat adalah...",
+  "options": [
+   "Konsisten antara ucapan dan tindakan serta taat aturan",
+   "Selalu setuju dengan atasan",
+   "Menyelesaikan tugas tepat waktu saja",
+   "Diam saat melihat pelanggaran",
+   "Mengutamakan teman satu daerah"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-145",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Bela Negara",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Kegiatan paling mencerminkan bela negara bagi ASN?",
+  "options": [
+   "Melayani warga dengan disiplin dan penuh tanggung jawab",
+   "Ikut latihan militer saja",
+   "Memasang bendera setiap hari",
+   "Mengikuti upacara setiap Senin",
+   "Menghafal Pancasila"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-146",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Bela Negara",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Nilai dasar bela negara yang mencerminkan disiplin dan kesiapan mental?",
+  "options": [
+   "Kemampuan awal belanegara",
+   "Cinta tanah air",
+   "Rela berkorban",
+   "Setia pada Pancasila",
+   "Kesadaran berbangsa"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-147",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Empat Konsensus Kebangsaan",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Empat konsensus kebangsaan Indonesia adalah...",
+  "options": [
+   "Pancasila, UUD 1945, NKRI, Bhinneka Tunggal Ika",
+   "Pancasila, Sumpah Pemuda, NKRI, Bhinneka Tunggal Ika",
+   "Pancasila, UUD, Piagam Jakarta, NKRI",
+   "Pancasila, UUD 1945, Dekrit 1959, NKRI",
+   "Pancasila, Sumpah Pemuda, UUD, NKRI"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-148",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Empat Konsensus Kebangsaan",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Makna Bhinneka Tunggal Ika adalah...",
+  "options": [
+   "Berbeda-beda tetapi tetap satu",
+   "Satu bangsa satu bahasa",
+   "Bersatu dalam satu ideologi",
+   "Kesatuan wilayah NKRI",
+   "Musyawarah mufakat"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-149",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Bahasa Indonesia",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Kalimat baku yang tepat adalah...",
+  "options": [
+   "Para peserta diharapkan hadir tepat waktu.",
+   "Para peserta-peserta diharapkan hadir tepat waktu.",
+   "Para peserta diharapkan hadir tepat waktunya.",
+   "Para peserta-peserta diharapkan hadir.",
+   "Para peserta diharapkan tepat waktu hadir."
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-150",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Bahasa Indonesia",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Kata baku yang benar adalah...",
+  "options": [
+   "analisis",
+   "analisa",
+   "apotik",
+   "praktek",
+   "jaman"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-151",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Nasionalisme",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Sikap yang mencerminkan nasionalisme dalam kerja ASN?",
+  "options": [
+   "Mengutamakan produk dalam negeri sambil tetap terbuka",
+   "Menganggap suku sendiri paling unggul",
+   "Menolak semua budaya asing",
+   "Bekerja sendiri tanpa tim",
+   "Mengabaikan aturan demi kepentingan bangsa"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-152",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Nasionalisme",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Lambang nasionalisme Indonesia yang tepat?",
+  "options": [
+   "Sumpah Pemuda 1928",
+   "Piagam Jakarta",
+   "Konferensi Meja Bundar",
+   "Pemilu 1955",
+   "Dekrit Presiden 1959"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-153",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Integritas",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "ASN menolak suap dari pengusaha meski proyeknya mendesak. Nilai yang ditunjukkan?",
+  "options": [
+   "Integritas",
+   "Nasionalisme",
+   "Bela Negara",
+   "Loyalitas buta",
+   "Harmonis"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-154",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Integritas",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Indikator integritas ASN paling tepat adalah...",
+  "options": [
+   "Konsisten antara ucapan dan tindakan serta taat aturan",
+   "Selalu setuju dengan atasan",
+   "Menyelesaikan tugas tepat waktu saja",
+   "Diam saat melihat pelanggaran",
+   "Mengutamakan teman satu daerah"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-155",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Bela Negara",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Kegiatan paling mencerminkan bela negara bagi ASN?",
+  "options": [
+   "Melayani warga dengan disiplin dan penuh tanggung jawab",
+   "Ikut latihan militer saja",
+   "Memasang bendera setiap hari",
+   "Mengikuti upacara setiap Senin",
+   "Menghafal Pancasila"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-156",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Bela Negara",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Nilai dasar bela negara yang mencerminkan disiplin dan kesiapan mental?",
+  "options": [
+   "Kemampuan awal belanegara",
+   "Cinta tanah air",
+   "Rela berkorban",
+   "Setia pada Pancasila",
+   "Kesadaran berbangsa"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-157",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Empat Konsensus Kebangsaan",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Empat konsensus kebangsaan Indonesia adalah...",
+  "options": [
+   "Pancasila, UUD 1945, NKRI, Bhinneka Tunggal Ika",
+   "Pancasila, Sumpah Pemuda, NKRI, Bhinneka Tunggal Ika",
+   "Pancasila, UUD, Piagam Jakarta, NKRI",
+   "Pancasila, UUD 1945, Dekrit 1959, NKRI",
+   "Pancasila, Sumpah Pemuda, UUD, NKRI"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-158",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Empat Konsensus Kebangsaan",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Makna Bhinneka Tunggal Ika adalah...",
+  "options": [
+   "Berbeda-beda tetapi tetap satu",
+   "Satu bangsa satu bahasa",
+   "Bersatu dalam satu ideologi",
+   "Kesatuan wilayah NKRI",
+   "Musyawarah mufakat"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-159",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Bahasa Indonesia",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Kalimat baku yang tepat adalah...",
+  "options": [
+   "Para peserta diharapkan hadir tepat waktu.",
+   "Para peserta-peserta diharapkan hadir tepat waktu.",
+   "Para peserta diharapkan hadir tepat waktunya.",
+   "Para peserta-peserta diharapkan hadir.",
+   "Para peserta diharapkan tepat waktu hadir."
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-160",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TWK",
+  "subcategory": "Bahasa Indonesia",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "Kata baku yang benar adalah...",
+  "options": [
+   "analisis",
+   "analisa",
+   "apotik",
+   "praktek",
+   "jaman"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Kenali inti konsep.",
+   "Pilih opsi paling sesuai definisi."
+  ],
+  "distractorAnalysis": "Opsi lain keliru konsep atau tidak lengkap.",
+  "keyTakeaway": "Hafalkan definisi kunci PERASPI/4 konsensus."
+ },
+ {
+  "id": "gen-cpns-161",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "subcategory": "Pelayanan Publik",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "[Pelayanan Publik] Situasi: Warga mengantre lama sementara sistem antrean rusak. Sikap terbaik Anda?",
+  "options": [
+   "Segera membantu dengan ramah, solutif, dan tetap sesuai SOP",
+   "Menunggu perintah atasan",
+   "Mengerjakan sendiri tanpa koordinasi",
+   "Menghindari teknologi baru",
+   "Menunggu urusan selesai sendiri",
+   "Menyalahkan pihak lain bila gagal"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Nilai setiap opsi 1–5 sesuai aspek.",
+   "Opsi paling proaktif, solutif, dan tetap taat aturan = 5."
+  ],
+  "distractorAnalysis": "Opsi pasif atau lepas tanggung jawab bernilai rendah.",
+  "keyTakeaway": "Aspek Pelayanan Publik dinilai mandiri per opsi."
+ },
+ {
+  "id": "gen-cpns-162",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "subcategory": "Pelayanan Publik",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "[Pelayanan Publik] Situasi: Warga mengantre lama sementara sistem antrean rusak. Sikap terbaik Anda?",
+  "options": [
+   "Segera membantu dengan ramah, solutif, dan tetap sesuai SOP",
+   "Menyalahkan pihak lain bila gagal",
+   "Menunggu urusan selesai sendiri",
+   "Menghindari teknologi baru",
+   "Mengerjakan sendiri tanpa koordinasi",
+   "Menunggu perintah atasan"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Nilai setiap opsi 1–5 sesuai aspek.",
+   "Opsi paling proaktif, solutif, dan tetap taat aturan = 5."
+  ],
+  "distractorAnalysis": "Opsi pasif atau lepas tanggung jawab bernilai rendah.",
+  "keyTakeaway": "Aspek Pelayanan Publik dinilai mandiri per opsi."
+ },
+ {
+  "id": "gen-cpns-163",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "subcategory": "Pelayanan Publik",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "[Pelayanan Publik] Situasi: Lansia kesulitan mengurus berkas karena tidak paham formulir. Sikap terbaik Anda?",
+  "options": [
+   "Menghindari teknologi baru",
+   "Menunggu perintah atasan",
+   "Mengerjakan sendiri tanpa koordinasi",
+   "Segera membantu dengan ramah, solutif, dan tetap sesuai SOP",
+   "Menunggu urusan selesai sendiri",
+   "Menyalahkan pihak lain bila gagal"
+  ],
+  "correctIndex": 3,
+  "stepByStep": [
+   "Nilai setiap opsi 1–5 sesuai aspek.",
+   "Opsi paling proaktif, solutif, dan tetap taat aturan = 5."
+  ],
+  "distractorAnalysis": "Opsi pasif atau lepas tanggung jawab bernilai rendah.",
+  "keyTakeaway": "Aspek Pelayanan Publik dinilai mandiri per opsi."
+ },
+ {
+  "id": "gen-cpns-164",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "subcategory": "Pelayanan Publik",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "[Pelayanan Publik] Situasi: Lansia kesulitan mengurus berkas karena tidak paham formulir. Sikap terbaik Anda?",
+  "options": [
+   "Menunggu urusan selesai sendiri",
+   "Menyalahkan pihak lain bila gagal",
+   "Segera membantu dengan ramah, solutif, dan tetap sesuai SOP",
+   "Menghindari teknologi baru",
+   "Mengerjakan sendiri tanpa koordinasi",
+   "Menunggu perintah atasan"
+  ],
+  "correctIndex": 2,
+  "stepByStep": [
+   "Nilai setiap opsi 1–5 sesuai aspek.",
+   "Opsi paling proaktif, solutif, dan tetap taat aturan = 5."
+  ],
+  "distractorAnalysis": "Opsi pasif atau lepas tanggung jawab bernilai rendah.",
+  "keyTakeaway": "Aspek Pelayanan Publik dinilai mandiri per opsi."
+ },
+ {
+  "id": "gen-cpns-165",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "subcategory": "Pelayanan Publik",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "[Pelayanan Publik] Situasi: Warga mengeluh pelayanan lambat di jam sibuk. Sikap terbaik Anda?",
+  "options": [
+   "Mengerjakan sendiri tanpa koordinasi",
+   "Menunggu perintah atasan",
+   "Segera membantu dengan ramah, solutif, dan tetap sesuai SOP",
+   "Menghindari teknologi baru",
+   "Menunggu urusan selesai sendiri",
+   "Menyalahkan pihak lain bila gagal"
+  ],
+  "correctIndex": 2,
+  "stepByStep": [
+   "Nilai setiap opsi 1–5 sesuai aspek.",
+   "Opsi paling proaktif, solutif, dan tetap taat aturan = 5."
+  ],
+  "distractorAnalysis": "Opsi pasif atau lepas tanggung jawab bernilai rendah.",
+  "keyTakeaway": "Aspek Pelayanan Publik dinilai mandiri per opsi."
+ },
+ {
+  "id": "gen-cpns-166",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "subcategory": "Pelayanan Publik",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "[Pelayanan Publik] Situasi: Warga mengeluh pelayanan lambat di jam sibuk. Sikap terbaik Anda?",
+  "options": [
+   "Segera membantu dengan ramah, solutif, dan tetap sesuai SOP",
+   "Menyalahkan pihak lain bila gagal",
+   "Menunggu urusan selesai sendiri",
+   "Menghindari teknologi baru",
+   "Mengerjakan sendiri tanpa koordinasi",
+   "Menunggu perintah atasan"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Nilai setiap opsi 1–5 sesuai aspek.",
+   "Opsi paling proaktif, solutif, dan tetap taat aturan = 5."
+  ],
+  "distractorAnalysis": "Opsi pasif atau lepas tanggung jawab bernilai rendah.",
+  "keyTakeaway": "Aspek Pelayanan Publik dinilai mandiri per opsi."
+ },
+ {
+  "id": "gen-cpns-167",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "subcategory": "Pelayanan Publik",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "[Pelayanan Publik] Situasi: Pengunjung datang mendekati jam tutup dengan kebutuhan mendesak. Sikap terbaik Anda?",
+  "options": [
+   "Segera membantu dengan ramah, solutif, dan tetap sesuai SOP",
+   "Menunggu perintah atasan",
+   "Mengerjakan sendiri tanpa koordinasi",
+   "Menghindari teknologi baru",
+   "Menunggu urusan selesai sendiri",
+   "Menyalahkan pihak lain bila gagal"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Nilai setiap opsi 1–5 sesuai aspek.",
+   "Opsi paling proaktif, solutif, dan tetap taat aturan = 5."
+  ],
+  "distractorAnalysis": "Opsi pasif atau lepas tanggung jawab bernilai rendah.",
+  "keyTakeaway": "Aspek Pelayanan Publik dinilai mandiri per opsi."
+ },
+ {
+  "id": "gen-cpns-168",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "subcategory": "Pelayanan Publik",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "[Pelayanan Publik] Situasi: Pengunjung datang mendekati jam tutup dengan kebutuhan mendesak. Sikap terbaik Anda?",
+  "options": [
+   "Segera membantu dengan ramah, solutif, dan tetap sesuai SOP",
+   "Menyalahkan pihak lain bila gagal",
+   "Menunggu urusan selesai sendiri",
+   "Menghindari teknologi baru",
+   "Mengerjakan sendiri tanpa koordinasi",
+   "Menunggu perintah atasan"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Nilai setiap opsi 1–5 sesuai aspek.",
+   "Opsi paling proaktif, solutif, dan tetap taat aturan = 5."
+  ],
+  "distractorAnalysis": "Opsi pasif atau lepas tanggung jawab bernilai rendah.",
+  "keyTakeaway": "Aspek Pelayanan Publik dinilai mandiri per opsi."
+ },
+ {
+  "id": "gen-cpns-169",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "subcategory": "Pelayanan Publik",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "[Pelayanan Publik] Situasi: Satu warga marah karena berkasnya salah prosedur. Sikap terbaik Anda?",
+  "options": [
+   "Menunggu perintah atasan",
+   "Segera membantu dengan ramah, solutif, dan tetap sesuai SOP",
+   "Mengerjakan sendiri tanpa koordinasi",
+   "Menghindari teknologi baru",
+   "Menunggu urusan selesai sendiri",
+   "Menyalahkan pihak lain bila gagal"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Nilai setiap opsi 1–5 sesuai aspek.",
+   "Opsi paling proaktif, solutif, dan tetap taat aturan = 5."
+  ],
+  "distractorAnalysis": "Opsi pasif atau lepas tanggung jawab bernilai rendah.",
+  "keyTakeaway": "Aspek Pelayanan Publik dinilai mandiri per opsi."
+ },
+ {
+  "id": "gen-cpns-170",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "subcategory": "Pelayanan Publik",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "[Pelayanan Publik] Situasi: Satu warga marah karena berkasnya salah prosedur. Sikap terbaik Anda?",
+  "options": [
+   "Menghindari teknologi baru",
+   "Menyalahkan pihak lain bila gagal",
+   "Menunggu urusan selesai sendiri",
+   "Segera membantu dengan ramah, solutif, dan tetap sesuai SOP",
+   "Mengerjakan sendiri tanpa koordinasi",
+   "Menunggu perintah atasan"
+  ],
+  "correctIndex": 3,
+  "stepByStep": [
+   "Nilai setiap opsi 1–5 sesuai aspek.",
+   "Opsi paling proaktif, solutif, dan tetap taat aturan = 5."
+  ],
+  "distractorAnalysis": "Opsi pasif atau lepas tanggung jawab bernilai rendah.",
+  "keyTakeaway": "Aspek Pelayanan Publik dinilai mandiri per opsi."
+ },
+ {
+  "id": "gen-cpns-171",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "subcategory": "Jejaring Kerja",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "[Jejaring Kerja] Situasi: Unit lain butuh data yang Anda miliki untuk laporan bersama. Sikap terbaik Anda?",
+  "options": [
+   "Menunggu perintah atasan",
+   "Proaktif menghubungi unit terkait dan berbagi data lintas instansi",
+   "Mengerjakan sendiri tanpa koordinasi",
+   "Menghindari teknologi baru",
+   "Menunggu urusan selesai sendiri",
+   "Menyalahkan pihak lain bila gagal"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Nilai setiap opsi 1–5 sesuai aspek.",
+   "Opsi paling proaktif, solutif, dan tetap taat aturan = 5."
+  ],
+  "distractorAnalysis": "Opsi pasif atau lepas tanggung jawab bernilai rendah.",
+  "keyTakeaway": "Aspek Jejaring Kerja dinilai mandiri per opsi."
+ },
+ {
+  "id": "gen-cpns-172",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "subcategory": "Jejaring Kerja",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "[Jejaring Kerja] Situasi: Unit lain butuh data yang Anda miliki untuk laporan bersama. Sikap terbaik Anda?",
+  "options": [
+   "Menghindari teknologi baru",
+   "Menyalahkan pihak lain bila gagal",
+   "Menunggu urusan selesai sendiri",
+   "Proaktif menghubungi unit terkait dan berbagi data lintas instansi",
+   "Mengerjakan sendiri tanpa koordinasi",
+   "Menunggu perintah atasan"
+  ],
+  "correctIndex": 3,
+  "stepByStep": [
+   "Nilai setiap opsi 1–5 sesuai aspek.",
+   "Opsi paling proaktif, solutif, dan tetap taat aturan = 5."
+  ],
+  "distractorAnalysis": "Opsi pasif atau lepas tanggung jawab bernilai rendah.",
+  "keyTakeaway": "Aspek Jejaring Kerja dinilai mandiri per opsi."
+ },
+ {
+  "id": "gen-cpns-173",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "subcategory": "Jejaring Kerja",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "[Jejaring Kerja] Situasi: Atasan dari dinas lain meminta koordinasi lintas sektor. Sikap terbaik Anda?",
+  "options": [
+   "Mengerjakan sendiri tanpa koordinasi",
+   "Menunggu perintah atasan",
+   "Proaktif menghubungi unit terkait dan berbagi data lintas instansi",
+   "Menghindari teknologi baru",
+   "Menunggu urusan selesai sendiri",
+   "Menyalahkan pihak lain bila gagal"
+  ],
+  "correctIndex": 2,
+  "stepByStep": [
+   "Nilai setiap opsi 1–5 sesuai aspek.",
+   "Opsi paling proaktif, solutif, dan tetap taat aturan = 5."
+  ],
+  "distractorAnalysis": "Opsi pasif atau lepas tanggung jawab bernilai rendah.",
+  "keyTakeaway": "Aspek Jejaring Kerja dinilai mandiri per opsi."
+ },
+ {
+  "id": "gen-cpns-174",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "subcategory": "Jejaring Kerja",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "[Jejaring Kerja] Situasi: Atasan dari dinas lain meminta koordinasi lintas sektor. Sikap terbaik Anda?",
+  "options": [
+   "Menghindari teknologi baru",
+   "Menyalahkan pihak lain bila gagal",
+   "Menunggu urusan selesai sendiri",
+   "Proaktif menghubungi unit terkait dan berbagi data lintas instansi",
+   "Mengerjakan sendiri tanpa koordinasi",
+   "Menunggu perintah atasan"
+  ],
+  "correctIndex": 3,
+  "stepByStep": [
+   "Nilai setiap opsi 1–5 sesuai aspek.",
+   "Opsi paling proaktif, solutif, dan tetap taat aturan = 5."
+  ],
+  "distractorAnalysis": "Opsi pasif atau lepas tanggung jawab bernilai rendah.",
+  "keyTakeaway": "Aspek Jejaring Kerja dinilai mandiri per opsi."
+ },
+ {
+  "id": "gen-cpns-175",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "subcategory": "Jejaring Kerja",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "[Jejaring Kerja] Situasi: Rekan dari instansi berbeda kesulitan menghubungi bagian terkait. Sikap terbaik Anda?",
+  "options": [
+   "Menunggu perintah atasan",
+   "Proaktif menghubungi unit terkait dan berbagi data lintas instansi",
+   "Mengerjakan sendiri tanpa koordinasi",
+   "Menghindari teknologi baru",
+   "Menunggu urusan selesai sendiri",
+   "Menyalahkan pihak lain bila gagal"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Nilai setiap opsi 1–5 sesuai aspek.",
+   "Opsi paling proaktif, solutif, dan tetap taat aturan = 5."
+  ],
+  "distractorAnalysis": "Opsi pasif atau lepas tanggung jawab bernilai rendah.",
+  "keyTakeaway": "Aspek Jejaring Kerja dinilai mandiri per opsi."
+ },
+ {
+  "id": "gen-cpns-176",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "subcategory": "Jejaring Kerja",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "[Jejaring Kerja] Situasi: Rekan dari instansi berbeda kesulitan menghubungi bagian terkait. Sikap terbaik Anda?",
+  "options": [
+   "Menunggu urusan selesai sendiri",
+   "Menyalahkan pihak lain bila gagal",
+   "Proaktif menghubungi unit terkait dan berbagi data lintas instansi",
+   "Menghindari teknologi baru",
+   "Mengerjakan sendiri tanpa koordinasi",
+   "Menunggu perintah atasan"
+  ],
+  "correctIndex": 2,
+  "stepByStep": [
+   "Nilai setiap opsi 1–5 sesuai aspek.",
+   "Opsi paling proaktif, solutif, dan tetap taat aturan = 5."
+  ],
+  "distractorAnalysis": "Opsi pasif atau lepas tanggung jawab bernilai rendah.",
+  "keyTakeaway": "Aspek Jejaring Kerja dinilai mandiri per opsi."
+ },
+ {
+  "id": "gen-cpns-177",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "subcategory": "Jejaring Kerja",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "[Jejaring Kerja] Situasi: Proyek butuh kontribusi pemangku kepentingan eksternal. Sikap terbaik Anda?",
+  "options": [
+   "Mengerjakan sendiri tanpa koordinasi",
+   "Menunggu perintah atasan",
+   "Proaktif menghubungi unit terkait dan berbagi data lintas instansi",
+   "Menghindari teknologi baru",
+   "Menunggu urusan selesai sendiri",
+   "Menyalahkan pihak lain bila gagal"
+  ],
+  "correctIndex": 2,
+  "stepByStep": [
+   "Nilai setiap opsi 1–5 sesuai aspek.",
+   "Opsi paling proaktif, solutif, dan tetap taat aturan = 5."
+  ],
+  "distractorAnalysis": "Opsi pasif atau lepas tanggung jawab bernilai rendah.",
+  "keyTakeaway": "Aspek Jejaring Kerja dinilai mandiri per opsi."
+ },
+ {
+  "id": "gen-cpns-178",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "subcategory": "Jejaring Kerja",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "[Jejaring Kerja] Situasi: Proyek butuh kontribusi pemangku kepentingan eksternal. Sikap terbaik Anda?",
+  "options": [
+   "Menyalahkan pihak lain bila gagal",
+   "Proaktif menghubungi unit terkait dan berbagi data lintas instansi",
+   "Menunggu urusan selesai sendiri",
+   "Menghindari teknologi baru",
+   "Mengerjakan sendiri tanpa koordinasi",
+   "Menunggu perintah atasan"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Nilai setiap opsi 1–5 sesuai aspek.",
+   "Opsi paling proaktif, solutif, dan tetap taat aturan = 5."
+  ],
+  "distractorAnalysis": "Opsi pasif atau lepas tanggung jawab bernilai rendah.",
+  "keyTakeaway": "Aspek Jejaring Kerja dinilai mandiri per opsi."
+ },
+ {
+  "id": "gen-cpns-179",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "subcategory": "Jejaring Kerja",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "[Jejaring Kerja] Situasi: Terjadi tumpang tindih tugas antar-unit dalam kegiatan bersama. Sikap terbaik Anda?",
+  "options": [
+   "Proaktif menghubungi unit terkait dan berbagi data lintas instansi",
+   "Menunggu perintah atasan",
+   "Mengerjakan sendiri tanpa koordinasi",
+   "Menghindari teknologi baru",
+   "Menunggu urusan selesai sendiri",
+   "Menyalahkan pihak lain bila gagal"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Nilai setiap opsi 1–5 sesuai aspek.",
+   "Opsi paling proaktif, solutif, dan tetap taat aturan = 5."
+  ],
+  "distractorAnalysis": "Opsi pasif atau lepas tanggung jawab bernilai rendah.",
+  "keyTakeaway": "Aspek Jejaring Kerja dinilai mandiri per opsi."
+ },
+ {
+  "id": "gen-cpns-180",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "subcategory": "Jejaring Kerja",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "[Jejaring Kerja] Situasi: Terjadi tumpang tindih tugas antar-unit dalam kegiatan bersama. Sikap terbaik Anda?",
+  "options": [
+   "Menyalahkan pihak lain bila gagal",
+   "Proaktif menghubungi unit terkait dan berbagi data lintas instansi",
+   "Menunggu urusan selesai sendiri",
+   "Menghindari teknologi baru",
+   "Mengerjakan sendiri tanpa koordinasi",
+   "Menunggu perintah atasan"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Nilai setiap opsi 1–5 sesuai aspek.",
+   "Opsi paling proaktif, solutif, dan tetap taat aturan = 5."
+  ],
+  "distractorAnalysis": "Opsi pasif atau lepas tanggung jawab bernilai rendah.",
+  "keyTakeaway": "Aspek Jejaring Kerja dinilai mandiri per opsi."
+ },
+ {
+  "id": "gen-cpns-181",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "subcategory": "Sosial Budaya",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "[Sosial Budaya] Situasi: Rekan baru berasal dari daerah dengan adat berbeda. Sikap terbaik Anda?",
+  "options": [
+   "Menghampiri, menghargai perbedaan, dan berkomunikasi lintas budaya",
+   "Menunggu perintah atasan",
+   "Mengerjakan sendiri tanpa koordinasi",
+   "Menghindari teknologi baru",
+   "Menunggu urusan selesai sendiri",
+   "Menyalahkan pihak lain bila gagal"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Nilai setiap opsi 1–5 sesuai aspek.",
+   "Opsi paling proaktif, solutif, dan tetap taat aturan = 5."
+  ],
+  "distractorAnalysis": "Opsi pasif atau lepas tanggung jawab bernilai rendah.",
+  "keyTakeaway": "Aspek Sosial Budaya dinilai mandiri per opsi."
+ },
+ {
+  "id": "gen-cpns-182",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "subcategory": "Sosial Budaya",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "[Sosial Budaya] Situasi: Rekan baru berasal dari daerah dengan adat berbeda. Sikap terbaik Anda?",
+  "options": [
+   "Menyalahkan pihak lain bila gagal",
+   "Menghampiri, menghargai perbedaan, dan berkomunikasi lintas budaya",
+   "Menunggu urusan selesai sendiri",
+   "Menghindari teknologi baru",
+   "Mengerjakan sendiri tanpa koordinasi",
+   "Menunggu perintah atasan"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Nilai setiap opsi 1–5 sesuai aspek.",
+   "Opsi paling proaktif, solutif, dan tetap taat aturan = 5."
+  ],
+  "distractorAnalysis": "Opsi pasif atau lepas tanggung jawab bernilai rendah.",
+  "keyTakeaway": "Aspek Sosial Budaya dinilai mandiri per opsi."
+ },
+ {
+  "id": "gen-cpns-183",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "subcategory": "Sosial Budaya",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "[Sosial Budaya] Situasi: Kantor menerima tamu dengan bahasa dan kebiasaan lain. Sikap terbaik Anda?",
+  "options": [
+   "Menghampiri, menghargai perbedaan, dan berkomunikasi lintas budaya",
+   "Menunggu perintah atasan",
+   "Mengerjakan sendiri tanpa koordinasi",
+   "Menghindari teknologi baru",
+   "Menunggu urusan selesai sendiri",
+   "Menyalahkan pihak lain bila gagal"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Nilai setiap opsi 1–5 sesuai aspek.",
+   "Opsi paling proaktif, solutif, dan tetap taat aturan = 5."
+  ],
+  "distractorAnalysis": "Opsi pasif atau lepas tanggung jawab bernilai rendah.",
+  "keyTakeaway": "Aspek Sosial Budaya dinilai mandiri per opsi."
+ },
+ {
+  "id": "gen-cpns-184",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "subcategory": "Sosial Budaya",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "[Sosial Budaya] Situasi: Kantor menerima tamu dengan bahasa dan kebiasaan lain. Sikap terbaik Anda?",
+  "options": [
+   "Menghampiri, menghargai perbedaan, dan berkomunikasi lintas budaya",
+   "Menyalahkan pihak lain bila gagal",
+   "Menunggu urusan selesai sendiri",
+   "Menghindari teknologi baru",
+   "Mengerjakan sendiri tanpa koordinasi",
+   "Menunggu perintah atasan"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Nilai setiap opsi 1–5 sesuai aspek.",
+   "Opsi paling proaktif, solutif, dan tetap taat aturan = 5."
+  ],
+  "distractorAnalysis": "Opsi pasif atau lepas tanggung jawab bernilai rendah.",
+  "keyTakeaway": "Aspek Sosial Budaya dinilai mandiri per opsi."
+ },
+ {
+  "id": "gen-cpns-185",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "subcategory": "Sosial Budaya",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "[Sosial Budaya] Situasi: Diskusi tim memanas karena perbedaan pendapat budaya kerja. Sikap terbaik Anda?",
+  "options": [
+   "Menunggu urusan selesai sendiri",
+   "Menunggu perintah atasan",
+   "Mengerjakan sendiri tanpa koordinasi",
+   "Menghindari teknologi baru",
+   "Menghampiri, menghargai perbedaan, dan berkomunikasi lintas budaya",
+   "Menyalahkan pihak lain bila gagal"
+  ],
+  "correctIndex": 4,
+  "stepByStep": [
+   "Nilai setiap opsi 1–5 sesuai aspek.",
+   "Opsi paling proaktif, solutif, dan tetap taat aturan = 5."
+  ],
+  "distractorAnalysis": "Opsi pasif atau lepas tanggung jawab bernilai rendah.",
+  "keyTakeaway": "Aspek Sosial Budaya dinilai mandiri per opsi."
+ },
+ {
+  "id": "gen-cpns-186",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "subcategory": "Sosial Budaya",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "[Sosial Budaya] Situasi: Diskusi tim memanas karena perbedaan pendapat budaya kerja. Sikap terbaik Anda?",
+  "options": [
+   "Menghindari teknologi baru",
+   "Menyalahkan pihak lain bila gagal",
+   "Menunggu urusan selesai sendiri",
+   "Menghampiri, menghargai perbedaan, dan berkomunikasi lintas budaya",
+   "Mengerjakan sendiri tanpa koordinasi",
+   "Menunggu perintah atasan"
+  ],
+  "correctIndex": 3,
+  "stepByStep": [
+   "Nilai setiap opsi 1–5 sesuai aspek.",
+   "Opsi paling proaktif, solutif, dan tetap taat aturan = 5."
+  ],
+  "distractorAnalysis": "Opsi pasif atau lepas tanggung jawab bernilai rendah.",
+  "keyTakeaway": "Aspek Sosial Budaya dinilai mandiri per opsi."
+ },
+ {
+  "id": "gen-cpns-187",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "subcategory": "Sosial Budaya",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "[Sosial Budaya] Situasi: Anda ditugaskan ke daerah terpencil dengan norma setempat berbeda. Sikap terbaik Anda?",
+  "options": [
+   "Mengerjakan sendiri tanpa koordinasi",
+   "Menunggu perintah atasan",
+   "Menghampiri, menghargai perbedaan, dan berkomunikasi lintas budaya",
+   "Menghindari teknologi baru",
+   "Menunggu urusan selesai sendiri",
+   "Menyalahkan pihak lain bila gagal"
+  ],
+  "correctIndex": 2,
+  "stepByStep": [
+   "Nilai setiap opsi 1–5 sesuai aspek.",
+   "Opsi paling proaktif, solutif, dan tetap taat aturan = 5."
+  ],
+  "distractorAnalysis": "Opsi pasif atau lepas tanggung jawab bernilai rendah.",
+  "keyTakeaway": "Aspek Sosial Budaya dinilai mandiri per opsi."
+ },
+ {
+  "id": "gen-cpns-188",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "subcategory": "Sosial Budaya",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "[Sosial Budaya] Situasi: Anda ditugaskan ke daerah terpencil dengan norma setempat berbeda. Sikap terbaik Anda?",
+  "options": [
+   "Menghindari teknologi baru",
+   "Menyalahkan pihak lain bila gagal",
+   "Menunggu urusan selesai sendiri",
+   "Menghampiri, menghargai perbedaan, dan berkomunikasi lintas budaya",
+   "Mengerjakan sendiri tanpa koordinasi",
+   "Menunggu perintah atasan"
+  ],
+  "correctIndex": 3,
+  "stepByStep": [
+   "Nilai setiap opsi 1–5 sesuai aspek.",
+   "Opsi paling proaktif, solutif, dan tetap taat aturan = 5."
+  ],
+  "distractorAnalysis": "Opsi pasif atau lepas tanggung jawab bernilai rendah.",
+  "keyTakeaway": "Aspek Sosial Budaya dinilai mandiri per opsi."
+ },
+ {
+  "id": "gen-cpns-189",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "subcategory": "Sosial Budaya",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "[Sosial Budaya] Situasi: Ada perayaan adat yang bertepatan dengan jadwal rapat. Sikap terbaik Anda?",
+  "options": [
+   "Menghampiri, menghargai perbedaan, dan berkomunikasi lintas budaya",
+   "Menunggu perintah atasan",
+   "Mengerjakan sendiri tanpa koordinasi",
+   "Menghindari teknologi baru",
+   "Menunggu urusan selesai sendiri",
+   "Menyalahkan pihak lain bila gagal"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Nilai setiap opsi 1–5 sesuai aspek.",
+   "Opsi paling proaktif, solutif, dan tetap taat aturan = 5."
+  ],
+  "distractorAnalysis": "Opsi pasif atau lepas tanggung jawab bernilai rendah.",
+  "keyTakeaway": "Aspek Sosial Budaya dinilai mandiri per opsi."
+ },
+ {
+  "id": "gen-cpns-190",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "subcategory": "Sosial Budaya",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "[Sosial Budaya] Situasi: Ada perayaan adat yang bertepatan dengan jadwal rapat. Sikap terbaik Anda?",
+  "options": [
+   "Mengerjakan sendiri tanpa koordinasi",
+   "Menyalahkan pihak lain bila gagal",
+   "Menunggu urusan selesai sendiri",
+   "Menghindari teknologi baru",
+   "Menghampiri, menghargai perbedaan, dan berkomunikasi lintas budaya",
+   "Menunggu perintah atasan"
+  ],
+  "correctIndex": 4,
+  "stepByStep": [
+   "Nilai setiap opsi 1–5 sesuai aspek.",
+   "Opsi paling proaktif, solutif, dan tetap taat aturan = 5."
+  ],
+  "distractorAnalysis": "Opsi pasif atau lepas tanggung jawab bernilai rendah.",
+  "keyTakeaway": "Aspek Sosial Budaya dinilai mandiri per opsi."
+ },
+ {
+  "id": "gen-cpns-191",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "subcategory": "Adaptasi terhadap Perkembangan TIK",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "[Adaptasi terhadap Perkembangan TIK] Situasi: Kantor beralih ke sistem aplikasi layanan digital baru. Sikap terbaik Anda?",
+  "options": [
+   "Menunggu urusan selesai sendiri",
+   "Menunggu perintah atasan",
+   "Mengerjakan sendiri tanpa koordinasi",
+   "Menghindari teknologi baru",
+   "Cepat mempelajari aplikasi baru dan memanfaatkannya untuk layanan",
+   "Menyalahkan pihak lain bila gagal"
+  ],
+  "correctIndex": 4,
+  "stepByStep": [
+   "Nilai setiap opsi 1–5 sesuai aspek.",
+   "Opsi paling proaktif, solutif, dan tetap taat aturan = 5."
+  ],
+  "distractorAnalysis": "Opsi pasif atau lepas tanggung jawab bernilai rendah.",
+  "keyTakeaway": "Aspek Adaptasi terhadap Perkembangan TIK dinilai mandiri per opsi."
+ },
+ {
+  "id": "gen-cpns-192",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "subcategory": "Adaptasi terhadap Perkembangan TIK",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "[Adaptasi terhadap Perkembangan TIK] Situasi: Kantor beralih ke sistem aplikasi layanan digital baru. Sikap terbaik Anda?",
+  "options": [
+   "Mengerjakan sendiri tanpa koordinasi",
+   "Menyalahkan pihak lain bila gagal",
+   "Menunggu urusan selesai sendiri",
+   "Menghindari teknologi baru",
+   "Cepat mempelajari aplikasi baru dan memanfaatkannya untuk layanan",
+   "Menunggu perintah atasan"
+  ],
+  "correctIndex": 4,
+  "stepByStep": [
+   "Nilai setiap opsi 1–5 sesuai aspek.",
+   "Opsi paling proaktif, solutif, dan tetap taat aturan = 5."
+  ],
+  "distractorAnalysis": "Opsi pasif atau lepas tanggung jawab bernilai rendah.",
+  "keyTakeaway": "Aspek Adaptasi terhadap Perkembangan TIK dinilai mandiri per opsi."
+ },
+ {
+  "id": "gen-cpns-193",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "subcategory": "Adaptasi terhadap Perkembangan TIK",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "[Adaptasi terhadap Perkembangan TIK] Situasi: Sistem manual diganti dashboard daring untuk pelaporan. Sikap terbaik Anda?",
+  "options": [
+   "Menghindari teknologi baru",
+   "Menunggu perintah atasan",
+   "Mengerjakan sendiri tanpa koordinasi",
+   "Cepat mempelajari aplikasi baru dan memanfaatkannya untuk layanan",
+   "Menunggu urusan selesai sendiri",
+   "Menyalahkan pihak lain bila gagal"
+  ],
+  "correctIndex": 3,
+  "stepByStep": [
+   "Nilai setiap opsi 1–5 sesuai aspek.",
+   "Opsi paling proaktif, solutif, dan tetap taat aturan = 5."
+  ],
+  "distractorAnalysis": "Opsi pasif atau lepas tanggung jawab bernilai rendah.",
+  "keyTakeaway": "Aspek Adaptasi terhadap Perkembangan TIK dinilai mandiri per opsi."
+ },
+ {
+  "id": "gen-cpns-194",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "subcategory": "Adaptasi terhadap Perkembangan TIK",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "[Adaptasi terhadap Perkembangan TIK] Situasi: Sistem manual diganti dashboard daring untuk pelaporan. Sikap terbaik Anda?",
+  "options": [
+   "Menyalahkan pihak lain bila gagal",
+   "Cepat mempelajari aplikasi baru dan memanfaatkannya untuk layanan",
+   "Menunggu urusan selesai sendiri",
+   "Menghindari teknologi baru",
+   "Mengerjakan sendiri tanpa koordinasi",
+   "Menunggu perintah atasan"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Nilai setiap opsi 1–5 sesuai aspek.",
+   "Opsi paling proaktif, solutif, dan tetap taat aturan = 5."
+  ],
+  "distractorAnalysis": "Opsi pasif atau lepas tanggung jawab bernilai rendah.",
+  "keyTakeaway": "Aspek Adaptasi terhadap Perkembangan TIK dinilai mandiri per opsi."
+ },
+ {
+  "id": "gen-cpns-195",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "subcategory": "Adaptasi terhadap Perkembangan TIK",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "[Adaptasi terhadap Perkembangan TIK] Situasi: Rapat mendadak diadakan secara daring. Sikap terbaik Anda?",
+  "options": [
+   "Cepat mempelajari aplikasi baru dan memanfaatkannya untuk layanan",
+   "Menunggu perintah atasan",
+   "Mengerjakan sendiri tanpa koordinasi",
+   "Menghindari teknologi baru",
+   "Menunggu urusan selesai sendiri",
+   "Menyalahkan pihak lain bila gagal"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Nilai setiap opsi 1–5 sesuai aspek.",
+   "Opsi paling proaktif, solutif, dan tetap taat aturan = 5."
+  ],
+  "distractorAnalysis": "Opsi pasif atau lepas tanggung jawab bernilai rendah.",
+  "keyTakeaway": "Aspek Adaptasi terhadap Perkembangan TIK dinilai mandiri per opsi."
+ },
+ {
+  "id": "gen-cpns-196",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "subcategory": "Adaptasi terhadap Perkembangan TIK",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "[Adaptasi terhadap Perkembangan TIK] Situasi: Rapat mendadak diadakan secara daring. Sikap terbaik Anda?",
+  "options": [
+   "Mengerjakan sendiri tanpa koordinasi",
+   "Menyalahkan pihak lain bila gagal",
+   "Menunggu urusan selesai sendiri",
+   "Menghindari teknologi baru",
+   "Cepat mempelajari aplikasi baru dan memanfaatkannya untuk layanan",
+   "Menunggu perintah atasan"
+  ],
+  "correctIndex": 4,
+  "stepByStep": [
+   "Nilai setiap opsi 1–5 sesuai aspek.",
+   "Opsi paling proaktif, solutif, dan tetap taat aturan = 5."
+  ],
+  "distractorAnalysis": "Opsi pasif atau lepas tanggung jawab bernilai rendah.",
+  "keyTakeaway": "Aspek Adaptasi terhadap Perkembangan TIK dinilai mandiri per opsi."
+ },
+ {
+  "id": "gen-cpns-197",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "subcategory": "Adaptasi terhadap Perkembangan TIK",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "[Adaptasi terhadap Perkembangan TIK] Situasi: Arsip fisik dimigrasikan ke penyimpanan awan. Sikap terbaik Anda?",
+  "options": [
+   "Menunggu urusan selesai sendiri",
+   "Menunggu perintah atasan",
+   "Mengerjakan sendiri tanpa koordinasi",
+   "Menghindari teknologi baru",
+   "Cepat mempelajari aplikasi baru dan memanfaatkannya untuk layanan",
+   "Menyalahkan pihak lain bila gagal"
+  ],
+  "correctIndex": 4,
+  "stepByStep": [
+   "Nilai setiap opsi 1–5 sesuai aspek.",
+   "Opsi paling proaktif, solutif, dan tetap taat aturan = 5."
+  ],
+  "distractorAnalysis": "Opsi pasif atau lepas tanggung jawab bernilai rendah.",
+  "keyTakeaway": "Aspek Adaptasi terhadap Perkembangan TIK dinilai mandiri per opsi."
+ },
+ {
+  "id": "gen-cpns-198",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "subcategory": "Adaptasi terhadap Perkembangan TIK",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "[Adaptasi terhadap Perkembangan TIK] Situasi: Arsip fisik dimigrasikan ke penyimpanan awan. Sikap terbaik Anda?",
+  "options": [
+   "Mengerjakan sendiri tanpa koordinasi",
+   "Menyalahkan pihak lain bila gagal",
+   "Menunggu urusan selesai sendiri",
+   "Menghindari teknologi baru",
+   "Cepat mempelajari aplikasi baru dan memanfaatkannya untuk layanan",
+   "Menunggu perintah atasan"
+  ],
+  "correctIndex": 4,
+  "stepByStep": [
+   "Nilai setiap opsi 1–5 sesuai aspek.",
+   "Opsi paling proaktif, solutif, dan tetap taat aturan = 5."
+  ],
+  "distractorAnalysis": "Opsi pasif atau lepas tanggung jawab bernilai rendah.",
+  "keyTakeaway": "Aspek Adaptasi terhadap Perkembangan TIK dinilai mandiri per opsi."
+ },
+ {
+  "id": "gen-cpns-199",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "subcategory": "Adaptasi terhadap Perkembangan TIK",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "[Adaptasi terhadap Perkembangan TIK] Situasi: Muncul aplikasi baru untuk entri data layanan publik. Sikap terbaik Anda?",
+  "options": [
+   "Menunggu urusan selesai sendiri",
+   "Menunggu perintah atasan",
+   "Mengerjakan sendiri tanpa koordinasi",
+   "Menghindari teknologi baru",
+   "Cepat mempelajari aplikasi baru dan memanfaatkannya untuk layanan",
+   "Menyalahkan pihak lain bila gagal"
+  ],
+  "correctIndex": 4,
+  "stepByStep": [
+   "Nilai setiap opsi 1–5 sesuai aspek.",
+   "Opsi paling proaktif, solutif, dan tetap taat aturan = 5."
+  ],
+  "distractorAnalysis": "Opsi pasif atau lepas tanggung jawab bernilai rendah.",
+  "keyTakeaway": "Aspek Adaptasi terhadap Perkembangan TIK dinilai mandiri per opsi."
+ },
+ {
+  "id": "gen-cpns-200",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "subcategory": "Adaptasi terhadap Perkembangan TIK",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "[Adaptasi terhadap Perkembangan TIK] Situasi: Muncul aplikasi baru untuk entri data layanan publik. Sikap terbaik Anda?",
+  "options": [
+   "Cepat mempelajari aplikasi baru dan memanfaatkannya untuk layanan",
+   "Menyalahkan pihak lain bila gagal",
+   "Menunggu urusan selesai sendiri",
+   "Menghindari teknologi baru",
+   "Mengerjakan sendiri tanpa koordinasi",
+   "Menunggu perintah atasan"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Nilai setiap opsi 1–5 sesuai aspek.",
+   "Opsi paling proaktif, solutif, dan tetap taat aturan = 5."
+  ],
+  "distractorAnalysis": "Opsi pasif atau lepas tanggung jawab bernilai rendah.",
+  "keyTakeaway": "Aspek Adaptasi terhadap Perkembangan TIK dinilai mandiri per opsi."
+ },
+ {
+  "id": "gen-cpns-201",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "subcategory": "Profesionalisme",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "[Profesionalisme] Situasi: Tugas menumpuk menjelang tenggat laporan. Sikap terbaik Anda?",
+  "options": [
+   "Mengerjakan sendiri tanpa koordinasi",
+   "Menunggu perintah atasan",
+   "Bekerja tuntas, taat standar, dan siap mengoreksi kesalahan",
+   "Menghindari teknologi baru",
+   "Menunggu urusan selesai sendiri",
+   "Menyalahkan pihak lain bila gagal"
+  ],
+  "correctIndex": 2,
+  "stepByStep": [
+   "Nilai setiap opsi 1–5 sesuai aspek.",
+   "Opsi paling proaktif, solutif, dan tetap taat aturan = 5."
+  ],
+  "distractorAnalysis": "Opsi pasif atau lepas tanggung jawab bernilai rendah.",
+  "keyTakeaway": "Aspek Profesionalisme dinilai mandiri per opsi."
+ },
+ {
+  "id": "gen-cpns-202",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "subcategory": "Profesionalisme",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "[Profesionalisme] Situasi: Tugas menumpuk menjelang tenggat laporan. Sikap terbaik Anda?",
+  "options": [
+   "Menyalahkan pihak lain bila gagal",
+   "Bekerja tuntas, taat standar, dan siap mengoreksi kesalahan",
+   "Menunggu urusan selesai sendiri",
+   "Menghindari teknologi baru",
+   "Mengerjakan sendiri tanpa koordinasi",
+   "Menunggu perintah atasan"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Nilai setiap opsi 1–5 sesuai aspek.",
+   "Opsi paling proaktif, solutif, dan tetap taat aturan = 5."
+  ],
+  "distractorAnalysis": "Opsi pasif atau lepas tanggung jawab bernilai rendah.",
+  "keyTakeaway": "Aspek Profesionalisme dinilai mandiri per opsi."
+ },
+ {
+  "id": "gen-cpns-203",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "subcategory": "Profesionalisme",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "[Profesionalisme] Situasi: Rekan meminta bantuan saat Anda punya prioritas sendiri. Sikap terbaik Anda?",
+  "options": [
+   "Bekerja tuntas, taat standar, dan siap mengoreksi kesalahan",
+   "Menunggu perintah atasan",
+   "Mengerjakan sendiri tanpa koordinasi",
+   "Menghindari teknologi baru",
+   "Menunggu urusan selesai sendiri",
+   "Menyalahkan pihak lain bila gagal"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Nilai setiap opsi 1–5 sesuai aspek.",
+   "Opsi paling proaktif, solutif, dan tetap taat aturan = 5."
+  ],
+  "distractorAnalysis": "Opsi pasif atau lepas tanggung jawab bernilai rendah.",
+  "keyTakeaway": "Aspek Profesionalisme dinilai mandiri per opsi."
+ },
+ {
+  "id": "gen-cpns-204",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "subcategory": "Profesionalisme",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "[Profesionalisme] Situasi: Rekan meminta bantuan saat Anda punya prioritas sendiri. Sikap terbaik Anda?",
+  "options": [
+   "Menyalahkan pihak lain bila gagal",
+   "Bekerja tuntas, taat standar, dan siap mengoreksi kesalahan",
+   "Menunggu urusan selesai sendiri",
+   "Menghindari teknologi baru",
+   "Mengerjakan sendiri tanpa koordinasi",
+   "Menunggu perintah atasan"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Nilai setiap opsi 1–5 sesuai aspek.",
+   "Opsi paling proaktif, solutif, dan tetap taat aturan = 5."
+  ],
+  "distractorAnalysis": "Opsi pasif atau lepas tanggung jawab bernilai rendah.",
+  "keyTakeaway": "Aspek Profesionalisme dinilai mandiri per opsi."
+ },
+ {
+  "id": "gen-cpns-205",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "subcategory": "Profesionalisme",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "[Profesionalisme] Situasi: Atasan memberi tugas di luar keahlian Anda. Sikap terbaik Anda?",
+  "options": [
+   "Mengerjakan sendiri tanpa koordinasi",
+   "Menunggu perintah atasan",
+   "Bekerja tuntas, taat standar, dan siap mengoreksi kesalahan",
+   "Menghindari teknologi baru",
+   "Menunggu urusan selesai sendiri",
+   "Menyalahkan pihak lain bila gagal"
+  ],
+  "correctIndex": 2,
+  "stepByStep": [
+   "Nilai setiap opsi 1–5 sesuai aspek.",
+   "Opsi paling proaktif, solutif, dan tetap taat aturan = 5."
+  ],
+  "distractorAnalysis": "Opsi pasif atau lepas tanggung jawab bernilai rendah.",
+  "keyTakeaway": "Aspek Profesionalisme dinilai mandiri per opsi."
+ },
+ {
+  "id": "gen-cpns-206",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "subcategory": "Profesionalisme",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "[Profesionalisme] Situasi: Atasan memberi tugas di luar keahlian Anda. Sikap terbaik Anda?",
+  "options": [
+   "Menghindari teknologi baru",
+   "Menyalahkan pihak lain bila gagal",
+   "Menunggu urusan selesai sendiri",
+   "Bekerja tuntas, taat standar, dan siap mengoreksi kesalahan",
+   "Mengerjakan sendiri tanpa koordinasi",
+   "Menunggu perintah atasan"
+  ],
+  "correctIndex": 3,
+  "stepByStep": [
+   "Nilai setiap opsi 1–5 sesuai aspek.",
+   "Opsi paling proaktif, solutif, dan tetap taat aturan = 5."
+  ],
+  "distractorAnalysis": "Opsi pasif atau lepas tanggung jawab bernilai rendah.",
+  "keyTakeaway": "Aspek Profesionalisme dinilai mandiri per opsi."
+ },
+ {
+  "id": "gen-cpns-207",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "subcategory": "Profesionalisme",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "[Profesionalisme] Situasi: Kesalahan kerja ditemukan menjelang sidang laporan. Sikap terbaik Anda?",
+  "options": [
+   "Bekerja tuntas, taat standar, dan siap mengoreksi kesalahan",
+   "Menunggu perintah atasan",
+   "Mengerjakan sendiri tanpa koordinasi",
+   "Menghindari teknologi baru",
+   "Menunggu urusan selesai sendiri",
+   "Menyalahkan pihak lain bila gagal"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Nilai setiap opsi 1–5 sesuai aspek.",
+   "Opsi paling proaktif, solutif, dan tetap taat aturan = 5."
+  ],
+  "distractorAnalysis": "Opsi pasif atau lepas tanggung jawab bernilai rendah.",
+  "keyTakeaway": "Aspek Profesionalisme dinilai mandiri per opsi."
+ },
+ {
+  "id": "gen-cpns-208",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "subcategory": "Profesionalisme",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "[Profesionalisme] Situasi: Kesalahan kerja ditemukan menjelang sidang laporan. Sikap terbaik Anda?",
+  "options": [
+   "Bekerja tuntas, taat standar, dan siap mengoreksi kesalahan",
+   "Menyalahkan pihak lain bila gagal",
+   "Menunggu urusan selesai sendiri",
+   "Menghindari teknologi baru",
+   "Mengerjakan sendiri tanpa koordinasi",
+   "Menunggu perintah atasan"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Nilai setiap opsi 1–5 sesuai aspek.",
+   "Opsi paling proaktif, solutif, dan tetap taat aturan = 5."
+  ],
+  "distractorAnalysis": "Opsi pasif atau lepas tanggung jawab bernilai rendah.",
+  "keyTakeaway": "Aspek Profesionalisme dinilai mandiri per opsi."
+ },
+ {
+  "id": "gen-cpns-209",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "subcategory": "Profesionalisme",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "[Profesionalisme] Situasi: Anda diminta lembur mendadak jelang tenggat. Sikap terbaik Anda?",
+  "options": [
+   "Bekerja tuntas, taat standar, dan siap mengoreksi kesalahan",
+   "Menunggu perintah atasan",
+   "Mengerjakan sendiri tanpa koordinasi",
+   "Menghindari teknologi baru",
+   "Menunggu urusan selesai sendiri",
+   "Menyalahkan pihak lain bila gagal"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Nilai setiap opsi 1–5 sesuai aspek.",
+   "Opsi paling proaktif, solutif, dan tetap taat aturan = 5."
+  ],
+  "distractorAnalysis": "Opsi pasif atau lepas tanggung jawab bernilai rendah.",
+  "keyTakeaway": "Aspek Profesionalisme dinilai mandiri per opsi."
+ },
+ {
+  "id": "gen-cpns-210",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "subcategory": "Profesionalisme",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "[Profesionalisme] Situasi: Anda diminta lembur mendadak jelang tenggat. Sikap terbaik Anda?",
+  "options": [
+   "Menghindari teknologi baru",
+   "Menyalahkan pihak lain bila gagal",
+   "Menunggu urusan selesai sendiri",
+   "Bekerja tuntas, taat standar, dan siap mengoreksi kesalahan",
+   "Mengerjakan sendiri tanpa koordinasi",
+   "Menunggu perintah atasan"
+  ],
+  "correctIndex": 3,
+  "stepByStep": [
+   "Nilai setiap opsi 1–5 sesuai aspek.",
+   "Opsi paling proaktif, solutif, dan tetap taat aturan = 5."
+  ],
+  "distractorAnalysis": "Opsi pasif atau lepas tanggung jawab bernilai rendah.",
+  "keyTakeaway": "Aspek Profesionalisme dinilai mandiri per opsi."
+ },
+ {
+  "id": "gen-cpns-211",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "subcategory": "Anti Radikalisme",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "[Anti Radikalisme] Situasi: Rekan menyebar narasi kebencian di grup kantor. Sikap terbaik Anda?",
+  "options": [
+   "Menghindari teknologi baru",
+   "Menunggu perintah atasan",
+   "Mengerjakan sendiri tanpa koordinasi",
+   "Meluruskan dengan santun, argumentatif, dan menegaskan NKRI",
+   "Menunggu urusan selesai sendiri",
+   "Menyalahkan pihak lain bila gagal"
+  ],
+  "correctIndex": 3,
+  "stepByStep": [
+   "Nilai setiap opsi 1–5 sesuai aspek.",
+   "Opsi paling proaktif, solutif, dan tetap taat aturan = 5."
+  ],
+  "distractorAnalysis": "Opsi pasif atau lepas tanggung jawab bernilai rendah.",
+  "keyTakeaway": "Aspek Anti Radikalisme dinilai mandiri per opsi."
+ },
+ {
+  "id": "gen-cpns-212",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "subcategory": "Anti Radikalisme",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "[Anti Radikalisme] Situasi: Rekan menyebar narasi kebencian di grup kantor. Sikap terbaik Anda?",
+  "options": [
+   "Menyalahkan pihak lain bila gagal",
+   "Meluruskan dengan santun, argumentatif, dan menegaskan NKRI",
+   "Menunggu urusan selesai sendiri",
+   "Menghindari teknologi baru",
+   "Mengerjakan sendiri tanpa koordinasi",
+   "Menunggu perintah atasan"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Nilai setiap opsi 1–5 sesuai aspek.",
+   "Opsi paling proaktif, solutif, dan tetap taat aturan = 5."
+  ],
+  "distractorAnalysis": "Opsi pasif atau lepas tanggung jawab bernilai rendah.",
+  "keyTakeaway": "Aspek Anti Radikalisme dinilai mandiri per opsi."
+ },
+ {
+  "id": "gen-cpns-213",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "subcategory": "Anti Radikalisme",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "[Anti Radikalisme] Situasi: Beredar pesan berantai menyerukan tindakan ekstrem di media sosial. Sikap terbaik Anda?",
+  "options": [
+   "Menunggu urusan selesai sendiri",
+   "Menunggu perintah atasan",
+   "Mengerjakan sendiri tanpa koordinasi",
+   "Menghindari teknologi baru",
+   "Meluruskan dengan santun, argumentatif, dan menegaskan NKRI",
+   "Menyalahkan pihak lain bila gagal"
+  ],
+  "correctIndex": 4,
+  "stepByStep": [
+   "Nilai setiap opsi 1–5 sesuai aspek.",
+   "Opsi paling proaktif, solutif, dan tetap taat aturan = 5."
+  ],
+  "distractorAnalysis": "Opsi pasif atau lepas tanggung jawab bernilai rendah.",
+  "keyTakeaway": "Aspek Anti Radikalisme dinilai mandiri per opsi."
+ },
+ {
+  "id": "gen-cpns-214",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "subcategory": "Anti Radikalisme",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "[Anti Radikalisme] Situasi: Beredar pesan berantai menyerukan tindakan ekstrem di media sosial. Sikap terbaik Anda?",
+  "options": [
+   "Mengerjakan sendiri tanpa koordinasi",
+   "Menyalahkan pihak lain bila gagal",
+   "Menunggu urusan selesai sendiri",
+   "Menghindari teknologi baru",
+   "Meluruskan dengan santun, argumentatif, dan menegaskan NKRI",
+   "Menunggu perintah atasan"
+  ],
+  "correctIndex": 4,
+  "stepByStep": [
+   "Nilai setiap opsi 1–5 sesuai aspek.",
+   "Opsi paling proaktif, solutif, dan tetap taat aturan = 5."
+  ],
+  "distractorAnalysis": "Opsi pasif atau lepas tanggung jawab bernilai rendah.",
+  "keyTakeaway": "Aspek Anti Radikalisme dinilai mandiri per opsi."
+ },
+ {
+  "id": "gen-cpns-215",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "subcategory": "Anti Radikalisme",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "[Anti Radikalisme] Situasi: Ada ajakan menolak ideologi negara dalam diskusi publik. Sikap terbaik Anda?",
+  "options": [
+   "Meluruskan dengan santun, argumentatif, dan menegaskan NKRI",
+   "Menunggu perintah atasan",
+   "Mengerjakan sendiri tanpa koordinasi",
+   "Menghindari teknologi baru",
+   "Menunggu urusan selesai sendiri",
+   "Menyalahkan pihak lain bila gagal"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Nilai setiap opsi 1–5 sesuai aspek.",
+   "Opsi paling proaktif, solutif, dan tetap taat aturan = 5."
+  ],
+  "distractorAnalysis": "Opsi pasif atau lepas tanggung jawab bernilai rendah.",
+  "keyTakeaway": "Aspek Anti Radikalisme dinilai mandiri per opsi."
+ },
+ {
+  "id": "gen-cpns-216",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "subcategory": "Anti Radikalisme",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "[Anti Radikalisme] Situasi: Ada ajakan menolak ideologi negara dalam diskusi publik. Sikap terbaik Anda?",
+  "options": [
+   "Meluruskan dengan santun, argumentatif, dan menegaskan NKRI",
+   "Menyalahkan pihak lain bila gagal",
+   "Menunggu urusan selesai sendiri",
+   "Menghindari teknologi baru",
+   "Mengerjakan sendiri tanpa koordinasi",
+   "Menunggu perintah atasan"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Nilai setiap opsi 1–5 sesuai aspek.",
+   "Opsi paling proaktif, solutif, dan tetap taat aturan = 5."
+  ],
+  "distractorAnalysis": "Opsi pasif atau lepas tanggung jawab bernilai rendah.",
+  "keyTakeaway": "Aspek Anti Radikalisme dinilai mandiri per opsi."
+ },
+ {
+  "id": "gen-cpns-217",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "subcategory": "Anti Radikalisme",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "[Anti Radikalisme] Situasi: Rekan mengikuti paham yang menganggap kelompok lain salah. Sikap terbaik Anda?",
+  "options": [
+   "Meluruskan dengan santun, argumentatif, dan menegaskan NKRI",
+   "Menunggu perintah atasan",
+   "Mengerjakan sendiri tanpa koordinasi",
+   "Menghindari teknologi baru",
+   "Menunggu urusan selesai sendiri",
+   "Menyalahkan pihak lain bila gagal"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Nilai setiap opsi 1–5 sesuai aspek.",
+   "Opsi paling proaktif, solutif, dan tetap taat aturan = 5."
+  ],
+  "distractorAnalysis": "Opsi pasif atau lepas tanggung jawab bernilai rendah.",
+  "keyTakeaway": "Aspek Anti Radikalisme dinilai mandiri per opsi."
+ },
+ {
+  "id": "gen-cpns-218",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "subcategory": "Anti Radikalisme",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "[Anti Radikalisme] Situasi: Rekan mengikuti paham yang menganggap kelompok lain salah. Sikap terbaik Anda?",
+  "options": [
+   "Menyalahkan pihak lain bila gagal",
+   "Meluruskan dengan santun, argumentatif, dan menegaskan NKRI",
+   "Menunggu urusan selesai sendiri",
+   "Menghindari teknologi baru",
+   "Mengerjakan sendiri tanpa koordinasi",
+   "Menunggu perintah atasan"
+  ],
+  "correctIndex": 1,
+  "stepByStep": [
+   "Nilai setiap opsi 1–5 sesuai aspek.",
+   "Opsi paling proaktif, solutif, dan tetap taat aturan = 5."
+  ],
+  "distractorAnalysis": "Opsi pasif atau lepas tanggung jawab bernilai rendah.",
+  "keyTakeaway": "Aspek Anti Radikalisme dinilai mandiri per opsi."
+ },
+ {
+  "id": "gen-cpns-219",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "subcategory": "Anti Radikalisme",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "[Anti Radikalisme] Situasi: Terjadi provokasi pertentangan antar-golongan di lingkungan kerja. Sikap terbaik Anda?",
+  "options": [
+   "Meluruskan dengan santun, argumentatif, dan menegaskan NKRI",
+   "Menunggu perintah atasan",
+   "Mengerjakan sendiri tanpa koordinasi",
+   "Menghindari teknologi baru",
+   "Menunggu urusan selesai sendiri",
+   "Menyalahkan pihak lain bila gagal"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Nilai setiap opsi 1–5 sesuai aspek.",
+   "Opsi paling proaktif, solutif, dan tetap taat aturan = 5."
+  ],
+  "distractorAnalysis": "Opsi pasif atau lepas tanggung jawab bernilai rendah.",
+  "keyTakeaway": "Aspek Anti Radikalisme dinilai mandiri per opsi."
+ },
+ {
+  "id": "gen-cpns-220",
+  "track": "cpns",
+  "type": "single",
+  "subtest": "TKP",
+  "subcategory": "Anti Radikalisme",
+  "difficulty": "Standard",
+  "timeTargetSec": 60,
+  "stem": "[Anti Radikalisme] Situasi: Terjadi provokasi pertentangan antar-golongan di lingkungan kerja. Sikap terbaik Anda?",
+  "options": [
+   "Meluruskan dengan santun, argumentatif, dan menegaskan NKRI",
+   "Menyalahkan pihak lain bila gagal",
+   "Menunggu urusan selesai sendiri",
+   "Menghindari teknologi baru",
+   "Mengerjakan sendiri tanpa koordinasi",
+   "Menunggu perintah atasan"
+  ],
+  "correctIndex": 0,
+  "stepByStep": [
+   "Nilai setiap opsi 1–5 sesuai aspek.",
+   "Opsi paling proaktif, solutif, dan tetap taat aturan = 5."
+  ],
+  "distractorAnalysis": "Opsi pasif atau lepas tanggung jawab bernilai rendah.",
+  "keyTakeaway": "Aspek Anti Radikalisme dinilai mandiri per opsi."
  }
 ]

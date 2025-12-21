@@ -2,7 +2,7 @@
 // Kept as a tiny loader module so static builds don't parse ~200 KB up front.
 
 export const TRACK_IDS = ["utbk", "cpns", "kedinasan", "sma", "smp"];
-export const QUESTION_MANIFEST = { utbk: 107, cpns: 110, kedinasan: 27, sma: 22, smp: 22, total: 288 };
+export const QUESTION_MANIFEST = { utbk: 107, cpns: 330, kedinasan: 27, sma: 22, smp: 22, total: 508 };
 
 const cache = new Map();
 const inflight = new Map();

@@ -236,8 +236,12 @@ async function renderLobby(container, ctx) {
 
   const focusObj = TRACKS.find((t) => t.id === store.state.focusTrack) || TRACKS[0];
   const subtests = ["All", ...new Set(qs.map((q) => q.subtest))];
-  if (!subtests.includes(session.filterSubtest)) session.filterSubtest = "All";
-  const subPool = session.filterSubtest === "All" ? qs : qs.filter((q) => q.subtest === session.filterSubtest);
+  const subcats = [...new Set(qs.map((q) => q.subcategory).filter(Boolean))];
+  if (session.filterSubtest.startsWith("cat:")) {
+    const c = session.filterSubtest.slice(4);
+    if (!subcats.includes(c)) session.filterSubtest = "All";
+  } else if (!subtests.includes(session.filterSubtest)) session.filterSubtest = "All";
+  const subPool = session.filterSubtest === "All" ? qs : session.filterSubtest.startsWith("cat:") ? qs.filter((q) => q.subcategory === session.filterSubtest.slice(4)) : qs.filter((q) => q.subtest === session.filterSubtest);
   const totalCount = QUESTION_MANIFEST.total;
   const typeCounts = subPool.reduce((acc, q) => {
     acc[q.type || "single"] = (acc[q.type || "single"] || 0) + 1;
@@ -276,6 +280,7 @@ async function renderLobby(container, ctx) {
           <span class="nav-section-label" style="padding:0;">3. Filter Subtes</span>
           <select id="subtest-pool-select" style="padding:10px; border-radius:10px; background:var(--bg-surface); border:1px solid var(--border-strong);">
             ${subtests.map((s) => `<option value="${ctx.escapeHtml(s)}" ${session.filterSubtest === s ? "selected" : ""}>${s === "All" ? "Semua Subtes" : ctx.escapeHtml(s)}</option>`).join("")}
+            ${subcats.length ? `<optgroup label="Sub-kategori">${subcats.map((c) => `<option value="cat:${ctx.escapeHtml(c)}" ${session.filterSubtest === "cat:" + c ? "selected" : ""}>↳ ${ctx.escapeHtml(c)}</option>`).join("")}</optgroup>` : ""}
           </select>
         </div>
 

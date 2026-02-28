@@ -13,6 +13,7 @@ import { renderGlossaryView } from "./views/glossaryView.js";
 import { GLOSSARY } from "./data/glossary.js";
 import { renderPassingView } from "./views/passingView.js";
 import { renderProgressView } from "./views/progressView.js";
+import { renderFaqView } from "./views/faqView.js";
 import { maybeShowWelcome } from "./views/welcome.js";
 import { maybeShowChangelog, openChangelog } from "./views/changelog.js";
 import { bindGlobalSearch } from "./globalSearch.js";
@@ -25,7 +26,8 @@ const VIEWS = {
   rank: renderRankView,
   glossary: renderGlossaryView,
   passing: renderPassingView,
-  progres: renderProgressView
+  progres: renderProgressView,
+  faq: renderFaqView
 };
 
 const ctx = {

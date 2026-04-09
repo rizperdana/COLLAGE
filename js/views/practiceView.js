@@ -901,6 +901,7 @@ function renderResults(container, ctx) {
         <button class="btn btn-primary" id="again-btn">Latihan Lagi</button>
         ${wrongIds.size ? `<button class="btn btn-secondary" id="retry-wrong-btn">Ulangi ${wrongIds.size} Soal Salah</button>` : ""}
         <button class="btn btn-secondary" id="to-rank-btn">Cek Peringkat Nasional 🏆</button>
+        <button class="btn btn-secondary" id="share-result-btn">Bagikan Hasil 🔗</button>
       </div>
     </section>
 
@@ -980,6 +981,18 @@ function renderResults(container, ctx) {
   container.querySelector("#retry-wrong-btn")?.addEventListener("click", () => {
     const missed = session.items.filter((q) => wrongIds.has(q.id));
     startSession(missed.map((q) => ({ ...q })), { mode: "study" }, container, ctx);
+  });
+  container.querySelector("#share-result-btn")?.addEventListener("click", async () => {
+    const skd = m.skdProj ? ` • SKD ${m.skdProj.total} (${m.skdProj.passedAll ? "LOLOS PG" : "BELUM PG"})` : "";
+    const text = `COLLAGE ${session.lastMeta.label || "Tryout"}: akurasi ${m.accuracy}% (${m.correct}/${session.items.length}), estimasi IRT ${m.irtScore}${skd}. Latihan gratis di COLLAGE!`;
+    try {
+      if (navigator.share) await navigator.share({ title: "COLLAGE", text });
+      else {
+        await navigator.clipboard.writeText(text);
+        const btn = container.querySelector("#share-result-btn");
+        if (btn) { btn.textContent = "Tersalin ✓"; setTimeout(() => { btn.textContent = "Bagikan Hasil 🔗"; }, 1600); }
+      }
+    } catch (e) { /* user cancelled share */ }
   });
 }
 

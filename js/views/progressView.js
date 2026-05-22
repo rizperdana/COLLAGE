@@ -117,6 +117,33 @@ export function renderProgressView(container, ctx) {
     }
 
     ${
+      (() => {
+        const recent = [...(store.state.quizHistory || [])].slice(0, 14).reverse();
+        if (recent.length < 2) return "";
+        const W = 560, H = 140, pad = 24, bw = (W - pad * 2) / recent.length;
+        const avg = Math.round(recent.reduce((a, h) => a + (Number(h.accuracy) || 0), 0) / recent.length);
+        const bars = recent.map((h, i) => {
+          const acc = Math.max(0, Math.min(100, Number(h.accuracy) || 0));
+          const bh = (H - pad * 2) * (acc / 100);
+          const x = pad + i * bw, y = H - pad - bh;
+          const col = acc >= 75 ? "var(--accent-primary)" : acc >= 50 ? "var(--accent-amber, #d9a441)" : "var(--accent-coral)";
+          return `<rect x="${x + bw * 0.18}" y="${y}" width="${bw * 0.64}" height="${bh}" rx="3" fill="${col}" opacity="0.9"><title>${ctx.escapeHtml((h.date || "").slice(0, 10))} — ${acc}%</title></rect>`;
+        }).join("");
+        return `<section class="card" style="margin-bottom:18px;">
+          <div class="card-top"><div><span class="tag tag-lime">TREN SKOR</span><h3 style="margin:6px 0 0;">Akurasi ${recent.length} sesi terakhir (rata-rata ${avg}%)</h3></div></div>
+          <svg viewBox="0 0 ${W} ${H}" width="100%" style="height:auto; display:block;" role="img" aria-label="Grafik tren akurasi ${recent.length} sesi terakhir">
+            <line x1="${pad}" y1="${H - pad}" x2="${W - pad}" y2="${H - pad}" stroke="var(--border-subtle)" stroke-width="1"></line>
+            <line x1="${pad}" y1="${pad}" x2="${W - pad}" y2="${pad}" stroke="var(--border-subtle)" stroke-width="1" stroke-dasharray="4 4"></line>
+            <text x="${pad}" y="${pad - 6}" font-size="10" fill="var(--text-secondary)">100%</text>
+            <text x="${pad}" y="${H - 6}" font-size="10" fill="var(--text-secondary)">${ctx.escapeHtml((recent[0].date || "").slice(5, 10))}</text>
+            <text x="${W - pad}" y="${H - 6}" font-size="10" fill="var(--text-secondary)" text-anchor="end">${ctx.escapeHtml((recent[recent.length - 1].date || "").slice(5, 10))}</text>
+            ${bars}
+          </svg>
+        </section>`;
+      })()
+    }
+
+    ${
       stats.length > 0
         ? `<section class="card" style="margin-bottom:18px;">
             <div class="card-top"><div><span class="tag tag-cyan">PETA KELEMAHAN</span><h3 style="margin:6px 0 0;">Subtes dengan catatan salah terbanyak</h3></div></div>

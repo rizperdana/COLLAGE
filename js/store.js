@@ -7,6 +7,7 @@ const DEFAULT_STATE = {
   userName: "Pejuang Ujian",
   skdCategory: 0, // 0=Umum, 1=Cumlaude/Diaspora, 2=Disabilitas/Papua
   skdTarget: 311,
+  skdSubtestTargets: { TWK: 65, TIU: 80, TKP: 166 },
   skdPackage: 1,
   completedLessons: [],
   quizHistory: [],
@@ -67,6 +68,13 @@ export const store = {
   setSkdCategory(cat) { this.state.skdCategory = Number(cat) || 0; this.save(); },
   setSkdPackage(pkg) { this.state.skdPackage = Math.min(20, Math.max(1, Number(pkg) || 1)); this.save(); },
   setSkdTarget(val) { this.state.skdTarget = Math.min(550, Math.max(0, Math.round(Number(val) || 0))); this.save(); },
+  setSkdSubtestTarget(sub, val) {
+    const max = sub === "TIU" ? 175 : sub === "TKP" ? 225 : 150;
+    const cur = this.state.skdSubtestTargets || { TWK: 65, TIU: 80, TKP: 166 };
+    cur[sub] = Math.min(max, Math.max(0, Math.round(Number(val) || 0)));
+    this.state.skdSubtestTargets = cur;
+    this.save();
+  },
   setUserName(name) { this.state.userName = (name || "Pejuang Ujian").trim().slice(0, 28); this.save(); },
   addXp(points) { this.state.totalXp = Math.max(0, (this.state.totalXp || 0) + points); this.save(); },
   toggleLessonComplete(lessonId) {

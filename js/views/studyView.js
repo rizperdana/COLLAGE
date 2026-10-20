@@ -178,7 +178,13 @@ export function renderStudyView(container, ctx) {
           <ol id="worked-steps" style="margin:0 0 12px; padding-left:20px; display:grid; gap:6px; color:var(--text-secondary); font-size:14px;">
             ${lesson.workedExample.steps.map((s) => `<li class="worked-step" style="opacity:0; transition:opacity 240ms ease;">${s}</li>`).join("")}
           </ol>
-          <button class="btn btn-secondary btn-sm" id="reveal-steps-btn" style="margin-bottom:12px;">▶ Tampilkan langkah (1/${lesson.workedExample.steps.length})</button>
+          <div class="progress-track" style="margin-bottom:10px;"><div id="worked-progress" class="progress-fill" style="width:0%; transition:width 240ms ease;"></div></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; align-items:center;">
+            <button class="btn btn-secondary btn-sm" id="worked-prev-btn">← Sebelumnya</button>
+            <button class="btn btn-primary btn-sm" id="reveal-steps-btn">▶ Tampilkan langkah (1/${lesson.workedExample.steps.length})</button>
+            <button class="btn btn-ghost btn-sm" id="worked-play-btn">⏵ Auto</button>
+            <span id="worked-step-label" class="mono" style="font-size:12px; color:var(--text-muted);">0/${lesson.workedExample.steps.length} langkah</span>
+          </div>
           <div class="callout callout-amber" style="margin-bottom:10px;"><strong>⚠️ Awas Jebakan:</strong> ${lesson.workedExample.trap}</div>
           <div class="callout callout-emerald"><strong>Jawaban Akhir:</strong> <span class="mono" style="font-weight:700;">${lesson.workedExample.answer}</span></div>
         </section>
@@ -254,20 +260,52 @@ export function renderStudyView(container, ctx) {
   });
 
   const revealBtn = container.querySelector("#reveal-steps-btn");
+  const prevBtn = container.querySelector("#worked-prev-btn");
+  const playBtn = container.querySelector("#worked-play-btn");
+  const progressEl = container.querySelector("#worked-progress");
+  const stepLabel = container.querySelector("#worked-step-label");
   const workedSteps = [...container.querySelectorAll(".worked-step")];
   let revealed = 0;
+  let autoTimer = null;
+
+  const renderWorked = () => {
+    workedSteps.forEach((el, i) => { el.style.opacity = i < revealed ? "1" : "0"; });
+    if (progressEl) progressEl.style.width = `${Math.round((revealed / Math.max(1, workedSteps.length)) * 100)}%`;
+    if (stepLabel) stepLabel.textContent = `${revealed}/${workedSteps.length} langkah`;
+    if (revealBtn) {
+      revealBtn.disabled = revealed >= workedSteps.length;
+      revealBtn.textContent = revealed >= workedSteps.length
+        ? "✓ Semua langkah ditampilkan"
+        : `▶ Tampilkan langkah (${revealed + 1}/${workedSteps.length})`;
+    }
+    if (prevBtn) prevBtn.disabled = revealed <= 0;
+  };
+
+  const stopAuto = () => {
+    if (autoTimer) { clearInterval(autoTimer); autoTimer = null; }
+    if (playBtn) playBtn.textContent = "⏵ Auto";
+  };
+
   revealBtn?.addEventListener("click", () => {
-    if (revealed < workedSteps.length) {
-      workedSteps[revealed].style.opacity = "1";
-      revealed += 1;
-    }
-    if (revealed >= workedSteps.length) {
-      revealBtn.textContent = "✓ Semua langkah ditampilkan";
-      revealBtn.disabled = true;
-    } else {
-      revealBtn.textContent = `▶ Tampilkan langkah (${revealed + 1}/${workedSteps.length})`;
-    }
+    if (revealed < workedSteps.length) revealed += 1;
+    renderWorked();
   });
+  prevBtn?.addEventListener("click", () => {
+    if (revealed > 0) revealed -= 1;
+    renderWorked();
+  });
+  playBtn?.addEventListener("click", () => {
+    if (autoTimer) { stopAuto(); return; }
+    if (revealed >= workedSteps.length) revealed = 0;
+    renderWorked();
+    playBtn.textContent = "⏸ Pause";
+    autoTimer = setInterval(() => {
+      if (revealed < workedSteps.length) revealed += 1;
+      renderWorked();
+      if (revealed >= workedSteps.length) stopAuto();
+    }, 1400);
+  });
+  renderWorked();
 
   const focusClock = container.querySelector("#focus-clock");
   const focusToggle = container.querySelector("#focus-toggle");

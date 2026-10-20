@@ -102,6 +102,26 @@ export function renderProgressView(container, ctx) {
         <button class="btn btn-secondary btn-sm" id="skd-target-save">Simpan target</button>
         <button class="btn btn-ghost btn-sm" data-progress-go="passing">Lihat Passing Grade →</button>
       </div>
+      <div class="table-wrap" style="margin-top:14px;">
+        <table class="data-table">
+          <thead><tr><th>Subtes SKD</th><th>Skor terakhir</th><th>Target</th><th>Status</th></tr></thead>
+          <tbody>
+            ${skdSubs.map((s) => {
+              const max = s === "TIU" ? 175 : s === "TKP" ? 225 : 150;
+              const tgt = Number((st.skdSubtestTargets || {})[s] ?? 0);
+              const cur = latestBy[s] == null ? null : Number(latestBy[s]);
+              const ok = cur != null && cur >= tgt;
+              return `<tr>
+                <td><strong>${s}</strong> <span style="color:var(--text-muted); font-size:12px;">(maks ${max})</span></td>
+                <td class="mono">${cur == null ? "—" : cur}</td>
+                <td><input type="number" min="0" max="${max}" value="${tgt}" id="subtest-target-${s}" class="short-input" style="width:84px; padding:6px 8px;" /></td>
+                <td>${cur == null ? `<span class="tag">belum ada</span>` : ok ? `<span class="tag tag-lime">✓ tercapai</span>` : `<span class="tag tag-amber">kurang ${tgt - cur}</span>`}</td>
+              </tr>`;
+            }).join("")}
+          </tbody>
+        </table>
+      </div>
+      <button class="btn btn-secondary btn-sm" id="subtest-target-save" style="margin-top:10px;">Simpan target per subtes</button>
     </section>
 
     ${
@@ -267,6 +287,13 @@ export function renderProgressView(container, ctx) {
   container.querySelector("#skd-target-save")?.addEventListener("click", () => {
     const input = container.querySelector("#skd-target-input");
     store.setSkdTarget(input ? input.value : 311);
+    renderProgressView(container, ctx);
+  });
+  container.querySelector("#subtest-target-save")?.addEventListener("click", () => {
+    skdSubs.forEach((s) => {
+      const input = container.querySelector(`#subtest-target-${s}`);
+      if (input) store.setSkdSubtestTarget(s, input.value);
+    });
     renderProgressView(container, ctx);
   });
 

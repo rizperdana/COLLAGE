@@ -7,6 +7,7 @@ const DEFAULT_STATE = {
   userName: "Pejuang Ujian",
   skdCategory: 0, // 0=Umum, 1=Cumlaude/Diaspora, 2=Disabilitas/Papua
   skdTarget: 311,
+  examDate: "",
   skdSubtestTargets: { TWK: 65, TIU: 80, TKP: 166 },
   skdPackage: 1,
   completedLessons: [],
@@ -76,6 +77,7 @@ export const store = {
     this.save();
   },
   setUserName(name) { this.state.userName = (name || "Pejuang Ujian").trim().slice(0, 28); this.save(); },
+  setExamDate(iso) { this.state.examDate = /^\d{4}-\d{2}-\d{2}$/.test(String(iso || "")) ? iso : ""; this.save(); },
   addXp(points) { this.state.totalXp = Math.max(0, (this.state.totalXp || 0) + points); this.save(); },
   toggleLessonComplete(lessonId) {
     const idx = this.state.completedLessons.indexOf(lessonId);

@@ -11,6 +11,7 @@ export function renderHomeView(container, ctx) {
     : { date: "", lessons: 0, quizzes: 0 };
   const dailyDone = (today.lessons >= 1 ? 1 : 0) + (today.quizzes >= 1 ? 1 : 0);
   const dailyPct = Math.round((dailyDone / 2) * 100);
+  const dueReviews = store.getDueReviews();
   const dailyHint = dailyDone === 2
     ? "Target hari ini sudah tercapai. Tambah 1 tryout untuk lebih siap."
     : today.lessons < 1
@@ -78,11 +79,20 @@ export function renderHomeView(container, ctx) {
         <button class="btn btn-primary btn-sm" data-jump="study">📘 Lanjut modul</button>
         <button class="btn btn-secondary btn-sm" data-jump="practice">⚡ Latihan soal</button>
       </div>
-    </section>
+    ${dueReviews.length > 0
+      ? `<section class="card" style="margin-bottom:18px;">
+        <span class="tag tag-coral">REVIEW HARI INI</span>
+        <h3 style="margin:8px 0 6px;">${dueReviews.length} soal salah siap diulang</h3>
+        <p style="color:var(--text-secondary); font-size:13px; margin:0 0 12px;">
+          Klik untuk mulai ulang soal yang kadaluarsa pada tenggatnya. Benar 4x berurutan = hafal.
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button class="btn btn-primary" data-jump="practice">🔁 Mulai Review Hari Ini</button>
+          <button class="btn btn-secondary" data-jump="rank">🏆 Lihat Peringkat</button>
+        </div>
+      </section>`
+      : ""}
 
-    <div class="section-heading">
-      <div>
-        <h2>Pilih Fokus Jalur Seleksi</h2>
         <p style="color:var(--text-secondary); margin:4px 0 0; font-size:13.5px;">
           Klik kartu untuk membedah kisi-kisi, ambang batas nilai, dan strategi lolos, atau jadikan fokus utama belajarmu.
         </p>

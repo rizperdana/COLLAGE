@@ -329,20 +329,25 @@ async function renderLobby(container, ctx) {
     </section>
     ${
       store.state.reviewQuestions.length > 0
-        ? `
+        ? (() => {
+            const due = store.getDueReviews();
+            const total = store.state.reviewQuestions.length;
+            const schedCount = total - due.length;
+            return `
     <section class="card" style="margin-bottom:20px; border-color:var(--accent-coral);">
       <div class="card-top">
         <div>
           <span class="tag tag-coral">ULANG SOAL SALAH</span>
-          <h3 style="margin:6px 0 4px;">${store.state.reviewQuestions.length} soal salah menunggu diulang</h3>
-          <p style="margin:0; font-size:13px; color:var(--text-secondary);">Soal dari sesi terakhir yang belum tepat. Jawab lagi sampai benar, atau bersihkan antrean.</p>
+          <h3 style="margin:6px 0 4px;">${due.length > 0 ? `${due.length} soal salah siap diulang` : `${total} soal salah terjadwal`}</h3>
+          <p style="margin:0; font-size:13px; color:var(--text-secondary);">Soal salah dijadwalkan ulang dengan pengulangan berjarak (1→3→7→14 hari). Benar 4x berurutan = hafal.${schedCount > 0 ? ` ${schedCount} soal menunggu giliran.` : ""}</p>
         </div>
       </div>
       <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:14px;">
-        <button class="btn btn-primary" id="start-review">🔁 Ulangi ${store.state.reviewQuestions.length} soal salah</button>
+        ${due.length > 0 ? `<button class="btn btn-primary" id="start-review">🔁 Ulangi ${due.length} soal salah hari ini</button>` : `<span class="tag tag-lime">✅ Semua selesai untuk hari ini</span>`}
         <button class="btn btn-secondary" id="clear-review">Bersihkan</button>
       </div>
-    </section>`
+    </section>`;
+          })()
         : ""
     }
 
@@ -428,7 +433,7 @@ async function renderLobby(container, ctx) {
     startSession(items, { mode: "full", blocks, label: `Simulasi Penuh SKD CAT BKN • Paket ${pkg}` }, container, ctx);
   });
   container.querySelector("#start-review")?.addEventListener("click", () => {
-    const items = [...store.state.reviewQuestions];
+    const items = store.getDueReviews();
     if (!items.length) return;
     session.mode = "study";
     startSession(items, { mode: "study", blocks: [], label: "Ulangi soal salah" }, container, ctx);
@@ -558,6 +563,9 @@ function finishSession(container, ctx) {
       }
     }
   });
+  if (session.label && session.label.includes("soal salah")) {
+    session.items.forEach((q) => store.gradeReview(q.id, gradeQuestion(q, session.answers[q.id]).correct));
+  }
 
   const hasFullSkdMix = twkMax > 0 && tiuMax > 0 && tkpMax > 0;
   const skdProj = hasFullSkdMix
@@ -597,10 +605,12 @@ function finishSession(container, ctx) {
     bySubtest: skdProj ? { TWK: skdProj.twk, TIU: skdProj.tiu, TKP: skdProj.tkp } : undefined,
     summaryLabel
   });
-  session.items.forEach((q) => {
-    if (gradeQuestion(q, session.answers[q.id]).correct) store.removeReview(q.id);
-    else store.queueReview(q);
-  });
+  if (!(session.label && session.label.includes("soal salah"))) {
+    session.items.forEach((q) => {
+      if (gradeQuestion(q, session.answers[q.id]).correct) store.removeReview(q.id);
+      else store.queueReview(q);
+    });
+  }
   ctx.syncSidebarProgress();
   renderResults(container, ctx);
 }

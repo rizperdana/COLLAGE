@@ -17,6 +17,7 @@ const DEFAULT_STATE = {
   quickCheckPassed: [],
   weakSubtests: {},
   reviewQuestions: [],
+  reviewSchedule: {},
   lastBySubtest: {},
   welcomeSeen: false,
   lastSeenVersion: "",
@@ -119,17 +120,40 @@ export const store = {
     if (!this.state.reviewQuestions.some((r) => r.id === q.id)) {
       this.state.reviewQuestions.push(q);
     }
+    if (!this.state.reviewSchedule[q.id]) {
+      this.state.reviewSchedule[q.id] = { box: 0, due: new Date().toISOString().slice(0, 10) };
+    }
     this.save();
   },
   removeReview(id) {
     const idx = this.state.reviewQuestions.findIndex((r) => r.id === id);
     if (idx !== -1) {
       this.state.reviewQuestions.splice(idx, 1);
+      delete this.state.reviewSchedule[id];
       this.save();
     }
   },
+  gradeReview(id, correct) {
+    const sched = this.state.reviewSchedule[id];
+    if (!sched) return;
+    const box = correct ? sched.box + 1 : 0;
+    if (box >= 4) {
+      this.removeReview(id);
+      return;
+    }
+    const intervals = [1, 3, 7, 14];
+    sched.box = box;
+    sched.due = new Date(Date.now() + intervals[box] * 86400000).toISOString().slice(0, 10);
+    this.save();
+  },
+  getDueReviews() {
+    const today = new Date().toISOString().slice(0, 10);
+    const sched = this.state.reviewSchedule || {};
+    return this.state.reviewQuestions.filter((q) => !sched[q.id] || sched[q.id].due <= today);
+  },
   clearReview() {
     this.state.reviewQuestions = [];
+    this.state.reviewSchedule = {};
     this.save();
   },
   markVersionSeen(v) {

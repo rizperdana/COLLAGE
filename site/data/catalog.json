@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "exams": [
+    {
+      "countryCode": "id",
+      "countryName": "Indonesia",
+      "examId": "utbk-snbt",
+      "title": "UTBK-SNBT",
+      "locale": "id-ID",
+      "contentVersion": "2027-r1",
+      "blueprintUrl": "data/id/utbk-snbt/2027-r1/blueprint.json"
+    }
+  ]
+}

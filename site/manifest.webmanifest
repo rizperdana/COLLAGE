@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "COLLAGE — Belajar & Tryout UTBK-SNBT",
+  "short_name": "COLLAGE",
+  "description": "Belajar dan latihan mandiri untuk persiapan masuk perguruan tinggi, dimulai dari UTBK-SNBT Indonesia.",
+  "lang": "id-ID",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

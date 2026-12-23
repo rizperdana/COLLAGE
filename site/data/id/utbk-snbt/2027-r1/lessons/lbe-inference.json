@@ -1,0 +1,108 @@
+{
+  "id": "id/utbk-snbt/2027-r1/lbe-inference",
+  "examKey": "id/utbk-snbt",
+  "contentVersion": "2027-r1",
+  "subtestId": "lbe",
+  "title": "Inference and Context Vocabulary",
+  "objectives": [
+    "Menarik inferensi dari petunjuk dalam teks bahasa Inggris",
+    "Menentukan arti kata dari konteks, termasuk idiom",
+    "Membedakan inferensi yang didukung teks dari tebakan"
+  ],
+  "sections": [
+    {
+      "heading": "What inference means",
+      "paragraphs": [
+        "An inference is a conclusion not stated directly but strongly supported by the text. For example, \"Maya searched every room for her keys\" suggests she does not remember where they are.",
+        "A valid inference follows from clues in the text. If you need information that is not in the text, the inference is a guess, not supported.",
+        "Inference questions often use words like \"suggest\", \"imply\", \"most likely\", \"probably\"."
+      ]
+    },
+    {
+      "heading": "Context vocabulary",
+      "paragraphs": [
+        "The meaning of a word is shown by the words around it. \"During the long drought, water became scarce — villagers walked far to find it.\" The need to walk far tells us scarce = in short supply.",
+        "Look at the cause and effect around the word, its opposite (contrast markers \"but\", \"although\"), and its synonyms in the same sentence.",
+        "Idioms cannot be understood word by word: \"took it with a grain of salt\" means treated it with doubt; \"too good to refuse\" means very attractive."
+      ]
+    },
+    {
+      "heading": "Clues in actions and setting",
+      "paragraphs": [
+        "Inference also comes from actions and details: sweaty palms before a performance suggest nervousness; a bakery empty by nine suggests bread sells out early; a shared chart between two speakers suggests they prepared together.",
+        "Characters' statements and reactions signal their feelings and attitudes. \"I still need to add the final section\" tells us the report is not finished.",
+        "Attitude questions ask how the writer feels: cautious, critical, supportive. Adjectives and hedges (\"still\", \"however\", \"enough to justify more study\") reveal attitude."
+      ]
+    },
+    {
+      "heading": "Strategy for inference questions",
+      "paragraphs": [
+        "Find the exact words that support each option. If the option needs an extra assumption, reject it.",
+        "Eliminate extreme options: \"always\", \"never\", \"must have\", unless the text states them.",
+        "Choose the option that stays closest to what the text actually says."
+      ]
+    }
+  ],
+  "workedExamples": [
+    {
+      "prompt": "Passage: \"The man looked in the hall closet, then under the stairs, then behind the door. He could not remember where he had put his umbrella.\" What can be inferred about the man?",
+      "steps": [
+        "He searches several places one after another.",
+        "The text says he cannot remember where he put it.",
+        "Inference: he forgot where his umbrella is."
+      ],
+      "conclusion": "Inference: he forgot where he placed his umbrella."
+    },
+    {
+      "prompt": "Passage: \"During the long drought, water became scarce. Villagers had to walk several kilometers to find it.\" What does \"scarce\" most likely mean?",
+      "steps": [
+        "The drought lasted a long time.",
+        "Villagers walked far to find water, which suggests it was hard to find.",
+        "So scarce means in short supply."
+      ],
+      "conclusion": "Scarce = in short supply."
+    },
+    {
+      "prompt": "Passage: \"When the salesman claimed the machine could cut bills by half, the listener took it with a grain of salt and asked to see the official test report.\" What does the idiom suggest?",
+      "steps": [
+        "\"Took it with a grain of salt\" is an idiom meaning to be skeptical.",
+        "Asking for an official report shows doubt.",
+        "The listener did not accept the claim completely."
+      ],
+      "conclusion": "She treated the claim with some doubt."
+    }
+  ],
+  "commonMistakes": [
+    "Reading an idiom word for word (\"be believed every word\" because \"salt\" is in the phrase).",
+    "Choosing an inference that sounds logical but is not supported by the text.",
+    "Ignoring contrast markers like \"but\" or \"although\" that change the meaning.",
+    "Selecting extreme words (\"never\", \"always\") that the text does not support."
+  ],
+  "recap": [
+    "Inference = supported conclusion, not a guess.",
+    "Context: cause, effect, contrast, and synonyms reveal word meaning.",
+    "Idioms are learned as a whole, not word by word.",
+    "Choose the option closest to the text; reject extremes."
+  ],
+  "questionIds": [
+    "id/utbk-snbt/2027-r1/drill-lbe-inference-01",
+    "id/utbk-snbt/2027-r1/drill-lbe-inference-02",
+    "id/utbk-snbt/2027-r1/drill-lbe-inference-03",
+    "id/utbk-snbt/2027-r1/drill-lbe-inference-04",
+    "id/utbk-snbt/2027-r1/drill-lbe-inference-05"
+  ],
+  "sources": [
+    {
+      "title": "Materi UTBK-SNBT — acuan latihan 2026",
+      "url": "https://ambis.id/blog/materi-utbk-snbt"
+    },
+    {
+      "title": "Informasi SNPMB 2027",
+      "url": "https://files.snpmb.id/web2027/Informasi%20SNPMB%202027.pdf"
+    },
+    {
+      "title": "Sipers Peluncuran SNPMB Tahun 2027",
+      "url": "https://files.snpmb.id/web2027/Sipers%20Peluncuran%20SNPMB%20Tahun%202027.pdf"
+    }
+  ]
+}

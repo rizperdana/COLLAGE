@@ -1,0 +1,14 @@
+{
+  "name": "collage",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Local-first college entrance study and mock exams — Indonesia first",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "node scripts/dev-server.mjs",
+    "check": "node scripts/self-check.mjs"
+  }
+}

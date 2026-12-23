@@ -1,0 +1,834 @@
+{
+  "id": "drill-lip",
+  "examKey": "id/utbk-snbt",
+  "contentVersion": "2027-r1",
+  "questions": [
+    {
+      "id": "id/utbk-snbt/2027-r1/drill-lip-informasi-01",
+      "examKey": "id/utbk-snbt",
+      "contentVersion": "2027-r1",
+      "subtestId": "lip",
+      "blockId": "lip",
+      "lessonId": "lip-informasi",
+      "difficulty": "easy",
+      "type": "single",
+      "prompt": "Berdasarkan teks, pernyataan mana yang didukung bukti?",
+      "explanation": {
+        "steps": [
+          "Langkah 1: teks menyebutkan perbedaan tumbuh antara kelompok yang diberi cahaya tambahan dan kontrol.",
+          "Langkah 2: pernyataan a didukung oleh data pada teks."
+        ],
+        "conclusion": "Pernyataan yang didukung: tanaman yang diberi cahaya tambahan tumbuh lebih cepat daripada kontrol.",
+        "commonTrap": "Menganggap pernyataan d didukung karena peneliti menyatakan hal."
+      },
+      "source": {
+        "kind": "original",
+        "references": [
+          {
+            "title": "Materi UTBK-SNBT — acuan latihan 2026",
+            "url": "https://ambis.id/blog/materi-utbk-snbt"
+          },
+          {
+            "title": "Informasi SNPMB 2027",
+            "url": "https://files.snpmb.id/web2027/Informasi%20SNPMB%202027.pdf"
+          },
+          {
+            "title": "Sipers Peluncuran SNPMB Tahun 2027",
+            "url": "https://files.snpmb.id/web2027/Sipers%20Peluncuran%20SNPMB%20Tahun%202027.pdf"
+          }
+        ]
+      },
+      "passage": "Penelitian pada 30 tanaman padi: 20 tanaman menerima cahaya lampu tambahan, 10 tanaman adalah kontrol. Tanaman yang diberi cahaya tambahan tumbuh 10 persen lebih cepat daripada kontrol. Kontrol tumbuh rata-rata 5 unit per minggu. Peneliti mengutipkan kontrol sebagai acuan, tetapi menekankan bahwa hasil perlu diperiksa ulang sebelum disimpulkan.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tanaman tanpa cahaya tumbuh lebih cepat dari tanaman yang diberi cahaya tambahan."
+        },
+        {
+          "id": "b",
+          "text": "Tanaman yang diberi cahaya tambahan tumbuh lebih cepat daripada kontrol."
+        },
+        {
+          "id": "c",
+          "text": "Peneliti membuktikan bahwa cahaya lampu menyebabkan pertumbuhan lebih cepat."
+        },
+        {
+          "id": "d",
+          "text": "Tanaman yang diberi cahaya tambahan dan kontrol tumbuh dengan selisih yang sama."
+        },
+        {
+          "id": "e",
+          "text": "Kontrol tumbuh lebih cepat dari tanaman yang diberi cahaya tambahan."
+        }
+      ],
+      "correctOptionId": "b"
+    },
+    {
+      "id": "id/utbk-snbt/2027-r1/drill-lip-informasi-02",
+      "examKey": "id/utbk-snbt",
+      "contentVersion": "2027-r1",
+      "subtestId": "lip",
+      "blockId": "lip",
+      "lessonId": "lip-informasi",
+      "difficulty": "medium",
+      "type": "single",
+      "prompt": "Apa yang diminta peneliti sebelum kesimpulan?",
+      "explanation": {
+        "steps": [
+          "Langkah 1: teks menyebutkan peneliti menekankan bahwa hasil perlu diperiksa ulang.",
+          "Langkah 2: pernyataan b menjawab permintaan tersebut."
+        ],
+        "conclusion": "Hasil perlu diverifikasi.",
+        "commonTrap": "Membaca menekankan sebagai menghendaki."
+      },
+      "source": {
+        "kind": "original",
+        "references": [
+          {
+            "title": "Materi UTBK-SNBT — acuan latihan 2026",
+            "url": "https://ambis.id/blog/materi-utbk-snbt"
+          },
+          {
+            "title": "Informasi SNPMB 2027",
+            "url": "https://files.snpmb.id/web2027/Informasi%20SNPMB%202027.pdf"
+          },
+          {
+            "title": "Sipers Peluncuran SNPMB Tahun 2027",
+            "url": "https://files.snpmb.id/web2027/Sipers%20Peluncuran%20SNPMB%20Tahun%202027.pdf"
+          }
+        ]
+      },
+      "passage": "Penelitian pada 30 tanaman padi: 20 tanaman menerima cahaya lampu tambahan, 10 tanaman adalah kontrol. Tanaman yang diberi cahaya tambahan tumbuh 10 persen lebih cepat daripada kontrol. Kontrol tumbuh rata-rata 5 unit per minggu. Peneliti mengutipkan kontrol sebagai acuan, tetapi menekankan bahwa hasil perlu diperiksa ulang sebelum disimpulkan.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Kontrol harus dihapus."
+        },
+        {
+          "id": "b",
+          "text": "Tidak ada syarat khusus."
+        },
+        {
+          "id": "c",
+          "text": "Data harus dijumlahkan."
+        },
+        {
+          "id": "d",
+          "text": "Hasil perlu diverifikasi."
+        },
+        {
+          "id": "e",
+          "text": "Peserta harus sama."
+        }
+      ],
+      "correctOptionId": "d"
+    },
+    {
+      "id": "id/utbk-snbt/2027-r1/drill-lip-informasi-03",
+      "examKey": "id/utbk-snbt",
+      "contentVersion": "2027-r1",
+      "subtestId": "lip",
+      "blockId": "lip",
+      "lessonId": "lip-informasi",
+      "difficulty": "medium",
+      "type": "complex",
+      "prompt": "Dua pernyataan tentang bukti pada teks. Tentukan benar atau salah masing-masing.",
+      "explanation": {
+        "steps": [
+          "Langkah 1: data menunjukkan perbedaan tumbuh antara kelompok yang diberi cahaya tambahan dan kontrol.",
+          "Langkah 2: kausalitas memerlukan eksperimen pemisah; teks tidak menyebutnya."
+        ],
+        "conclusion": "Hanya pernyataan s1 benar.",
+        "commonTrap": "Mengira perbedaan yang terlihat otomatis berarti sebab."
+      },
+      "source": {
+        "kind": "original",
+        "references": [
+          {
+            "title": "Materi UTBK-SNBT — acuan latihan 2026",
+            "url": "https://ambis.id/blog/materi-utbk-snbt"
+          },
+          {
+            "title": "Informasi SNPMB 2027",
+            "url": "https://files.snpmb.id/web2027/Informasi%20SNPMB%202027.pdf"
+          },
+          {
+            "title": "Sipers Peluncuran SNPMB Tahun 2027",
+            "url": "https://files.snpmb.id/web2027/Sipers%20Peluncuran%20SNPMB%20Tahun%202027.pdf"
+          }
+        ]
+      },
+      "passage": "Penelitian pada 30 tanaman padi: 20 tanaman menerima cahaya lampu tambahan, 10 tanaman adalah kontrol. Tanaman yang diberi cahaya tambahan tumbuh 10 persen lebih cepat daripada kontrol. Kontrol tumbuh rata-rata 5 unit per minggu. Peneliti mengutipkan kontrol sebagai acuan, tetapi menekankan bahwa hasil perlu diperiksa ulang sebelum disimpulkan.",
+      "statements": [
+        {
+          "id": "s1",
+          "text": "Berdasarkan data, perbedaan tumbuh terjadi antara kelompok yang diberi cahaya tambahan dan kontrol.",
+          "correct": true
+        },
+        {
+          "id": "s2",
+          "text": "Karena tanaman yang diberi cahaya tambahan tumbuh lebih cepat, paparan cahaya menyebabkan pertumbuhan lebih cepat.",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "id/utbk-snbt/2027-r1/drill-lip-informasi-04",
+      "examKey": "id/utbk-snbt",
+      "contentVersion": "2027-r1",
+      "subtestId": "lip",
+      "blockId": "lip",
+      "lessonId": "lip-informasi",
+      "difficulty": "hard",
+      "type": "single",
+      "prompt": "Apa yang dapat dipastikan dari teks?",
+      "explanation": {
+        "steps": [
+          "Langkah 1: teks menyebutkan 30 tanaman, 20 tanaman yang diberi cahaya tambahan, dan 10 tanaman kontrol.",
+          "Langkah 2: pernyataan b didukung data; opsi lain melebih-lebihkan."
+        ],
+        "conclusion": "Yang dapat dipastikan: perbedaan tumbuh antara kelompok yang diberi cahaya tambahan dan kontrol.",
+        "commonTrap": "Menafsirkan perbedaan tumbuh sebagai kausalitas."
+      },
+      "source": {
+        "kind": "original",
+        "references": [
+          {
+            "title": "Materi UTBK-SNBT — acuan latihan 2026",
+            "url": "https://ambis.id/blog/materi-utbk-snbt"
+          },
+          {
+            "title": "Informasi SNPMB 2027",
+            "url": "https://files.snpmb.id/web2027/Informasi%20SNPMB%202027.pdf"
+          },
+          {
+            "title": "Sipers Peluncuran SNPMB Tahun 2027",
+            "url": "https://files.snpmb.id/web2027/Sipers%20Peluncuran%20SNPMB%20Tahun%202027.pdf"
+          }
+        ]
+      },
+      "passage": "Penelitian pada 30 tanaman padi: 20 tanaman menerima cahaya lampu tambahan, 10 tanaman adalah kontrol. Tanaman yang diberi cahaya tambahan tumbuh 10 persen lebih cepat daripada kontrol. Kontrol tumbuh rata-rata 5 unit per minggu. Peneliti mengutipkan kontrol sebagai acuan, tetapi menekankan bahwa hasil perlu diperiksa ulang sebelum disimpulkan.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Kausalitas antara cahaya lampu dan pertumbuhan terbukti."
+        },
+        {
+          "id": "b",
+          "text": "Penelitian memiliki jumlah peserta berbeda dari yang tercantum."
+        },
+        {
+          "id": "c",
+          "text": "Kontrol tidak valid sebagai acuan."
+        },
+        {
+          "id": "d",
+          "text": "Pernyataan peneliti tentang keterampilan adalah fakta."
+        },
+        {
+          "id": "e",
+          "text": "Perbedaan tumbuh terjadi antara kelompok yang diberi cahaya tambahan dan kontrol."
+        }
+      ],
+      "correctOptionId": "e"
+    },
+    {
+      "id": "id/utbk-snbt/2027-r1/drill-lip-informasi-05",
+      "examKey": "id/utbk-snbt",
+      "contentVersion": "2027-r1",
+      "subtestId": "lip",
+      "blockId": "lip",
+      "lessonId": "lip-informasi",
+      "difficulty": "easy",
+      "type": "numeric",
+      "prompt": "Dari data pada teks, berapa banyak tanaman padi yang menerima cahaya lampu tambahan?",
+      "explanation": {
+        "steps": [
+          "Langkah 1: teks menyebutkan 20 tanaman menerima cahaya lampu tambahan.",
+          "Langkah 2: nilai yang dicari adalah 20."
+        ],
+        "conclusion": "Banyak tanaman padi yang menerima cahaya lampu tambahan: 20.",
+        "commonTrap": "Menjumlahkan total tanaman padi (30) sebagai jawaban."
+      },
+      "source": {
+        "kind": "original",
+        "references": [
+          {
+            "title": "Materi UTBK-SNBT — acuan latihan 2026",
+            "url": "https://ambis.id/blog/materi-utbk-snbt"
+          },
+          {
+            "title": "Informasi SNPMB 2027",
+            "url": "https://files.snpmb.id/web2027/Informasi%20SNPMB%202027.pdf"
+          },
+          {
+            "title": "Sipers Peluncuran SNPMB Tahun 2027",
+            "url": "https://files.snpmb.id/web2027/Sipers%20Peluncuran%20SNPMB%20Tahun%202027.pdf"
+          }
+        ]
+      },
+      "passage": "Penelitian pada 30 tanaman padi: 20 tanaman menerima cahaya lampu tambahan, 10 tanaman adalah kontrol. Tanaman yang diberi cahaya tambahan tumbuh 10 persen lebih cepat daripada kontrol. Kontrol tumbuh rata-rata 5 unit per minggu. Peneliti mengutipkan kontrol sebagai acuan, tetapi menekankan bahwa hasil perlu diperiksa ulang sebelum disimpulkan.",
+      "acceptedAnswers": [
+        "20"
+      ]
+    },
+    {
+      "id": "id/utbk-snbt/2027-r1/drill-lip-inferensi-01",
+      "examKey": "id/utbk-snbt",
+      "contentVersion": "2027-r1",
+      "subtestId": "lip",
+      "blockId": "lip",
+      "lessonId": "lip-inferensi",
+      "difficulty": "easy",
+      "type": "single",
+      "prompt": "Apa bukti yang mendukung pernyataan survei tentang kelas literasi?",
+      "explanation": {
+        "steps": [
+          "Langkah 1: teks menyebutkan 20 warga yang tidak mengikuti kelas dan tidak berubah.",
+          "Langkah 2: pernyataan a didukung pola kelompok yang mengikuti kelas."
+        ],
+        "conclusion": "Bukti yang didukung: penduduk yang mengikuti kelas melaporkan perubahan persepsi.",
+        "commonTrap": "Memilih opsi yang bertentangan dengan satu kelompok demi pilihan lain."
+      },
+      "source": {
+        "kind": "original",
+        "references": [
+          {
+            "title": "Materi UTBK-SNBT — acuan latihan 2026",
+            "url": "https://ambis.id/blog/materi-utbk-snbt"
+          },
+          {
+            "title": "Informasi SNPMB 2027",
+            "url": "https://files.snpmb.id/web2027/Informasi%20SNPMB%202027.pdf"
+          },
+          {
+            "title": "Sipers Peluncuran SNPMB Tahun 2027",
+            "url": "https://files.snpmb.id/web2027/Sipers%20Peluncuran%20SNPMB%20Tahun%202027.pdf"
+          }
+        ]
+      },
+      "passage": "Pernyataan: Hasil survei menunjukkan bahwa warga kota yang mengikuti kelas literasi merasa lebih tenang. Survei dilakukan pada 200 warga kota. Mayoritas penduduk yang mengikuti kelas melaporkan bahwa sepuluh pekan terasa lebih tenang, sementara 20 warga kota yang tidak mengikuti kelas melaporkan bahwa mereka tidak merasa berubah.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Survei dilakukan pada 200 warga kota."
+        },
+        {
+          "id": "b",
+          "text": "Penduduk yang mengikuti kelas melaporkan perubahan persepsi."
+        },
+        {
+          "id": "c",
+          "text": "Mayoritas warga kota tidak mengikuti kelas."
+        },
+        {
+          "id": "d",
+          "text": "Kelas literasi hanya untuk warga kota."
+        },
+        {
+          "id": "e",
+          "text": "Penduduk yang tidak mengikuti kelas merasa lebih tenang."
+        }
+      ],
+      "correctOptionId": "b"
+    },
+    {
+      "id": "id/utbk-snbt/2027-r1/drill-lip-inferensi-02",
+      "examKey": "id/utbk-snbt",
+      "contentVersion": "2027-r1",
+      "subtestId": "lip",
+      "blockId": "lip",
+      "lessonId": "lip-inferensi",
+      "difficulty": "medium",
+      "type": "single",
+      "prompt": "Apa yang dapat disimpulkan tentang warga kota yang tidak mengikuti kelas?",
+      "explanation": {
+        "steps": [
+          "Langkah 1: teks menyebutkan 20 warga yang tidak mengikuti kelas dan melaporkan tidak berubah.",
+          "Langkah 2: pernyataan b sesuai data."
+        ],
+        "conclusion": "Warga yang tidak mengikuti kelas tidak merasa berubah.",
+        "commonTrap": "Menggunakan pola kelompok lain untuk kelompok yang tidak disebutkan."
+      },
+      "source": {
+        "kind": "original",
+        "references": [
+          {
+            "title": "Materi UTBK-SNBT — acuan latihan 2026",
+            "url": "https://ambis.id/blog/materi-utbk-snbt"
+          },
+          {
+            "title": "Informasi SNPMB 2027",
+            "url": "https://files.snpmb.id/web2027/Informasi%20SNPMB%202027.pdf"
+          },
+          {
+            "title": "Sipers Peluncuran SNPMB Tahun 2027",
+            "url": "https://files.snpmb.id/web2027/Sipers%20Peluncuran%20SNPMB%20Tahun%202027.pdf"
+          }
+        ]
+      },
+      "passage": "Pernyataan: Hasil survei menunjukkan bahwa warga kota yang mengikuti kelas literasi merasa lebih tenang. Survei dilakukan pada 200 warga kota. Mayoritas penduduk yang mengikuti kelas melaporkan bahwa sepuluh pekan terasa lebih tenang, sementara 20 warga kota yang tidak mengikuti kelas melaporkan bahwa mereka tidak merasa berubah.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mereka merasa bingung."
+        },
+        {
+          "id": "b",
+          "text": "Mereka menolak survei."
+        },
+        {
+          "id": "c",
+          "text": "Mereka lebih tenang."
+        },
+        {
+          "id": "d",
+          "text": "Mereka tidak merasa berubah."
+        },
+        {
+          "id": "e",
+          "text": "Mereka membutuhkan lebih banyak waktu."
+        }
+      ],
+      "correctOptionId": "d"
+    },
+    {
+      "id": "id/utbk-snbt/2027-r1/drill-lip-inferensi-03",
+      "examKey": "id/utbk-snbt",
+      "contentVersion": "2027-r1",
+      "subtestId": "lip",
+      "blockId": "lip",
+      "lessonId": "lip-inferensi",
+      "difficulty": "medium",
+      "type": "complex",
+      "prompt": "Dua pernyataan tentang pola survei. Tentukan benar atau salah masing-masing.",
+      "explanation": {
+        "steps": [
+          "Langkah 1: pola hanya terlihat pada kelompok yang mengikuti kelas.",
+          "Langkah 2: kelompok yang tidak mengikuti kelas tidak berubah."
+        ],
+        "conclusion": "Hanya pernyataan s1 benar.",
+        "commonTrap": "Mengira semua kelompok menunjukkan pola yang sama."
+      },
+      "source": {
+        "kind": "original",
+        "references": [
+          {
+            "title": "Materi UTBK-SNBT — acuan latihan 2026",
+            "url": "https://ambis.id/blog/materi-utbk-snbt"
+          },
+          {
+            "title": "Informasi SNPMB 2027",
+            "url": "https://files.snpmb.id/web2027/Informasi%20SNPMB%202027.pdf"
+          },
+          {
+            "title": "Sipers Peluncuran SNPMB Tahun 2027",
+            "url": "https://files.snpmb.id/web2027/Sipers%20Peluncuran%20SNPMB%20Tahun%202027.pdf"
+          }
+        ]
+      },
+      "passage": "Pernyataan: Hasil survei menunjukkan bahwa warga kota yang mengikuti kelas literasi merasa lebih tenang. Survei dilakukan pada 200 warga kota. Mayoritas penduduk yang mengikuti kelas melaporkan bahwa sepuluh pekan terasa lebih tenang, sementara 20 warga kota yang tidak mengikuti kelas melaporkan bahwa mereka tidak merasa berubah.",
+      "statements": [
+        {
+          "id": "s1",
+          "text": "Pola: penduduk yang mengikuti kelas melaporkan perubahan persepsi.",
+          "correct": true
+        },
+        {
+          "id": "s2",
+          "text": "Pola: warga kota yang tidak mengikuti kelas juga merasa lebih tenang.",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "id/utbk-snbt/2027-r1/drill-lip-inferensi-04",
+      "examKey": "id/utbk-snbt",
+      "contentVersion": "2027-r1",
+      "subtestId": "lip",
+      "blockId": "lip",
+      "lessonId": "lip-inferensi",
+      "difficulty": "medium",
+      "type": "single",
+      "prompt": "Mengapa hasil survei tidak membuktikan hubungan sebab-akibat antara kelas dan persepsi?",
+      "explanation": {
+        "steps": [
+          "Langkah 1: survei mencatat persepsi, bukan perilaku.",
+          "Langkah 2: teks tidak menunjukkan kausalitas."
+        ],
+        "conclusion": "Hasil survei tidak membuktikan hubungan sebab-akibat.",
+        "commonTrap": "Menganggap survei menunjukkan hubungan sebab-akibat."
+      },
+      "source": {
+        "kind": "original",
+        "references": [
+          {
+            "title": "Materi UTBK-SNBT — acuan latihan 2026",
+            "url": "https://ambis.id/blog/materi-utbk-snbt"
+          },
+          {
+            "title": "Informasi SNPMB 2027",
+            "url": "https://files.snpmb.id/web2027/Informasi%20SNPMB%202027.pdf"
+          },
+          {
+            "title": "Sipers Peluncuran SNPMB Tahun 2027",
+            "url": "https://files.snpmb.id/web2027/Sipers%20Peluncuran%20SNPMB%20Tahun%202027.pdf"
+          }
+        ]
+      },
+      "passage": "Pernyataan: Hasil survei menunjukkan bahwa warga kota yang mengikuti kelas literasi merasa lebih tenang. Survei dilakukan pada 200 warga kota. Mayoritas penduduk yang mengikuti kelas melaporkan bahwa sepuluh pekan terasa lebih tenang, sementara 20 warga kota yang tidak mengikuti kelas melaporkan bahwa mereka tidak merasa berubah.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Survei mengukur persepsi, bukan memicu perubahan perilaku."
+        },
+        {
+          "id": "b",
+          "text": "Sepuluh pekan tidak berarti apa-apa."
+        },
+        {
+          "id": "c",
+          "text": "Survei dilakukan pada warga kota saja."
+        },
+        {
+          "id": "d",
+          "text": "Penduduk yang mengikuti kelas tidak hadir."
+        },
+        {
+          "id": "e",
+          "text": "Persepsi sudah pasti berubah."
+        }
+      ],
+      "correctOptionId": "a"
+    },
+    {
+      "id": "id/utbk-snbt/2027-r1/drill-lip-inferensi-05",
+      "examKey": "id/utbk-snbt",
+      "contentVersion": "2027-r1",
+      "subtestId": "lip",
+      "blockId": "lip",
+      "lessonId": "lip-inferensi",
+      "difficulty": "hard",
+      "type": "single",
+      "prompt": "Apa yang harus diingat sebelum menyimpulkan dari pernyataan peneliti?",
+      "explanation": {
+        "steps": [
+          "Langkah 1: teks menyebutkan pola dari kelompok yang mengikuti kelas.",
+          "Langkah 2: kesimpulan yang didukung: perubahan persepsi berkaitan dengan partisipasi kelas."
+        ],
+        "conclusion": "Kesimpulan harus didukung oleh data survei.",
+        "commonTrap": "Mengatakan kesimpulan tanpa dasar data."
+      },
+      "source": {
+        "kind": "original",
+        "references": [
+          {
+            "title": "Materi UTBK-SNBT — acuan latihan 2026",
+            "url": "https://ambis.id/blog/materi-utbk-snbt"
+          },
+          {
+            "title": "Informasi SNPMB 2027",
+            "url": "https://files.snpmb.id/web2027/Informasi%20SNPMB%202027.pdf"
+          },
+          {
+            "title": "Sipers Peluncuran SNPMB Tahun 2027",
+            "url": "https://files.snpmb.id/web2027/Sipers%20Peluncuran%20SNPMB%20Tahun%202027.pdf"
+          }
+        ]
+      },
+      "passage": "Pernyataan: Hasil survei menunjukkan bahwa warga kota yang mengikuti kelas literasi merasa lebih tenang. Survei dilakukan pada 200 warga kota. Mayoritas penduduk yang mengikuti kelas melaporkan bahwa sepuluh pekan terasa lebih tenang, sementara 20 warga kota yang tidak mengikuti kelas melaporkan bahwa mereka tidak merasa berubah.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Kesimpulan bisa berdiri sendiri."
+        },
+        {
+          "id": "b",
+          "text": "Data tidak perlu berulang."
+        },
+        {
+          "id": "c",
+          "text": "Opini warga tidak penting."
+        },
+        {
+          "id": "d",
+          "text": "Kesimpulan harus mengikuti opini mayoritas."
+        },
+        {
+          "id": "e",
+          "text": "Kesimpulan harus didukung oleh data survei."
+        }
+      ],
+      "correctOptionId": "e"
+    },
+    {
+      "id": "id/utbk-snbt/2027-r1/drill-lip-evaluasi-01",
+      "examKey": "id/utbk-snbt",
+      "contentVersion": "2027-r1",
+      "subtestId": "lip",
+      "blockId": "lip",
+      "lessonId": "lip-evaluasi",
+      "difficulty": "easy",
+      "type": "single",
+      "prompt": "Berdasarkan kedua sumber pada teks, pernyataan mana yang didukung bukti?",
+      "source": {
+        "kind": "original",
+        "references": [
+          {
+            "title": "Materi UTBK-SNBT — acuan latihan 2026",
+            "url": "https://ambis.id/blog/materi-utbk-snbt"
+          },
+          {
+            "title": "Informasi SNPMB 2027",
+            "url": "https://files.snpmb.id/web2027/Informasi%20SNPMB%202027.pdf"
+          },
+          {
+            "title": "Sipers Peluncuran SNPMB Tahun 2027",
+            "url": "https://files.snpmb.id/web2027/Sipers%20Peluncuran%20SNPMB%20Tahun%202027.pdf"
+          }
+        ]
+      },
+      "passage": "Sumber A: Hasil survei pada 40 warga: 30 warga menyatakan setuju dengan kebijakan baru, 10 warga menyatakan keberatan. Sumber B: Penulis menulis bahwa kebijakan baru akan berhasil karena kebanyakan orang merasakan senang.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Kedua sumber tidak didukung bukti."
+        },
+        {
+          "id": "b",
+          "text": "Kedua sumber didukung oleh bukti."
+        },
+        {
+          "id": "c",
+          "text": "Sumber A didukung oleh data survei."
+        },
+        {
+          "id": "d",
+          "text": "Sumber B didukung oleh opini tanpa data."
+        },
+        {
+          "id": "e",
+          "text": "Tidak ada sumber yang didukung."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": {
+        "steps": [
+          "Langkah 1: Sumber A berisi data: 30 dari 40 warga menyatakan setuju dengan kebijakan baru.",
+          "Langkah 2: Sumber B berisi opini tanpa data."
+        ],
+        "conclusion": "Sumber A didukung oleh data survei.",
+        "commonTrap": "Menganggap opini penulis sebagai bukti."
+      }
+    },
+    {
+      "id": "id/utbk-snbt/2027-r1/drill-lip-evaluasi-02",
+      "examKey": "id/utbk-snbt",
+      "contentVersion": "2027-r1",
+      "subtestId": "lip",
+      "blockId": "lip",
+      "lessonId": "lip-evaluasi",
+      "difficulty": "medium",
+      "type": "single",
+      "prompt": "Apa bentuk argumen yang tidak didukung bukti?",
+      "source": {
+        "kind": "original",
+        "references": [
+          {
+            "title": "Materi UTBK-SNBT — acuan latihan 2026",
+            "url": "https://ambis.id/blog/materi-utbk-snbt"
+          },
+          {
+            "title": "Informasi SNPMB 2027",
+            "url": "https://files.snpmb.id/web2027/Informasi%20SNPMB%202027.pdf"
+          },
+          {
+            "title": "Sipers Peluncuran SNPMB Tahun 2027",
+            "url": "https://files.snpmb.id/web2027/Sipers%20Peluncuran%20SNPMB%20Tahun%202027.pdf"
+          }
+        ]
+      },
+      "passage": "Sumber A: Hasil survei pada 40 warga: 30 warga menyatakan setuju dengan kebijakan baru, 10 warga menyatakan keberatan. Sumber B: Penulis menulis bahwa kebijakan baru akan berhasil karena kebanyakan orang merasakan senang.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sumber B berdasarkan opini tanpa data."
+        },
+        {
+          "id": "b",
+          "text": "Argumen dari data survei."
+        },
+        {
+          "id": "c",
+          "text": "Sumber A berdasarkan opini penulis."
+        },
+        {
+          "id": "d",
+          "text": "Sumber A berdasarkan data survei."
+        },
+        {
+          "id": "e",
+          "text": "Sumber B berdasarkan fakta yang dapat diverifikasi."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "steps": [
+          "Langkah 1: Sumber B hanya menyatakan opini tanpa data.",
+          "Langkah 2: argumen tanpa bukti tidak dianggap argumen berdasar bukti."
+        ],
+        "conclusion": "Sumber B berdasarkan opini tanpa data.",
+        "commonTrap": "Menganggap opini penulis sebagai argumen berdasar bukti."
+      }
+    },
+    {
+      "id": "id/utbk-snbt/2027-r1/drill-lip-evaluasi-03",
+      "examKey": "id/utbk-snbt",
+      "contentVersion": "2027-r1",
+      "subtestId": "lip",
+      "blockId": "lip",
+      "lessonId": "lip-evaluasi",
+      "difficulty": "medium",
+      "type": "complex",
+      "prompt": "Dua pernyataan tentang sumber dan bukti. Tentukan benar atau salah masing-masing.",
+      "source": {
+        "kind": "original",
+        "references": [
+          {
+            "title": "Materi UTBK-SNBT — acuan latihan 2026",
+            "url": "https://ambis.id/blog/materi-utbk-snbt"
+          },
+          {
+            "title": "Informasi SNPMB 2027",
+            "url": "https://files.snpmb.id/web2027/Informasi%20SNPMB%202027.pdf"
+          },
+          {
+            "title": "Sipers Peluncuran SNPMB Tahun 2027",
+            "url": "https://files.snpmb.id/web2027/Sipers%20Peluncuran%20SNPMB%20Tahun%202027.pdf"
+          }
+        ]
+      },
+      "passage": "Sumber A: Hasil survei pada 40 warga: 30 warga menyatakan setuju dengan kebijakan baru, 10 warga menyatakan keberatan. Sumber B: Penulis menulis bahwa kebijakan baru akan berhasil karena kebanyakan orang merasakan senang.",
+      "statements": [
+        {
+          "id": "s1",
+          "text": "Sumber B didukung oleh data survei.",
+          "correct": false
+        },
+        {
+          "id": "s2",
+          "text": "Sumber A didukung oleh data yang dapat diverifikasi.",
+          "correct": true
+        }
+      ],
+      "explanation": {
+        "steps": [
+          "Langkah 1: Sumber A berisi data; Sumber B berisi opini tanpa data.",
+          "Langkah 2: hanya s2 benar."
+        ],
+        "conclusion": "Hanya s2 benar.",
+        "commonTrap": "Menganggap opini sebagai data."
+      }
+    },
+    {
+      "id": "id/utbk-snbt/2027-r1/drill-lip-evaluasi-04",
+      "examKey": "id/utbk-snbt",
+      "contentVersion": "2027-r1",
+      "subtestId": "lip",
+      "blockId": "lip",
+      "lessonId": "lip-evaluasi",
+      "difficulty": "medium",
+      "type": "single",
+      "prompt": "Apa yang diminta refleksi sebelum argumen dipersetujui?",
+      "source": {
+        "kind": "original",
+        "references": [
+          {
+            "title": "Materi UTBK-SNBT — acuan latihan 2026",
+            "url": "https://ambis.id/blog/materi-utbk-snbt"
+          },
+          {
+            "title": "Informasi SNPMB 2027",
+            "url": "https://files.snpmb.id/web2027/Informasi%20SNPMB%202027.pdf"
+          },
+          {
+            "title": "Sipers Peluncuran SNPMB Tahun 2027",
+            "url": "https://files.snpmb.id/web2027/Sipers%20Peluncuran%20SNPMB%20Tahun%202027.pdf"
+          }
+        ]
+      },
+      "passage": "Sumber A: Hasil survei pada 40 warga: 30 warga menyatakan setuju dengan kebijakan baru, 10 warga menyatakan keberatan. Sumber B: Penulis menulis bahwa kebijakan baru akan berhasil karena kebanyakan orang merasakan senang.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Menilai kredibilitas sumber dan memastikan argumen punya dasar."
+        },
+        {
+          "id": "b",
+          "text": "Menghapus opini penulis."
+        },
+        {
+          "id": "c",
+          "text": "Memilih salah satu sumber secara acak."
+        },
+        {
+          "id": "d",
+          "text": "Mengubah data survei."
+        },
+        {
+          "id": "e",
+          "text": "Membuang argumen tanpa opini."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "steps": [
+          "Langkah 1: refleksi menilai kredibilitas sumber dan argumen.",
+          "Langkah 2: argumen dipersetujui hanya jika punya dasar."
+        ],
+        "conclusion": "Refleksi menilai kredibilitas sumber dan memastikan argumen punya dasar.",
+        "commonTrap": "Menganggap refleksi sebagai menyimpan teks."
+      }
+    },
+    {
+      "id": "id/utbk-snbt/2027-r1/drill-lip-evaluasi-05",
+      "examKey": "id/utbk-snbt",
+      "contentVersion": "2027-r1",
+      "subtestId": "lip",
+      "blockId": "lip",
+      "lessonId": "lip-evaluasi",
+      "difficulty": "hard",
+      "type": "numeric",
+      "prompt": "Dari teks, berapa persen warga yang menyatakan setuju dengan kebijakan baru?",
+      "source": {
+        "kind": "original",
+        "references": [
+          {
+            "title": "Materi UTBK-SNBT — acuan latihan 2026",
+            "url": "https://ambis.id/blog/materi-utbk-snbt"
+          },
+          {
+            "title": "Informasi SNPMB 2027",
+            "url": "https://files.snpmb.id/web2027/Informasi%20SNPMB%202027.pdf"
+          },
+          {
+            "title": "Sipers Peluncuran SNPMB Tahun 2027",
+            "url": "https://files.snpmb.id/web2027/Sipers%20Peluncuran%20SNPMB%20Tahun%202027.pdf"
+          }
+        ]
+      },
+      "passage": "Sumber A: Hasil survei pada 40 warga: 30 warga menyatakan setuju dengan kebijakan baru, 10 warga menyatakan keberatan. Sumber B: Penulis menulis bahwa kebijakan baru akan berhasil karena kebanyakan orang merasakan senang.",
+      "acceptedAnswers": [
+        "75"
+      ],
+      "explanation": {
+        "steps": [
+          "Langkah 1: total warga survei = 40.",
+          "Langkah 2: 30 dari 40 = 75 persen."
+        ],
+        "conclusion": "75 persen warga menyatakan setuju dengan kebijakan baru.",
+        "commonTrap": "Menghitung 30 dari 30 setuju sebagai 100 persen."
+      }
+    }
+  ]
+}

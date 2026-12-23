@@ -1,0 +1,108 @@
+{
+  "id": "id/utbk-snbt/2027-r1/pbm-gagasan",
+  "examKey": "id/utbk-snbt",
+  "contentVersion": "2027-r1",
+  "subtestId": "pbm",
+  "title": "Gagasan Utama, Simpulan, dan Kalimat Penjelas",
+  "objectives": [
+    "Menentukan gagasan utama teks dan membedakannya dari detail",
+    "Menilai kalimat penutup atau simpulan yang paling sesuai",
+    "Mengenali hubungan sebab-akibat dan pertentangan dalam paragraf"
+  ],
+  "sections": [
+    {
+      "heading": "Gagasan utama dan detail",
+      "paragraphs": [
+        "Gagasan utama adalah inti yang mencakup seluruh isi teks. Kalimat yang menyatakannya dapat berada di awal, akhir, atau tersirat dari hubungan antarkalimat. Kalimat lain berfungsi menjelaskan, memberi contoh, atau menguatkan.",
+        "Cara mengujinya: tanyakan apakah pernyataan itu masih benar jika seluruh kalimat penjelas dihapus. Gagasan utama tetap berdiri; detail kehilangan pijakan.",
+        "Contoh: \"Membaca buku setiap hari memperkaya kosakata. Kosakata yang luas memudahkan seseorang memahami bacaan sulit.\" Gagasan utamanya adalah manfaat membaca setiap hari bagi keterampilan berbahasa, bukan \"bacaan sulit\" atau \"kosakata\"."
+      ]
+    },
+    {
+      "heading": "Simpulan dan kalimat penutup",
+      "paragraphs": [
+        "Simpulan adalah pernyataan yang ditarik dari isi teks dan tidak boleh menambah informasi baru. Simpulan sah bila tidak ada kemungkinan teks benar tetapi simpulan salah.",
+        "Kalimat penutup yang baik menghubungkan sebab-akibat di teks lalu menyarankan hal yang sejalan. Untuk teks \"sampah menyumbat sungai → banjir\", penutup yang sesuai adalah saran menghindari membuang sampah ke sungai.",
+        "Pilihan yang menambahkan sebab baru, melebih-lebihkan (\"semua\", \"pasti\"), atau membalik hubungan biasanya salah."
+      ]
+    },
+    {
+      "heading": "Hubungan antarkalimat",
+      "paragraphs": [
+        "Hubungan sebab-akibat ditandai \"karena\", \"akibatnya\", \"sehingga\". Pertentangan ditandai \"namun\", \"tetapi\", \"walaupun\". Penambahan ditandai \"selain itu\", \"juga\", sedangkan urutan ditandai \"lalu\", \"kemudian\".",
+        "Teks yang menyebut dua pandangan biasanya memakai \"namun\" untuk membatasi pandangan pertama. Gagasan utamanya harus mencakup kedua sisi, bukan satu sisi saja.",
+        "Kalimat yang tidak didukung teks (menambah fakta, angka, atau alasan baru) tidak boleh dipilih sebagai simpulan."
+      ]
+    },
+    {
+      "heading": "Strategi menjawab",
+      "paragraphs": [
+        "Baca cepat untuk menemukan topik. Kenali kalimat yang paling umum. Uji dengan menghapus detail.",
+        "Untuk soal simpulan: cocokkan setiap pilihan dengan kalimat sumber. Garis bawahi kata penghubung yang membatasi (\"namun\", \"karena\").",
+        "Untuk soal hubungan dua kalimat: sebut hubungannya dalam satu kata, lalu cari bukti dari penanda atau isi."
+      ]
+    }
+  ],
+  "workedExamples": [
+    {
+      "prompt": "Teks: \"Harga sayuran naik karena pasokan dari petani berkurang. Sebagian pembeli beralih ke pasar lain.\" Apa gagasan utama dan hubungan kedua kalimat?",
+      "steps": [
+        "Kalimat pertama menyebut sebab (pasokan berkurang) dan akibat harga naik.",
+        "Kalimat kedua menyebut akibat lanjutan: pembeli beralih ke pasar lain.",
+        "Gagasan utamanya: kelangkaan pasokan mendorong kenaikan harga dan peralihan pembeli. Hubungannya sebab-akibat."
+      ],
+      "conclusion": "Gagasan utama: kelangkaan pasokan menaikkan harga; hubungannya sebab-akibat."
+    },
+    {
+      "prompt": "Teks: \"Sampah plastik yang dibuang ke sungai menyumbat aliran air. Saat hujan, air sungai meluap ke permukiman.\" Pilih kalimat penutup yang paling sesuai.",
+      "steps": [
+        "Teks menjelaskan rantai sebab-akibat: sampah → sumbatan → banjir.",
+        "Penutup harus sejalan, misalnya saran atau simpulan yang menegaskan akibat itu.",
+        "Kalimat \"Karena itu, membuang sampah ke sungai harus dihindari\" menutup rantai tanpa menambah fakta baru."
+      ],
+      "conclusion": "Penutup yang tepat: \"Karena itu, membuang sampah ke sungai harus dihindari.\""
+    },
+    {
+      "prompt": "Teks: \"Sebagian sekolah membatasi ponsel karena mengganggu konsentrasi. Namun, sebagian guru memanfaatkan ponsel untuk kuis daring.\" Apa gagasan utama yang paling lengkap?",
+      "steps": [
+        "Kalimat pertama menyebut alasan pembatasan.",
+        "Kata \"namun\" menunjukkan pandangan lain: ponsel juga dimanfaatkan.",
+        "Gagasan utama harus mencakup dua sisi: pembatasan ponsel di sekolah memiliki alasan dari kedua sisi."
+      ],
+      "conclusion": "Gagasan utama: pembatasan ponsel punya alasan dari sisi gangguan dan sisi manfaat."
+    }
+  ],
+  "commonMistakes": [
+    "Memilih detail menarik sebagai gagasan utama.",
+    "Mengabaikan kata \"namun\" sehingga hanya mencakup satu pandangan.",
+    "Menambahkan fakta baru dalam simpulan.",
+    "Mengira kata \"sebab\" selalu menjadi inti teks."
+  ],
+  "recap": [
+    "Gagasan utama tetap berdiri walau detail dihapus.",
+    "Simpulan tidak boleh menambah informasi baru.",
+    "Kenali penanda sebab-akibat dan pertentangan untuk menentukan cakupan gagasan.",
+    "Pilihan dengan \"semua\" atau \"pasti\" perlu dicurigai."
+  ],
+  "questionIds": [
+    "id/utbk-snbt/2027-r1/drill-pbm-gagasan-01",
+    "id/utbk-snbt/2027-r1/drill-pbm-gagasan-02",
+    "id/utbk-snbt/2027-r1/drill-pbm-gagasan-03",
+    "id/utbk-snbt/2027-r1/drill-pbm-gagasan-04",
+    "id/utbk-snbt/2027-r1/drill-pbm-gagasan-05"
+  ],
+  "sources": [
+    {
+      "title": "Materi UTBK-SNBT",
+      "url": "https://ambis.id/blog/materi-utbk-snbt"
+    },
+    {
+      "title": "Informasi SNPMB 2027",
+      "url": "https://files.snpmb.id/web2027/Informasi%20SNPMB%202027.pdf"
+    },
+    {
+      "title": "Sipers Peluncuran SNPMB Tahun 2027",
+      "url": "https://files.snpmb.id/web2027/Sipers%20Peluncuran%20SNPMB%20Tahun%202027.pdf"
+    }
+  ]
+}

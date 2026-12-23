@@ -1,0 +1,108 @@
+{
+  "id": "id/utbk-snbt/2027-r1/pm-evaluasi",
+  "examKey": "id/utbk-snbt",
+  "contentVersion": "2027-r1",
+  "subtestId": "pm",
+  "title": "Menafsirkan Satuan, Hasil, dan Keputusan",
+  "objectives": [
+    "Mengevaluasi kewajaran hasil perhitungan dan konversi satuan",
+    "Mendeteksi kesalahan penalaran pada perhitungan atau kesimpulan",
+    "Menilai klaim berbasis data (persentase, rata-rata, sampel)"
+  ],
+  "sections": [
+    {
+      "heading": "Satuan dan kewajaran hasil",
+      "paragraphs": [
+        "Setiap hasil harus disertai satuan yang sesuai: panjang (cm, m, km), waktu (detik, menit, jam), luas (cm²), volume (liter). Konversi: 1 jam = 60 menit, 1 m = 100 cm, 1 m³ = 1.000 liter.",
+        "Periksa kewajaran: 2 jam 15 menit = 135 menit, bukan 125; 25% dari 80 = 20, bukan 40.",
+        "Kesalahan satuan sering muncul saat mengubah menit ke jam atau cm ke km."
+      ]
+    },
+    {
+      "heading": "Mendeteksi kesalahan penalaran",
+      "paragraphs": [
+        "Kesalahan umum: mengira 4 dari 10 sama dengan 80% (seharusnya 40%), atau mengira 25% dari 80 = 40 (seharusnya 20, yang 40 adalah 50%).",
+        "Kenaikan 200% dari Rp 50.000 berarti naik Rp 100.000 menjadi Rp 150.000. Kenaikan 200% membuat harga akhir 3 kali lipat — keduanya benar, bukan saling bertentangan.",
+        "Saat menilai klaim iklan, hitung ulang persentase dari harga awal untuk memeriksa."
+      ]
+    },
+    {
+      "heading": "Menilai klaim berbasis data",
+      "paragraphs": [
+        "Rata-rata dari sampel kecil tidak dengan sendirinya menggambarkan seluruh populasi.",
+        "Survei 60% setuju dari 40 responden satu kota: simpulan \"kebijakan pasti diterima seluruh masyarakat\" berlebihan. Yang didukung hanya hasil survei itu.",
+        "Perhatikan kata \"pasti\", \"seluruh\", dan \"hanya\" — klaim seperti ini jarang didukung sampel kecil."
+      ]
+    },
+    {
+      "heading": "Strategi menjawab",
+      "paragraphs": [
+        "Hitung ulang dengan satuan yang konsisten.",
+        "Bandingkan hasil dengan perkiraan kasar untuk menangkap kesalahan besar.",
+        "Untuk soal evaluasi, pilih jawaban yang menyebut batas data, bukan yang terlalu yakin."
+      ]
+    }
+  ],
+  "workedExamples": [
+    {
+      "prompt": "Seorang siswa diminta menghitung 25% dari 80, tetapi ia mendapat 40. Apa kesalahannya?",
+      "steps": [
+        "25% dari 80 = 0,25 × 80 = 20.",
+        "Hasil siswa 40 = 0,5 × 80.",
+        "Kesalahan: mengalikan dengan 0,5 (50%), bukan 0,25."
+      ],
+      "conclusion": "Kesalahannya mengalikan 80 dengan 0,5 alih-alih 0,25."
+    },
+    {
+      "prompt": "Seorang siswa menyimpulkan \"4 dari 10 siswa suka kopi, berarti 80% suka kopi.\" Apa kesalahan penalarannya?",
+      "steps": [
+        "Proporsi 4/10 = 0,4 = 40%.",
+        "Siswa menyebut 80%.",
+        "Kesalahan: menganggap 4 dari 10 sama dengan 80%."
+      ],
+      "conclusion": "Kesalahannya: menganggap 4 dari 10 sama dengan 80%."
+    },
+    {
+      "prompt": "Sebuah iklan menyebut harga naik 200% dari Rp 50.000 menjadi Rp 150.000. Benarkah klaim itu?",
+      "steps": [
+        "Kenaikan = 150.000 − 50.000 = 100.000.",
+        "Persentase kenaikan = 100.000 ÷ 50.000 × 100% = 200%.",
+        "Klaim benar; harga akhir memang 3 kali harga awal."
+      ],
+      "conclusion": "Klaim benar: kenaikan 200% dari harga awal."
+    }
+  ],
+  "commonMistakes": [
+    "Mengira 25% dari 80 = 40.",
+    "Mengira kenaikan 200% berarti harga akhir 2 kali lipat.",
+    "Menggeneralisasi hasil sampel kecil ke seluruh populasi.",
+    "Salah konversi menit ke jam (2 jam 15 menit dianggap 125 menit)."
+  ],
+  "recap": [
+    "Cek satuan dan kewajaran hasil.",
+    "Hitung ulang persentase: kenaikan 200% = 3× harga awal.",
+    "Klaim \"pasti/seluruh\" tidak didukung sampel kecil.",
+    "Pilih jawaban yang mengakui batas data."
+  ],
+  "questionIds": [
+    "id/utbk-snbt/2027-r1/drill-pm-evaluasi-01",
+    "id/utbk-snbt/2027-r1/drill-pm-evaluasi-02",
+    "id/utbk-snbt/2027-r1/drill-pm-evaluasi-03",
+    "id/utbk-snbt/2027-r1/drill-pm-evaluasi-04",
+    "id/utbk-snbt/2027-r1/drill-pm-evaluasi-05"
+  ],
+  "sources": [
+    {
+      "title": "Materi UTBK-SNBT — acuan latihan 2026",
+      "url": "https://ambis.id/blog/materi-utbk-snbt"
+    },
+    {
+      "title": "Informasi SNPMB 2027",
+      "url": "https://files.snpmb.id/web2027/Informasi%20SNPMB%202027.pdf"
+    },
+    {
+      "title": "Sipers Peluncuran SNPMB Tahun 2027",
+      "url": "https://files.snpmb.id/web2027/Sipers%20Peluncuran%20SNPMB%20Tahun%202027.pdf"
+    }
+  ]
+}

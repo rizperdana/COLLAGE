@@ -1,0 +1,4 @@
+.work/
+screenshots/
+*.log
+node_modules/

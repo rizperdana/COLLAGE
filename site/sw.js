@@ -48,7 +48,8 @@ self.addEventListener('activate', (event) => {
     const keys = await caches.keys();
     const stale = keys.filter((key) => key.startsWith('collage-shell-') && key !== SHELL_CACHE);
     await Promise.all(stale.map((key) => caches.delete(key)));
-    await self.clients.claim();
+    // Do not call clients.claim(): a newly activated shell takes control on the
+    // next navigation after the user activates it (contract §9).
   })());
 });
 

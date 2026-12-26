@@ -224,6 +224,23 @@ function flagEmoji(code) {
   if (!/^[A-Z]{2}$/.test(cc)) return '🌐';
   return String.fromCodePoint(...[...cc].map((ch) => 127397 + ch.charCodeAt(0)));
 }
+const REGION_LABELS = {
+  asia: 'Asia-Pasifik',
+  'central-asia': 'Asia Tengah',
+  europe: 'Eropa',
+  americas: 'Amerika',
+  africa: 'Afrika',
+  'middle-east': 'Timur Tengah',
+  oceania: 'Oseania'
+};
+
+function contentBadge(entry) {
+  if (entry && entry.contentKind === 'curated') {
+    return el('span', { className: 'content-badge is-curated', text: 'Kurikulum lengkap' });
+  }
+  return el('span', { className: 'content-badge', text: 'Latihan preview' });
+}
+
 
 function countrySection(catalog, snapshot, ctx, countryName) {
   const selectedExamKey = snapshot.settings.selectedExamKey || DEFAULT_EXAM_KEY;
@@ -251,6 +268,27 @@ function countrySection(catalog, snapshot, ctx, countryName) {
   searchField.append(el('label', { attrs: { for: 'country-exam-search' }, text: 'Cari ujian' }), searchInput);
   section.append(searchField);
 
+  const regionChips = el('div', { className: 'region-chips', attrs: { role: 'group', 'aria-label': 'Filter wilayah' } });
+  const regions = [];
+  for (const entry of catalog) if (entry.region && !regions.includes(entry.region)) regions.push(entry.region);
+  let activeRegion = '';
+  const regionButtons = [];
+  for (const value of ['', ...regions]) {
+    const chip = el('button', {
+      className: 'chip',
+      attrs: { type: 'button', 'aria-pressed': value === '' ? 'true' : 'false', 'data-region': value },
+      text: value === '' ? 'Semua wilayah' : REGION_LABELS[value] || value
+    });
+    chip.addEventListener('click', () => {
+      activeRegion = value;
+      for (const button of regionButtons) button.setAttribute('aria-pressed', button === chip ? 'true' : 'false');
+      applyFilter();
+    });
+    regionButtons.push(chip);
+    regionChips.append(chip);
+  }
+  section.append(regionChips);
+
   const grid = el('div', { className: 'country-grid' });
   const cards = [];
   for (const entry of catalog) {
@@ -258,13 +296,14 @@ function countrySection(catalog, snapshot, ctx, countryName) {
     const active = key === selectedExamKey;
     const card = el('button', {
       className: 'country-card',
-      attrs: { type: 'button', 'aria-pressed': active ? 'true' : 'false', 'data-country': entry.countryCode }
+      attrs: { type: 'button', 'aria-pressed': active ? 'true' : 'false', 'data-country': entry.countryCode, 'data-region': entry.region || '' }
     });
     const flag = el('span', { className: 'flag-badge', attrs: { 'aria-hidden': 'true' }, text: flagEmoji(entry.countryCode) });
     const body = el('span', { className: 'country-card-body' });
     const meta = [entry.countryName, entry.year || entry.contentVersion, entry.category].filter(Boolean).join(' · ');
     body.append(
       el('b', { text: entry.title }),
+      contentBadge(entry),
       el('span', { className: 'muted supporting', text: meta })
     );
     const mark = el('span', { className: 'country-mark', attrs: { 'aria-hidden': 'true' }, text: active ? '✓' : '→' });
@@ -295,7 +334,9 @@ function countrySection(catalog, snapshot, ctx, countryName) {
     let shown = 0;
     for (const row of cards) {
       const hay = `${row.entry.title} ${row.entry.countryName} ${row.entry.examId} ${row.entry.countryCode} ${row.entry.category || ''}`.toLowerCase();
-      const visible = !query || hay.includes(query);
+      const matchesQuery = !query || hay.includes(query);
+      const matchesRegion = !activeRegion || row.entry.region === activeRegion;
+      const visible = matchesQuery && matchesRegion;
       row.card.hidden = !visible;
       if (visible) shown++;
     }
@@ -646,6 +687,7 @@ export async function renderExams(root, ctx) {
         const examKey = `${entry.countryCode}/${entry.examId}`;
         const card = el('article', { className: 'card bento-card' }, [
           el('h3', { className: 'card-title', text: entry.title }),
+          contentBadge(entry),
           el('p', { className: 'supporting', text: `${entry.countryName} — ${entry.locale}${entry.year ? ' · ' + entry.year : ''}` }),
           el('p', { className: 'supporting', text: `Versi ${entry.contentVersion}${entry.category ? ' · ' + entry.category : ''}${entry.languages ? ' · Bahasa: ' + entry.languages.join(', ') : ''}.` })
         ]);
@@ -777,9 +819,13 @@ export async function renderExam(root, ctx, examKey) {
   const wrap = el('div', { className: 'view stack' });
   wrap.append(el('header', { className: 'view-header stack' }, [
     el('p', { className: 'muted', text: `${entry.countryName} — ${entry.locale}${entry.updatedAt ? ' · diperbarui ' + entry.updatedAt : ''}${entry.languages ? ' · bahasa: ' + entry.languages.join(', ') : ''}` }),
+    contentBadge(entry),
     el('h1', { className: 'page-title', text: `${blueprint.title} ${blueprint.year}` }),
     el('p', { className: 'lede', text: `Versi konten ${blueprint.contentVersion}${blueprint.year ? ' (' + blueprint.year + ')' : ''}. Materi dan tryout latihan untuk persiapan masuk perguruan tinggi.` })
   ]));
+  if (entry.contentKind !== 'curated') {
+    wrap.append(el('p', { className: 'banner banner-warn', text: 'Paket negara ini adalah latihan ringkas (preview). Jumlah bagian, soal, dan waktu adalah acuan belajar, bukan format resmi ujian.' }));
+  }
   const warning = storageWarningNode();
   if (warning) wrap.append(warning);
   const overview = el('section', { className: 'card stack', attrs: { 'aria-label': 'Susunan ujian' } });

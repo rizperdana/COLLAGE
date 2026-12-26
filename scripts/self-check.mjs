@@ -183,13 +183,24 @@ async function main() {
     assert.equal(idEntry.contentVersion, '2027-r1');
     const keys = new Set();
     const countries = new Set();
+    const regions = new Set(['asia', 'central-asia', 'europe', 'americas', 'africa', 'middle-east', 'oceania']);
+    let curated = 0;
     for (const entry of catalog.exams) {
       const key = entry.countryCode + '/' + entry.examId;
       assert.ok(!keys.has(key), 'duplicate exam key ' + key);
       keys.add(key);
       countries.add(entry.countryCode);
+      assert.ok(regions.has(entry.region), key + ' needs a valid region');
+      assert.ok(entry.contentKind === 'curated' || entry.contentKind === 'practice-preview', key + ' needs a valid contentKind');
+      if (entry.contentKind === 'curated') {
+        assert.equal(key, 'id/utbk-snbt', 'only id/utbk-snbt may be curated');
+        curated++;
+      } else {
+        assert.notEqual(key, 'id/utbk-snbt', 'id/utbk-snbt must be curated');
+      }
       assert.equal(entry.blueprintUrl, `data/${entry.countryCode}/${entry.examId}/${entry.contentVersion}/blueprint.json`);
     }
+    assert.equal(curated, 1, 'exactly one curated exam');
     assert.ok(countries.size >= 40, 'catalog should cover many countries');
     const countryIndex = await json('data/countries/index.json');
     assert.equal(countryIndex.schemaVersion, 1);
@@ -199,6 +210,8 @@ async function main() {
       const c = await json(`data/countries/${entry.countryCode}/${entry.examId}.json`);
       assert.equal(c.examKey, entry.countryCode + '/' + entry.examId);
       assert.equal(c.blueprintUrl, entry.blueprintUrl);
+      assert.equal(c.region, entry.region);
+      assert.equal(c.contentKind, entry.contentKind);
       const list = await json(`data/countries/${entry.countryCode}/index.json`);
       assert.ok(list.exams.some((e) => e.examId === entry.examId));
     }

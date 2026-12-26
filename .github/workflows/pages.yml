@@ -60,3 +60,19 @@ jobs:
           retention-days: 7
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  smoke:
+    needs: deploy
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Live smoke (deployed Pages)
+        run: node scripts/smoke-live.mjs --base https://rizperdana.github.io/COLLAGE

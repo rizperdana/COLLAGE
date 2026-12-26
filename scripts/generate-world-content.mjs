@@ -165,6 +165,31 @@ const COUNTRIES = [
   ['kg', 'Kyrgyzstan', 'ort', 'ОРТ (ORT)', 'ky-KG', ['ky', 'ru', 'en'], 'University entrance']
 ];
 
+// UI grouping region per catalog country; one valid region per exam.
+const REGIONS = {
+  id: 'asia', sg: 'asia', my: 'asia', th: 'asia', vn: 'asia', ph: 'asia', jp: 'asia',
+  kr: 'asia', cn: 'asia', hk: 'asia', tw: 'asia', in: 'asia', pk: 'asia', bd: 'asia',
+  lk: 'asia', np: 'asia',
+  au: 'oceania', nz: 'oceania',
+  gb: 'europe', ie: 'europe', fr: 'europe', de: 'europe', es: 'europe', pt: 'europe',
+  it: 'europe', nl: 'europe', be: 'europe', ch: 'europe', at: 'europe', se: 'europe',
+  no: 'europe', dk: 'europe', fi: 'europe', pl: 'europe', cz: 'europe', sk: 'europe',
+  hu: 'europe', ro: 'europe', bg: 'europe', gr: 'europe', ru: 'europe', ua: 'europe',
+  us: 'americas', ca: 'americas', mx: 'americas', br: 'americas', ar: 'americas',
+  cl: 'americas', co: 'americas', pe: 'americas', cr: 'americas', do: 'americas', uy: 'americas',
+  ng: 'africa', ke: 'africa', za: 'africa', gh: 'africa', et: 'africa',
+  eg: 'middle-east', ma: 'middle-east', tn: 'middle-east', dz: 'middle-east', sa: 'middle-east',
+  ae: 'middle-east', il: 'middle-east', ir: 'middle-east', tr: 'middle-east',
+  kz: 'central-asia', uz: 'central-asia', mn: 'central-asia', kg: 'central-asia'
+};
+const CURATED_EXAM = 'id/utbk-snbt';
+
+function regionFor(cc) {
+  const region = REGIONS[cc];
+  if (!region) throw new Error(`No region mapped for country ${cc}`);
+  return region;
+}
+
 // ---------------------------------------------------------------------------
 // Deterministic RNG + question builders
 // ---------------------------------------------------------------------------
@@ -733,7 +758,10 @@ async function main() {
   const entries = [];
   let generated = 0;
 
-  for (const entry of catalog.exams) entries.push(entry);
+  for (const entry of catalog.exams) {
+    const examKey = `${entry.countryCode}/${entry.examId}`;
+    entries.push({ ...entry, region: regionFor(entry.countryCode), contentKind: examKey === CURATED_EXAM ? 'curated' : 'practice-preview' });
+  }
 
   for (let ci = 0; ci < COUNTRIES.length; ci++) {
     const [cc, country, examId, title, locale, langs, category] = COUNTRIES[ci];
@@ -819,13 +847,14 @@ async function main() {
     entries.push({
       countryCode: cc, countryName: country, examId, title, locale,
       contentVersion: VERSION, blueprintUrl: `${base}/blueprint.json`,
-      year: YEAR, category, languages: langs, updatedAt: UPDATED
+      year: YEAR, category, languages: langs, updatedAt: UPDATED,
+      region: regionFor(cc), contentKind: 'practice-preview'
     });
     generated++;
   }
 
   catalog.exams = entries;
-  await writeFile(catalogPath, JSON.stringify(catalog, null, 2) + '\n');
+  await writeFile(catalogPath, JSON.stringify(catalog) + '\n');
   console.log(`generated ${generated} new exams; catalog now ${catalog.exams.length} entries`);
 }
 

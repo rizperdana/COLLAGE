@@ -35,13 +35,15 @@ async function main() {
       category: e.category || '',
       languages: e.languages || [],
       updatedAt: e.updatedAt || null,
+      region: e.region,
+      contentKind: e.contentKind,
       blueprintUrl: e.blueprintUrl
     }));
-    await writeFile(resolve(dir, 'index.json'), JSON.stringify({ countryCode: cc, countryName, exams: entries }));
+    await writeFile(resolve(dir, 'index.json'), JSON.stringify({ countryCode: cc, countryName, region: exams[0].region, exams: entries }));
     for (const entry of entries) {
       await writeFile(resolve(dir, `${entry.examId}.json`), JSON.stringify(entry));
     }
-    countries.push({ countryCode: cc, countryName, examCount: entries.length, exams: entries.map((e) => ({ examKey: e.examKey, title: e.title, blueprintUrl: e.blueprintUrl })) });
+    countries.push({ countryCode: cc, countryName, region: exams[0].region, examCount: entries.length, exams: entries.map((e) => ({ examKey: e.examKey, title: e.title, region: e.region, contentKind: e.contentKind, blueprintUrl: e.blueprintUrl })) });
   }
   await writeFile(resolve(OUT, 'index.json'), JSON.stringify({
     schemaVersion: 1,

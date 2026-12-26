@@ -567,29 +567,64 @@ export async function renderProgress(root, ctx) {
   const attempts = (snapshot.attempts || []).slice().sort((a, b) => (b.submittedAt || 0) - (a.submittedAt || 0));
 
   // Top summary
-  const grid = el('div', { className: 'bento grid' });
-  const summaryCard = el('section', { className: 'card bento-card' }, [
-    el('h2', { className: 'card-title', text: 'Ringkasan' }),
-    el('p', { text: `${attempts.length} sesi tersimpan` })
-  ]);
-  if (attempts.length > 0) {
-    const latest = attempts[0];
-    summaryCard.append(el('p', { className: 'supporting', text: `Akurasi terakhir: ${fmtPercent(latest.summary.accuracy)} (${latest.summary.correct}/${latest.summary.total})` }));
+  const grid = el('div', { className: 'bento' });
+  const attemptsCount = attempts.length;
+  const latestAttempt = attempts[0] || null;
+  const summaryCard = el('section', { className: 'card bento-card bento-6' });
+  const sumHead = el('div', { className: 'card-head' });
+  sumHead.append(el('h2', { className: 'card-title', text: 'Ringkasan' }));
+  const sumIcon = el('span', { className: 'card-icon' });
+  sumIcon.append(createIcon('chart', 20));
+  sumHead.append(sumIcon);
+  summaryCard.append(sumHead);
+  summaryCard.append(el('p', { className: 'supporting', text: `${attemptsCount} sesi tersimpan` }));
+  if (latestAttempt) {
+    const scoreRow = el('div', { className: 'ring-row' });
+    const accPct = Math.round(latestAttempt.summary.accuracy);
+    const ring = el('div', { className: 'ring', attrs: { role: 'progressbar', 'aria-label': 'Akurasi terakhir', 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': String(accPct) } });
+    ring.style.setProperty('--p', String(accPct));
+    ring.append(el('b', { text: `${accPct}%` }));
+    const meta = el('div', { className: 'ring-meta' });
+    meta.append(
+      el('b', { text: `${latestAttempt.summary.correct} / ${latestAttempt.summary.total}` }),
+      el('span', { className: 'muted supporting', text: `${latestAttempt.summary.wrong} salah · ${latestAttempt.summary.unanswered} tidak dijawab` })
+    );
+    scoreRow.append(ring, meta);
+    summaryCard.append(scoreRow);
     summaryCard.append(el('p', { className: 'muted supporting', text: RESULT_LABEL }));
   } else {
     summaryCard.append(el('p', { text: 'Belum ada riwayat' }));
-    summaryCard.append(el('a', { className: 'btn btn-primary', attrs: { href: '#/exam/' + ((snapshot.settings && snapshot.settings.selectedExamKey) || 'id/utbk-snbt') }, text: 'Mulai dari materi' }));
+    const startBtn = el('a', { className: 'btn btn-primary', attrs: { href: '#/exam/' + ((snapshot.settings && snapshot.settings.selectedExamKey) || 'id/utbk-snbt') } });
+    startBtn.append(createIcon('play', 18), el('span', { text: 'Mulai dari materi' }));
+    summaryCard.append(startBtn);
   }
   grid.append(summaryCard);
 
   // Completed lessons card
   const lessonCount = (snapshot.lessons || []).length;
   const totalLessons = blueprint ? blueprint.lessons.length : null;
-  const lessonCard = el('section', { className: 'card bento-card' }, [
-    el('h2', { className: 'card-title', text: 'Materi selesai' }),
-    el('p', { text: totalLessons ? `${lessonCount} dari ${totalLessons} materi` : `${lessonCount} materi ditandai selesai` })
-  ]);
-  if (totalLessons) lessonCard.append(el('progress', { className: 'progress', attrs: { value: String(lessonCount), max: String(totalLessons), 'aria-label': 'Materi selesai', 'aria-valuemin': '0', 'aria-valuemax': String(totalLessons), 'aria-valuenow': String(lessonCount) } }));
+  const lessonCard = el('section', { className: 'card bento-card bento-6' });
+  const lessonHead = el('div', { className: 'card-head' });
+  lessonHead.append(el('h2', { className: 'card-title', text: 'Materi selesai' }));
+  const lessonIcon = el('span', { className: 'card-icon', attrs: { 'data-tone': 'lime' } });
+  lessonIcon.append(createIcon('book', 20));
+  lessonHead.append(lessonIcon);
+  lessonCard.append(lessonHead);
+  lessonCard.append(el('p', { className: 'supporting', text: totalLessons ? `${lessonCount} dari ${totalLessons} materi` : `${lessonCount} materi ditandai selesai` }));
+  if (totalLessons) {
+    const lessonPct = totalLessons ? Math.round((lessonCount / totalLessons) * 100) : 0;
+    const lRow = el('div', { className: 'ring-row' });
+    const lRing = el('div', { className: 'ring', attrs: { role: 'progressbar', 'aria-label': 'Materi selesai', 'aria-valuemin': '0', 'aria-valuemax': String(totalLessons), 'aria-valuenow': String(lessonCount) } });
+    lRing.style.setProperty('--p', String(lessonPct));
+    lRing.append(el('b', { text: `${lessonPct}%` }));
+    const lMeta = el('div', { className: 'ring-meta' });
+    lMeta.append(
+      el('b', { text: `${lessonCount} / ${totalLessons}` }),
+      el('span', { className: 'muted supporting', text: 'materi ditandai selesai' })
+    );
+    lRow.append(lRing, lMeta);
+    lessonCard.append(lRow);
+  }
   grid.append(lessonCard);
 
   wrap.append(grid);

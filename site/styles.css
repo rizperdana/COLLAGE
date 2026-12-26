@@ -2444,3 +2444,624 @@ h2[tabindex="-1"]:focus {
   justify-content: flex-start;
 }
 
+/* ===================================================================== */
+/* V3 POLISH — modern, soft-depth surfaces with restrained motion        */
+/* Palette tokens above stay untouched; every colour derives from them.  */
+/* ===================================================================== */
+
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-fast: 140ms;
+  --dur-med: 260ms;
+  --shell-max: 1200px;
+  /* Soft layered shadows built from the frozen ink token. */
+  --lift-1: 0 1px 2px color-mix(in srgb, var(--text) 6%, transparent),
+            0 2px 8px color-mix(in srgb, var(--text) 4%, transparent);
+  --lift-2: 0 2px 4px color-mix(in srgb, var(--text) 6%, transparent),
+            0 12px 28px -8px color-mix(in srgb, var(--text) 14%, transparent);
+  --lift-3: 0 4px 10px color-mix(in srgb, var(--text) 8%, transparent),
+            0 22px 44px -12px color-mix(in srgb, var(--text) 20%, transparent);
+}
+
+/* --- Ambient backdrop: quiet paper texture, no motion loop ------------ */
+body {
+  background:
+    radial-gradient(1100px 640px at 88% -10%, color-mix(in srgb, var(--primary-soft) 70%, transparent), transparent 62%),
+    radial-gradient(900px 520px at -12% 14%, color-mix(in srgb, var(--lime) 38%, transparent), transparent 58%),
+    var(--bg);
+  background-attachment: fixed;
+}
+
+/* --- Soft-depth cards: replace hard offset shadows -------------------- */
+.card,
+.question-card,
+.runner-header,
+.filters {
+  box-shadow: var(--lift-1);
+  border-color: color-mix(in srgb, var(--border) 72%, transparent);
+  transition: box-shadow var(--dur-med) var(--ease-out),
+              transform var(--dur-med) var(--ease-out),
+              border-color var(--dur-fast) ease;
+}
+
+/* Hover lift only on interactive-feeling cards, never on focus traps */
+.bento-card:hover,
+.lesson-card:hover,
+.pack-card:hover {
+  box-shadow: var(--lift-2);
+  border-color: color-mix(in srgb, var(--primary) 42%, var(--border));
+}
+
+/* Staggered entrance for bento children and lesson rows */
+.bento > *,
+.lesson-rows > * {
+  animation: card-in var(--dur-med) var(--ease-out) both;
+}
+.bento > :nth-child(1), .lesson-rows > :nth-child(1) { animation-delay: 0ms; }
+.bento > :nth-child(2), .lesson-rows > :nth-child(2) { animation-delay: 45ms; }
+.bento > :nth-child(3), .lesson-rows > :nth-child(3) { animation-delay: 90ms; }
+.bento > :nth-child(4), .lesson-rows > :nth-child(4) { animation-delay: 135ms; }
+.bento > :nth-child(5), .lesson-rows > :nth-child(5) { animation-delay: 180ms; }
+.bento > :nth-child(6), .lesson-rows > :nth-child(6) { animation-delay: 225ms; }
+.lesson-rows > :nth-child(n + 7) { animation-delay: 260ms; }
+
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.992); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Hero: gradient wash + slow breathing glow (transform/opacity only) */
+.hero {
+  border: 1px solid color-mix(in srgb, var(--primary) 26%, var(--border));
+  background:
+    radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--primary-soft) 92%, transparent) 0%, transparent 58%),
+    radial-gradient(90% 120% at 0% 100%, color-mix(in srgb, var(--lime) 40%, transparent) 0%, transparent 55%),
+    var(--surface);
+  box-shadow: var(--lift-2);
+  animation: hero-in 420ms var(--ease-out) both;
+}
+@keyframes hero-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  right: -90px;
+  top: -140px;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--primary) 26%, transparent) 0%, transparent 68%);
+  pointer-events: none;
+  animation: orb-float 9s ease-in-out infinite alternate;
+}
+@keyframes orb-float {
+  from { transform: translate3d(0, 0, 0) scale(1); opacity: 0.75; }
+  to   { transform: translate3d(-24px, 18px, 0) scale(1.12); opacity: 0.95; }
+}
+/* Drop the big wordmark that clashed with stat tiles. */
+.hero::after { content: none; }
+
+.hero-eyebrow {
+  background: color-mix(in srgb, var(--primary) 92%, var(--text));
+  box-shadow: 0 4px 12px -4px color-mix(in srgb, var(--primary) 55%, transparent);
+  animation: pop-in 340ms var(--ease-spring) 90ms both;
+}
+@keyframes pop-in {
+  from { opacity: 0; transform: scale(0.86); }
+  to   { opacity: 1; transform: none; }
+}
+.hero-title { animation: rise-in 420ms var(--ease-out) 80ms both; }
+.hero-sub { animation: rise-in 420ms var(--ease-out) 150ms both; }
+.hero-actions { animation: rise-in 420ms var(--ease-out) 210ms both; }
+.hero-stats { animation: rise-in 420ms var(--ease-out) 270ms both; }
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.hero-stat {
+  background: color-mix(in srgb, var(--surface-raised) 82%, transparent);
+  border-color: color-mix(in srgb, var(--border) 60%, transparent);
+  box-shadow: var(--lift-1);
+  transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+.hero-stat:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--lift-2);
+}
+.hero-stat b {
+  font-size: 19px;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+  text-wrap: balance;
+  color: var(--text);
+}
+
+/* --- Sidebar: floating rail with soft active pill ---------------------- */
+@media (min-width: 960px) {
+  .sidebar {
+    background: color-mix(in srgb, var(--surface) 78%, transparent);
+    border-right: 1px solid color-mix(in srgb, var(--border) 55%, transparent);
+  }
+}
+.brand { letter-spacing: 0.06em; }
+.brand-mark {
+  background: linear-gradient(145deg, var(--primary), color-mix(in srgb, var(--primary) 62%, var(--text)));
+  box-shadow: 0 8px 18px -8px color-mix(in srgb, var(--primary) 70%, transparent);
+  border-radius: 11px;
+}
+.side-nav { gap: 2px; }
+.side-nav .nav-link {
+  font-weight: 600;
+  color: color-mix(in srgb, var(--text) 82%, var(--muted, var(--text-muted)));
+  position: relative;
+  transition: background var(--dur-fast) var(--ease-out),
+              color var(--dur-fast) var(--ease-out),
+              transform var(--dur-fast) var(--ease-out);
+}
+.side-nav .nav-link:hover { transform: translateX(2px); }
+.side-nav .nav-link[aria-current="page"] {
+  background: linear-gradient(120deg,
+    color-mix(in srgb, var(--primary) 92%, var(--text)),
+    color-mix(in srgb, var(--primary) 78%, var(--text)));
+  color: var(--on-primary);
+  box-shadow: 0 8px 18px -10px color-mix(in srgb, var(--primary) 75%, transparent);
+}
+.side-nav .nav-link .icon { opacity: 0.86; }
+
+/* --- Buttons: pill-soft with spring press ------------------------------ */
+.btn {
+  border-radius: 12px;
+  font-weight: 650;
+  transition: transform var(--dur-fast) var(--ease-spring),
+              box-shadow var(--dur-fast) var(--ease-out),
+              background var(--dur-fast) ease,
+              border-color var(--dur-fast) ease,
+              opacity var(--dur-fast) ease;
+}
+.btn:hover:not(:disabled) { transform: translateY(-1px); }
+.btn:active:not(:disabled) { transform: translateY(0) scale(0.975); }
+.btn-primary {
+  background: linear-gradient(140deg,
+    color-mix(in srgb, var(--primary) 94%, var(--text)),
+    var(--primary));
+  border-color: transparent;
+  box-shadow: 0 6px 16px -6px color-mix(in srgb, var(--primary) 65%, transparent),
+              0 1px 0 color-mix(in srgb, #fff 22%, transparent) inset;
+}
+.btn-primary:hover:not(:disabled) {
+  background: linear-gradient(140deg, var(--primary-hover), color-mix(in srgb, var(--primary) 88%, var(--text)));
+  box-shadow: 0 10px 22px -8px color-mix(in srgb, var(--primary) 68%, transparent);
+}
+.btn-secondary {
+  background: color-mix(in srgb, var(--surface-raised) 86%, transparent);
+  border-color: color-mix(in srgb, var(--border) 70%, transparent);
+}
+.btn-secondary:hover:not(:disabled) {
+  background: var(--primary-soft);
+  border-color: color-mix(in srgb, var(--primary) 55%, var(--border));
+}
+
+/* --- Cards: refined head, icon tiles, hover lift ----------------------- */
+.card-icon {
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 6%, transparent);
+  transition: transform var(--dur-med) var(--ease-spring);
+}
+.bento-card:hover .card-icon { transform: scale(1.06) rotate(-3deg); }
+
+.card-head .card-title { letter-spacing: -0.01em; }
+
+/* Progress bar: animated fill + shimmer once */
+.bar {
+  height: 10px;
+  border: 0;
+  background: color-mix(in srgb, var(--surface-inset) 86%, transparent);
+  box-shadow: inset 0 1px 2px color-mix(in srgb, var(--text) 10%, transparent);
+}
+.bar > i {
+  min-width: 10px;
+  background: linear-gradient(90deg,
+    color-mix(in srgb, var(--primary) 86%, var(--lime)),
+    var(--primary));
+  transition: width 700ms var(--ease-out);
+}
+
+/* --- Progress ring (dashboard) ---------------------------------------- */
+.ring {
+  --p: 0;
+  --ring-size: 76px;
+  width: var(--ring-size);
+  height: var(--ring-size);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background:
+    conic-gradient(var(--primary) calc(var(--p) * 1%), color-mix(in srgb, var(--surface-inset) 90%, transparent) 0);
+  position: relative;
+  flex: none;
+  animation: ring-in 700ms var(--ease-out) both;
+  box-shadow: 0 6px 16px -10px color-mix(in srgb, var(--primary) 70%, transparent);
+}
+.ring::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border-radius: 50%;
+  background: var(--surface);
+}
+.ring b {
+  position: relative;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+@keyframes ring-in {
+  from { opacity: 0; transform: scale(0.8) rotate(-30deg); }
+  to   { opacity: 1; transform: none; }
+}
+.ring-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.ring-row .ring-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* --- Subtest chips: softer, lift on hover ----------------------------- */
+.subtest-chip {
+  transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+  box-shadow: var(--lift-1);
+}
+.subtest-chip:hover { transform: translateY(-2px); box-shadow: var(--lift-2); }
+
+/* --- Lesson cards ------------------------------------------------------ */
+.lesson-card .card-title { margin-bottom: 0; }
+.lesson-rows .lesson-card:hover { transform: translateY(-2px); }
+
+/* --- Tables: airy ------------------------------------------------------ */
+.table tbody tr { transition: background var(--dur-fast) ease; }
+.table thead th { font-size: 11.5px; letter-spacing: 0.06em; }
+
+/* --- Runner: calm focus mode ------------------------------------------ */
+.runner-header {
+  background:
+    radial-gradient(90% 160% at 100% 0%, color-mix(in srgb, var(--primary-soft) 75%, transparent), transparent 60%),
+    var(--surface);
+}
+.question-card {
+  animation: rise-in 260ms var(--ease-out) both;
+}
+.option {
+  transition: border-color var(--dur-fast) ease,
+              background var(--dur-fast) ease,
+              transform var(--dur-fast) var(--ease-out),
+              box-shadow var(--dur-fast) var(--ease-out);
+}
+.option:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--lift-1);
+}
+.option.is-selected {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--primary) 45%, transparent),
+              0 6px 14px -8px color-mix(in srgb, var(--primary) 60%, transparent);
+}
+.q-tile { transition: transform var(--dur-fast) var(--ease-out), background var(--dur-fast) ease, box-shadow var(--dur-fast) ease; }
+
+/* --- Dialogs: soft backdrop + spring entrance ------------------------- */
+.dialog-native[open] { animation: backdrop-in 180ms ease both; }
+.dialog-native[open] .dialog-panel { animation: dialog-in 280ms var(--ease-out) both; }
+@keyframes backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes dialog-in {
+  from { opacity: 0; transform: translateY(14px) scale(0.97); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* --- Focus ring: crisp, consistent ----------------------------------- */
+:focus-visible {
+  outline: 2.5px solid var(--focus);
+  outline-offset: 2px;
+}
+.btn:focus-visible,
+.nav-link:focus-visible,
+.chip:focus-visible,
+.q-tile:focus-visible {
+  outline: 2.5px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 12px;
+}
+
+/* --- Reduced motion: kill all of the above --------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .hero,
+  .hero::before,
+  .hero-eyebrow,
+  .hero-title,
+  .hero-sub,
+  .hero-actions,
+  .hero-stats,
+  .bento > *,
+  .lesson-rows > *,
+  .ring,
+  .question-card,
+  .dialog-native[open],
+  .dialog-native[open] .dialog-panel {
+    animation: none !important;
+  }
+  .btn, .card, .bento-card, .lesson-card, .pack-card, .option, .q-tile, .subtest-chip, .hero-stat {
+    transition: none !important;
+  }
+}
+
+/* ===================================================================== */
+/* V3.1 — lesson reading room, sidebar polish, secondary pages           */
+/* ===================================================================== */
+
+@media (min-width: 960px) {
+  .sidebar {
+    position: sticky;
+    top: 0;
+    align-self: flex-start;
+    height: 100vh;
+    height: 100dvh;
+    overflow-y: auto;
+  }
+}
+
+/* --- Lesson: header as a calm hero card ----------------------------- */
+.view.lesson .view-header {
+  padding: 26px 28px;
+  border-radius: 20px;
+  border: 1px solid color-mix(in srgb, var(--primary) 22%, var(--border));
+  background:
+    radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--primary-soft) 88%, transparent), transparent 60%),
+    var(--surface);
+  box-shadow: var(--lift-2);
+  position: relative;
+  overflow: hidden;
+  animation: rise-in 380ms var(--ease-out) both;
+}
+.view.lesson .view-header::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary), color-mix(in srgb, var(--lime) 70%, var(--primary)));
+  opacity: 0.85;
+}
+.view.lesson .view-header .page-title {
+  margin: 4px 0 2px;
+  letter-spacing: -0.02em;
+  line-height: 1.18;
+}
+.view.lesson .view-header .badge {
+  background: color-mix(in srgb, var(--surface-raised) 90%, transparent);
+  border-color: color-mix(in srgb, var(--border) 70%, transparent);
+  box-shadow: var(--lift-1);
+}
+
+/* --- Lesson: TOC as floating card ------------------------------------ */
+.view.lesson .toc {
+  border-radius: 16px;
+  border-color: color-mix(in srgb, var(--border) 66%, transparent);
+  box-shadow: var(--lift-1);
+  background: color-mix(in srgb, var(--surface-raised) 82%, transparent);
+  transition: box-shadow var(--dur-med) var(--ease-out);
+}
+.view.lesson .toc:hover { box-shadow: var(--lift-2); }
+.view.lesson .toc ol { list-style: none; padding-left: 0; counter-reset: toc; }
+.view.lesson .toc li { counter-increment: toc; position: relative; }
+.view.lesson .toc a {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 5px 8px;
+  margin: 0 -8px;
+  border-radius: 9px;
+  text-decoration: none;
+  color: var(--text);
+  transition: background var(--dur-fast) ease, color var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out);
+}
+.view.lesson .toc a::before {
+  content: counter(toc);
+  flex: none;
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+.view.lesson .toc a:hover {
+  background: var(--primary-soft);
+  transform: translateX(2px);
+}
+
+/* --- Lesson: reading sections ---------------------------------------- */
+.view.lesson .section.reading {
+  padding: 2px 0;
+}
+.view.lesson .section.reading > h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 18px 0 12px;
+  padding-bottom: 10px;
+  border-bottom: 0;
+  font-size: 1.32rem;
+  letter-spacing: -0.012em;
+}
+.view.lesson .section.reading > h2::before {
+  content: "";
+  width: 4px;
+  height: 1.1em;
+  border-radius: 4px;
+  background: linear-gradient(180deg, var(--primary), color-mix(in srgb, var(--lime) 65%, var(--primary)));
+  flex: none;
+}
+.view.lesson .section.reading p {
+  font-size: 1.02rem;
+  line-height: 1.78;
+  color: color-mix(in srgb, var(--text) 92%, var(--muted, var(--text)));
+}
+.view.lesson .section ul li { margin-bottom: 8px; line-height: 1.65; }
+
+.view.lesson .card.example {
+  border-left: 0;
+  border-radius: 16px;
+  box-shadow: var(--lift-1);
+  position: relative;
+  overflow: hidden;
+  transition: box-shadow var(--dur-med) var(--ease-out), transform var(--dur-med) var(--ease-out);
+}
+.view.lesson .card.example::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: linear-gradient(180deg, var(--primary), color-mix(in srgb, var(--lime) 65%, var(--primary)));
+}
+.view.lesson .card.example:hover { box-shadow: var(--lift-2); transform: translateY(-1px); }
+.view.lesson .card.example .card-title {
+  color: var(--primary);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+.view.lesson .example-conclusion {
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--primary-soft);
+  font-weight: 550;
+}
+
+/* --- Lesson: action footer ------------------------------------------- */
+.view.lesson .card:not(.toc):not(.example) {
+  border-radius: 16px;
+}
+
+/* --- Sidebar footer text --------------------------------------------- */
+.sidebar-note,
+.sidebar .muted {
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+/* --- Secondary page headers ------------------------------------------ */
+.view-header .lede { max-width: 62ch; }
+.page-title {
+  letter-spacing: -0.02em;
+}
+
+/* --- Tables: rounded container --------------------------------------- */
+.table-wrap,
+.table-scroll {
+  border-radius: 16px;
+  overflow: hidden;
+}
+.table th { background: color-mix(in srgb, var(--surface-inset) 55%, transparent); }
+.table td, .table th { padding-top: 12px; padding-bottom: 12px; }
+.table .progress { height: 6px; border-radius: 999px; }
+.table tbody tr:hover { background: color-mix(in srgb, var(--primary-soft) 45%, transparent); }
+
+/* --- Review history items -------------------------------------------- */
+.review-item {
+  border-radius: 14px;
+  box-shadow: var(--lift-1);
+  transition: box-shadow var(--dur-med) var(--ease-out), border-color var(--dur-fast) ease;
+}
+.review-item:hover {
+  box-shadow: var(--lift-2);
+  border-color: color-mix(in srgb, var(--primary) 40%, var(--border));
+}
+.review-item summary { cursor: pointer; }
+
+/* --- Settings / dialogs panels --------------------------------------- */
+.dialog-panel {
+  border-radius: 20px;
+  box-shadow: var(--lift-3);
+}
+.dialog-native::backdrop {
+  background: color-mix(in srgb, var(--text) 42%, transparent);
+  backdrop-filter: blur(3px);
+}
+
+/* --- Runner: question nav panel as compact toolbar ------------------- */
+.nav-panel {
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--surface-raised) 86%, transparent);
+}
+.nav-panel > .btn {
+  width: 100%;
+  justify-content: center;
+  min-height: 40px;
+  padding: 8px 12px;
+  font-size: 14px;
+}
+.nav-panel > .row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.nav-panel > .row .btn {
+  min-height: 40px;
+  padding: 8px 10px;
+  font-size: 14px;
+  justify-content: center;
+}
+.nav-panel .question-nav {
+  gap: 6px;
+}
+.nav-panel .q-tile {
+  min-height: 34px;
+  border-radius: 9px;
+  font-size: 12.5px;
+}
+.nav-panel .muted.supporting {
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+/* --- Runner: question meta chips ------------------------------------- */
+.question-card .badge,
+.question-card .chip {
+  border-radius: 999px;
+  font-size: 12px;
+}
+.option {
+  border-radius: 14px;
+  padding: 13px 16px;
+}
+.option-letter {
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+/* --- Empty/loading text ---------------------------------------------- */
+.muted.supporting { letter-spacing: 0.01em; }
+
+@media (prefers-reduced-motion: reduce) {
+  .view.lesson .view-header,
+  .review-item,
+  .view.lesson .toc,
+  .view.lesson .card.example {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+

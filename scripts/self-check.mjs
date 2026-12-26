@@ -246,6 +246,12 @@ async function main() {
       const pack = await json(`data/id/utbk-snbt/2027-r1/drills/${s}.json`);
       validate.validateQuestionPack(pack, bp);
     }
+    const figures = await import('../site/app/figures.js');
+    for (const lesson of bp.lessons) {
+      const figure = figures.getLessonFigure(lesson.id);
+      assert.ok(figure && figure.svg.includes('<svg') && figure.points.length >= 3, `lesson figure for ${lesson.id}`);
+      assert.ok(!/#[0-9a-f]{3,6}/i.test(figure.svg), `no hex colours in figure ${lesson.id}`);
+    }
   });
 
   await asyncCheck('two disjoint 160-question mocks validate, cover type/difficulty mix, distinct from each other and drills', async () => {
@@ -389,7 +395,7 @@ async function main() {
       'index.html', 'styles.css',
       'app/main.js', 'app/validate.js', 'app/content.js', 'app/exam.js', 'app/storage.js',
       'app/transfer.js', 'app/transfer-worker.js', 'app/study.js', 'app/runner.js', 'app/progress.js',
-      'app/register-sw.js', 'app/ui.js', 'data/catalog.json', BP_PATH
+      'app/register-sw.js', 'app/ui.js', 'app/figures.js', 'data/catalog.json', BP_PATH
     ];
     let raw = '';
     for (const f of shellFiles) raw += await readFile(resolve(SITE, f), 'utf8');
@@ -854,7 +860,7 @@ async function main() {
     const empty = await storageMod.readProgressSnapshot();
     validate.validateSnapshot(empty);
     assert.deepEqual(empty.profile, { username: 'pelajar' });
-    assert.deepEqual(empty.settings, { theme: 'system', textSize: 'normal', listView: 'cards', selectedExamKey: 'id/utbk-snbt' });
+    assert.deepEqual(empty.settings, { theme: 'light', textSize: 'normal', listView: 'cards', selectedExamKey: 'id/utbk-snbt' });
     assert.equal(empty.session, null);
     assert.deepEqual(empty.lessons, []);
     assert.deepEqual(empty.attempts, []);

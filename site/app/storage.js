@@ -27,7 +27,7 @@ const DB_VERSION = 1;
 const STORES = ['meta', 'lessons', 'bookmarks', 'attempts', 'session'];
 const DEFAULT_USERNAME = 'pelajar';
 const DEFAULT_SETTINGS = {
-  theme: 'system',
+  theme: 'light',
   textSize: 'normal',
   listView: 'cards',
   selectedExamKey: 'id/utbk-snbt'

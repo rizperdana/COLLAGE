@@ -1,6 +1,7 @@
 // COLLAGE — whitelisted validation shared by content loading, storage, transfer and
 // the self-check. Zero dependencies; importable in browsers and Node 24.
 // Never mutates input. All failures throw ValidationError.
+import { isIntegrityType, MAX_INTEGRITY_VIOLATIONS } from './integrity.js';
 
 export class ValidationError extends Error {
   constructor(message) {
@@ -145,6 +146,14 @@ function exactKeys(obj, keys, label) {
   const own = Object.keys(obj);
   if (own.length !== keys.length) fail(`${label} is missing required keys`);
   for (const key of keys) {
+    if (!Object.prototype.hasOwnProperty.call(obj, key)) fail(`${label} is missing ${key}`);
+  }
+  return obj;
+}
+
+function exactKeysOptional(obj, required, optional, label) {
+  assertSafeKeys(obj, [...required, ...optional]);
+  for (const key of required) {
     if (!Object.prototype.hasOwnProperty.call(obj, key)) fail(`${label} is missing ${key}`);
   }
   return obj;
@@ -632,8 +641,24 @@ function validateQuestionIdArray(value, label, questionCount) {
   return seen;
 }
 
+function validateViolationList(value, label) {
+  assertArray(value, label, { max: MAX_INTEGRITY_VIOLATIONS });
+  for (const item of value) {
+    exactKeys(item, ['type', 'at'], `${label} item`);
+    str(item.type, `${label} type`, { max: 40 });
+    if (!isIntegrityType(item.type)) fail(`${label} has an unknown type`);
+    if (!isEpoch(item.at)) fail(`${label} timestamp invalid`);
+  }
+  return value;
+}
+
 function validateSessionShape(value) {
-  exactKeys(value, ['id', 'examKey', 'contentVersion', 'packIds', 'mode', 'questionIds', 'blockIndex', 'questionIndex', 'answers', 'flaggedIds', 'checkedIds', 'elapsedByQuestion', 'startedAt', 'blockStartedAt', 'blockDeadlineAt', 'lastSeenAt', 'status', 'ownerTabId', 'revision'], 'Session');
+  const sessionKeys = ['id', 'examKey', 'contentVersion', 'packIds', 'mode', 'questionIds', 'blockIndex', 'questionIndex', 'answers', 'flaggedIds', 'checkedIds', 'elapsedByQuestion', 'startedAt', 'blockStartedAt', 'blockDeadlineAt', 'lastSeenAt', 'status', 'ownerTabId', 'revision'];
+  exactKeysOptional(value, sessionKeys, ['integrity'], 'Session');
+  if (Object.prototype.hasOwnProperty.call(value, 'integrity')) {
+    exactKeys(value.integrity, ['violations'], 'Session integrity');
+    validateViolationList(value.integrity.violations, 'Session integrity violations');
+  }
   str(value.id, 'Session id', { max: MAX_ID });
   if (!isNamespacedId(value.examKey)) fail('Session examKey invalid');
   if (value.examKey.split('/').length < 2) fail('Session examKey must have two segments');
@@ -677,7 +702,16 @@ export function validateSession(value) {
 }
 
 export function validateAttempt(value) {
-  exactKeys(value, ['id', 'examKey', 'contentVersion', 'packIds', 'mode', 'questionIds', 'answers', 'flaggedIds', 'checkedIds', 'elapsedByQuestion', 'startedAt', 'submittedAt', 'totalElapsedMs', 'summary'], 'Attempt');
+  exactKeysOptional(value, ['id', 'examKey', 'contentVersion', 'packIds', 'mode', 'questionIds', 'answers', 'flaggedIds', 'checkedIds', 'elapsedByQuestion', 'startedAt', 'submittedAt', 'totalElapsedMs', 'summary'], ['integrity', 'username'], 'Attempt');
+  if (Object.prototype.hasOwnProperty.call(value, 'username')) {
+    if (typeof value.username !== 'string' || !USERNAME_RE.test(value.username)) fail('Attempt username invalid');
+  }
+  if (Object.prototype.hasOwnProperty.call(value, 'integrity')) {
+    exactKeys(value.integrity, ['violations', 'points', 'status'], 'Attempt integrity');
+    validateViolationList(value.integrity.violations, 'Attempt integrity violations');
+    if (!isInt(value.integrity.points)) fail('Attempt integrity points invalid');
+    if (!['clean', 'flagged', 'disqualified'].includes(value.integrity.status)) fail('Attempt integrity status invalid');
+  }
   str(value.id, 'Attempt id', { max: MAX_ID });
   if (!isNamespacedId(value.examKey) || value.examKey.split('/').length < 2) fail('Attempt examKey invalid');
   if (typeof value.contentVersion !== 'string' || !SEG_RE.test(value.contentVersion)) fail('Attempt contentVersion invalid');
@@ -724,7 +758,7 @@ export function validateAttempt(value) {
   return value;
 }
 
-const SETTINGS_KEYS = ['theme', 'textSize', 'listView', 'selectedExamKey'];
+const SETTINGS_KEYS = ['theme', 'textSize', 'listView', 'selectedExamKey', 'countryCode'];
 export function validateSettings(value, { partial = false } = {}) {
   if (!isPlainObject(value)) fail('Settings must be a plain object');
   assertSafeKeys(value, SETTINGS_KEYS);
@@ -732,6 +766,9 @@ export function validateSettings(value, { partial = false } = {}) {
   if ('theme' in value && !['system', 'light', 'dark'].includes(value.theme)) fail('Invalid theme');
   if ('textSize' in value && !['normal', 'large'].includes(value.textSize)) fail('Invalid textSize');
   if ('listView' in value && !['cards', 'list'].includes(value.listView)) fail('Invalid listView');
+  if ('countryCode' in value) {
+    if (typeof value.countryCode !== 'string' || (value.countryCode !== '' && !/^[a-z]{2}$/.test(value.countryCode))) fail('Invalid countryCode');
+  }
   if ('selectedExamKey' in value) {
     if (typeof value.selectedExamKey !== 'string' || !isNamespacedId(value.selectedExamKey) || value.selectedExamKey.split('/').length !== 2) fail('Invalid selectedExamKey');
   }

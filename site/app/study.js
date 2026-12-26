@@ -8,6 +8,7 @@ import { safeUrl, validateExternalUrl, TIMING_LABEL } from './validate.js';
 import { requestPrecache, checkPrecache } from './register-sw.js';
 import { createIcon, subtestChip, subtestMeta } from './ui.js';
 import { getLessonFigure } from './figures.js';
+import { detectLocation } from './geo.js';
 
 const DEFAULT_EXAM_KEY = 'id/utbk-snbt';
 const STORAGE_WARNING = 'Penyimpanan perangkat tidak tersedia. Progres hanya bertahan selama tab ini terbuka.';
@@ -254,6 +255,99 @@ function lessonTldrBlock(points) {
 // Dashboard
 // ---------------------------------------------------------------------------
 
+function flagEmoji(code) {
+  const cc = String(code || '').toUpperCase();
+  if (!/^[A-Z]{2}$/.test(cc)) return '🌐';
+  return String.fromCodePoint(...[...cc].map((ch) => 127397 + ch.charCodeAt(0)));
+}
+
+function countrySection(catalog, snapshot, ctx) {
+  const selectedExamKey = snapshot.settings.selectedExamKey || DEFAULT_EXAM_KEY;
+  const section = el('section', { className: 'country-panel card stack', attrs: { 'aria-label': 'Negara tujuan belajar' } });
+  const head = el('div', { className: 'country-head' });
+  const titleBox = el('div', { className: 'stack-sm' });
+  titleBox.append(
+    el('h2', { className: 'card-title', text: 'Negara tujuan belajar' }),
+    el('p', { className: 'supporting', text: 'Pilih negara yang ingin kamu siapkan. Materi dan tryout akan mengikuti ujian negara itu.' })
+  );
+  const detectIcon = el('span', { className: 'card-icon', attrs: { 'data-tone': 'sky' } });
+  detectIcon.append(createIcon('globe', 20));
+  head.append(titleBox, detectIcon);
+  section.append(head);
+
+  const detectChip = el('p', { className: 'detect-chip', attrs: { role: 'status', 'aria-live': 'polite' } });
+  detectChip.append(createIcon('compass', 16), el('span', { text: 'Mendeteksi lokasi dari IP…' }));
+  section.append(detectChip);
+
+  const grid = el('div', { className: 'country-grid' });
+  const cards = [];
+  for (const entry of catalog) {
+    const key = `${entry.countryCode}/${entry.examId}`;
+    const active = key === selectedExamKey;
+    const card = el('button', {
+      className: 'country-card',
+      attrs: { type: 'button', 'aria-pressed': active ? 'true' : 'false' }
+    });
+    const flag = el('span', { className: 'flag-badge', attrs: { 'aria-hidden': 'true' }, text: flagEmoji(entry.countryCode) });
+    const body = el('span', { className: 'country-card-body' });
+    body.append(
+      el('b', { text: entry.countryName }),
+      el('span', { className: 'muted supporting', text: `${entry.title} · ${entry.contentVersion}` })
+    );
+    const mark = el('span', { className: 'country-mark', attrs: { 'aria-hidden': 'true' }, text: active ? '✓' : '→' });
+    card.append(flag, body, mark);
+    card.addEventListener('click', async () => {
+      if (active) return;
+      card.disabled = true;
+      try {
+        await storage.saveSettings({ countryCode: entry.countryCode, selectedExamKey: key });
+        notify(ctx, `Negara dipilih: ${entry.countryName}`, 'success');
+        if (ctx && typeof ctx.requestRefresh === 'function') ctx.requestRefresh();
+      } catch (err) {
+        card.disabled = false;
+        notify(ctx, `Gagal menyimpan pilihan: ${err && err.message ? err.message : 'kesalahan'}`, 'error');
+      }
+    });
+    cards.push({ card, key, entry });
+    grid.append(card);
+  }
+  section.append(grid);
+
+  const rec = el('div', { className: 'detect-rec stack-sm', hidden: true });
+  section.append(rec);
+
+  detectLocation().then((loc) => {
+    if (!section.isConnected) return;
+    detectChip.replaceChildren();
+    if (!loc) {
+      detectChip.append(createIcon('compass', 16), el('span', { text: 'Lokasi IP tidak dapat dideteksi — pilih negara secara manual.' }));
+      return;
+    }
+    detectChip.append(
+      createIcon('compass', 16),
+      el('span', { text: `Terdeteksi dari IP: ${loc.countryName} (${loc.countryCode.toUpperCase()})` })
+    );
+    const match = cards.find((row) => row.entry.countryCode === loc.countryCode);
+    rec.hidden = false;
+    rec.replaceChildren();
+    if (match) {
+      rec.append(el('p', { className: 'supporting', text: `Rekomendasi untukmu: ${match.entry.countryName} — ${match.entry.title}.` }));
+      if (match.key === selectedExamKey) {
+        rec.append(el('p', { className: 'badge', text: '✓ Ujian terpilih sesuai lokasimu' }));
+      } else {
+        const pick = el('button', { className: 'btn btn-primary', attrs: { type: 'button' }, text: `Pilih ${match.entry.title} (${match.entry.countryName})` });
+        pick.addEventListener('click', () => match.card.click());
+        rec.append(pick);
+      }
+    } else {
+      const available = catalog.map((e) => `${e.countryName} — ${e.title}`).join(', ');
+      rec.append(el('p', { className: 'banner banner-warn', text: `Kamu terdeteksi di ${loc.countryName}, tetapi materi untuk negara itu belum tersedia. Pilihan tersedia: ${available}.` }));
+    }
+  });
+
+  return section;
+}
+
 function aggregateSubtests(snapshot) {
   const map = new Map();
   for (const attempt of snapshot.attempts || []) {
@@ -344,6 +438,7 @@ export async function renderDashboard(root, ctx) {
   );
   hero.append(heroStats);
   wrap.append(hero);
+  wrap.append(countrySection(catalog, snapshot, ctx));
   const warning = storageWarningNode();
   if (warning) wrap.append(warning);
 
@@ -620,7 +715,8 @@ function mockStartFlow(root, ctx, blueprint, mockPack, snapshot, onStarted, dial
       el('p', { text: `${blueprint.title} — ${mockPack.title}` }),
       el('p', { text: '160 soal, 195 menit, 9 bagian berurutan.' }),
       el('p', { className: 'supporting', text: TIMING_LABEL }),
-      el('p', { className: 'supporting', text: 'Aturan aplikasi: soal dibagi menjadi 9 bagian berurutan. Kamu dapat berpindah soal dan mengubah jawaban hanya di bagian yang sedang aktif; bagian sebelumnya dan berikutnya terkunci. Waktu setiap bagian berjalan terus dan tidak dapat dijeda.' })
+      el('p', { className: 'supporting', text: 'Aturan aplikasi: soal dibagi menjadi 9 bagian berurutan. Kamu dapat berpindah soal dan mengubah jawaban hanya di bagian yang sedang aktif; bagian sebelumnya dan berikutnya terkunci. Waktu setiap bagian berjalan terus dan tidak dapat dijeda.' }),
+      el('p', { className: 'banner banner-warn', text: 'Mode integritas aktif: keluar dari tab, keluar layar penuh, menyalin/menempel teks soal, menu klik kanan, dan pintasan inspeksi dicatat. Pelanggaran berpoin membuat hasil ditandai dan tidak masuk peringkat.' })
     );
     const errorBox = el('div', { className: 'banner banner-error', hidden: true });
     panel.append(errorBox);
@@ -740,7 +836,8 @@ export async function renderExam(root, ctx, examKey) {
   // Mock packs
   const mockSection = el('section', { className: 'section stack' }, [
     el('h2', { text: 'Tryout' }),
-    el('p', { className: 'supporting', text: 'Dua paket tryout lengkap yang berbeda. Soal dan nasibmu bukan ujian resmi; kunci jawaban tersedia setelah selesai.' })
+    el('p', { className: 'supporting', text: 'Dua paket tryout lengkap yang berbeda. Soal dan nasibmu bukan ujian resmi; kunci jawaban tersedia setelah selesai.' }),
+    el('p', { className: 'banner banner-warn', text: 'Mode integritas tryout: keluar tab, keluar layar penuh, menyalin atau menempel teks, menu klik kanan, dan pintasan inspeksi dicatat. Hasil dengan pelanggaran ditandai dan dikeluarkan dari peringkat lokal.' })
   ]);
   const mockGrid = el('div', { className: 'bento' });
   for (const pack of blueprint.packs.filter((p) => p.kind === 'mock')) {
@@ -835,6 +932,48 @@ export async function renderExam(root, ctx, examKey) {
   const lessonSection = el('section', { className: 'section stack' });
   lessonSection.append(el('h2', { text: 'Materi' }));
   const completedIds = new Set((snapshot.lessons || []).map((row) => row.id));
+  const progressWrap = el('div', { className: 'card lesson-progress-card stack-sm' });
+  const progressHead = el('div', { className: 'card-head' });
+  const progressTitle = el('h3', { className: 'card-title', text: 'Progres materi' });
+  const checkAllBtn = el('button', { className: 'btn btn-secondary btn-sm', attrs: { type: 'button' } });
+  progressHead.append(progressTitle, checkAllBtn);
+  progressWrap.append(progressHead);
+  const progressText = el('p', { className: 'supporting' });
+  const progressBar = el('progress', { className: 'progress lesson-progress-bar', attrs: { 'aria-label': 'Progres materi selesai', 'aria-valuemin': '0', 'aria-valuemax': String(blueprint.lessons.length) } });
+  progressWrap.append(progressBar, progressText);
+  lessonSection.append(progressWrap);
+  function updateLessonProgress() {
+    const done = blueprint.lessons.filter((l) => completedIds.has(`${blueprint.examKey}/${blueprint.contentVersion}/${l.id}`)).length;
+    const total = blueprint.lessons.length;
+    const left = total - done;
+    progressBar.value = done;
+    progressBar.max = total;
+    progressBar.setAttribute('aria-valuenow', String(done));
+    progressText.textContent = `${done} dari ${total} materi selesai (${Math.round((done / total) * 100)}%)${left ? ` · ${left} tersisa` : ' · semua materi selesai!'}`;
+    checkAllBtn.textContent = left === 0 ? 'Batalkan semua centang' : 'Centang semua tersisa';
+    checkAllBtn.disabled = total === 0;
+  }
+  checkAllBtn.addEventListener('click', async () => {
+    const allDone = blueprint.lessons.every((l) => completedIds.has(`${blueprint.examKey}/${blueprint.contentVersion}/${l.id}`));
+    const targets = blueprint.lessons.filter((l) => (allDone ? completedIds.has(`${blueprint.examKey}/${blueprint.contentVersion}/${l.id}`) : !completedIds.has(`${blueprint.examKey}/${blueprint.contentVersion}/${l.id}`)));
+    if (targets.length === 0) return;
+    checkAllBtn.disabled = true;
+    checkAllBtn.textContent = 'Menyimpan…';
+    try {
+      for (const lesson of targets) {
+        const fullId = `${blueprint.examKey}/${blueprint.contentVersion}/${lesson.id}`;
+        await storage.setLessonComplete(fullId, !allDone);
+        if (allDone) completedIds.delete(fullId);
+        else completedIds.add(fullId);
+      }
+      notify(ctx, allDone ? 'Semua centang materi dibatalkan.' : 'Semua materi ditandai selesai.', 'success');
+      drawLessons();
+      updateLessonProgress();
+    } catch (err) {
+      notify(ctx, `Gagal menyimpan: ${err && err.message ? err.message : 'kesalahan'}`, 'error');
+      updateLessonProgress();
+    }
+  });
   const viewMode = snapshot.settings && snapshot.settings.listView === 'list' ? 'list' : 'cards';
   const filterRow = el('div', { className: 'filters' });
   const searchField = el('div', { className: 'field' });
@@ -914,6 +1053,7 @@ export async function renderExam(root, ctx, examKey) {
       });
       empty.append(reset);
       lessonHost.append(empty);
+      updateLessonProgress();
       return;
     }
     const host = el('div', { className: currentView === 'list' ? 'lesson-rows' : 'bento' });
@@ -928,17 +1068,42 @@ export async function renderExam(root, ctx, examKey) {
       top.append(subChip, statusPill);
       const body = el('div', { className: 'card-body' });
       body.append(el('h3', { className: 'card-title', text: lesson.title }));
+      const bar = el('progress', { className: 'progress lesson-card-bar', attrs: { value: lesson.complete ? '1' : '0', max: '1', 'aria-label': `Progres materi ${lesson.title}` } });
+      body.append(bar);
       card.append(top, body);
-      const actions = el('div', { className: 'row' });
+      const actions = el('div', { className: 'row lesson-card-actions' });
       const openBtn = el('a', { className: 'btn btn-primary', attrs: { href: `#/study/${blueprint.examKey}/${lesson.localId}` } });
       openBtn.append(createIcon('book', 17), el('span', { text: lesson.complete ? 'Buka lagi' : 'Buka materi' }));
+      const checkBtn = el('button', { className: 'btn btn-secondary', attrs: { type: 'button', 'aria-pressed': lesson.complete ? 'true' : 'false' } });
+      checkBtn.append(createIcon('check', 17), el('span', { text: lesson.complete ? 'Batalkan centang' : 'Tandai selesai' }));
+      checkBtn.addEventListener('click', async () => {
+        checkBtn.disabled = true;
+        try {
+          await storage.setLessonComplete(lesson.fullId, !lesson.complete);
+          lesson.complete = !lesson.complete;
+          if (lesson.complete) completedIds.add(lesson.fullId);
+          else completedIds.delete(lesson.fullId);
+          // Re-render card class + progress bar in place.
+          card.classList.toggle('is-completed', lesson.complete);
+          statusPill.replaceChildren(createIcon(lesson.complete ? 'check' : 'book', 13), el('span', { text: lesson.complete ? 'Selesai' : 'Belum selesai' }));
+          checkBtn.replaceChildren(createIcon('check', 17), el('span', { text: lesson.complete ? 'Batalkan centang' : 'Tandai selesai' }));
+          checkBtn.setAttribute('aria-pressed', lesson.complete ? 'true' : 'false');
+          bar.value = lesson.complete ? 1 : 0;
+          checkBtn.disabled = false;
+          updateLessonProgress();
+        } catch (err) {
+          checkBtn.disabled = false;
+          notify(ctx, `Gagal menyimpan: ${err && err.message ? err.message : 'kesalahan'}`, 'error');
+        }
+      });
       const practiceBtn = el('a', { className: 'btn btn-secondary', attrs: { href: `#/practice/${blueprint.examKey}?lesson=${lesson.localId}&chapter=1` } });
       practiceBtn.append(createIcon('play', 17), el('span', { text: 'Latihan bab ini' }));
-      actions.append(openBtn, practiceBtn);
+      actions.append(openBtn, checkBtn, practiceBtn);
       card.append(actions);
       host.append(card);
     }
     lessonHost.append(host);
+    updateLessonProgress();
   }
   searchInput.addEventListener('input', drawLessons);
   subtestSelect.addEventListener('change', drawLessons);
@@ -990,6 +1155,20 @@ export async function renderLesson(root, ctx, examKey, lessonLocalId) {
   const completionBadge = el('span', { className: 'badge', text: '' });
   stateRow.append(completionBadge);
   header.append(stateRow);
+  const lessonIndex = blueprint.lessons.findIndex((l) => l.id === lessonLocalId);
+  const lessonTotal = blueprint.lessons.length;
+  const pageProgressWrap = el('div', { className: 'stack-sm lesson-page-progress' });
+  const pageProgressText = el('p', { className: 'muted supporting' });
+  const pageProgress = el('progress', { className: 'progress lesson-progress-bar', attrs: { 'aria-label': 'Materi selesai', 'aria-valuemin': '0', 'aria-valuemax': String(lessonTotal) } });
+  pageProgressWrap.append(pageProgressText, pageProgress);
+  header.append(pageProgressWrap);
+  function paintPageProgress(lessonsDone) {
+    pageProgress.value = lessonsDone;
+    pageProgress.max = lessonTotal;
+    pageProgress.setAttribute('aria-valuenow', String(lessonsDone));
+    pageProgressText.textContent = `Materi ${lessonIndex >= 0 ? lessonIndex + 1 : '?'} dari ${lessonTotal} · ${lessonsDone} materi sudah selesai (${Math.round((lessonsDone / lessonTotal) * 100)}%)`;
+  }
+  paintPageProgress((snapshot.lessons || []).filter((row) => row.examKey === blueprint.examKey && row.contentVersion === blueprint.contentVersion).length);
   wrap.append(header);
 
   const figure = getLessonFigure(lessonLocalId);
@@ -1090,6 +1269,8 @@ export async function renderLesson(root, ctx, examKey, lessonLocalId) {
       await storage.setLessonComplete(fullId, next);
       isComplete = next;
       completeBtn.disabled = false;
+      const updated = await storage.readProgressSnapshot().catch(() => null);
+      if (updated) paintPageProgress((updated.lessons || []).filter((row) => row.examKey === blueprint.examKey && row.contentVersion === blueprint.contentVersion).length);
       paintState();
       paintButtons();
       message.textContent = next ? 'Materi ditandai selesai.' : 'Tanda selesai dibatalkan.';

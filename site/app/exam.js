@@ -2,6 +2,7 @@
 // No DOM, no storage, no clock: every function takes `now` explicitly and
 // returns a new session (never mutates its argument).
 import { normalizeNumeric, validateResponse, ValidationError } from './validate.js';
+import { evaluateIntegrity, appendViolation, hasTooFastAnswers, isIntegrityType } from './integrity.js';
 
 export class ExamValidationError extends Error {
   constructor(message) {
@@ -119,12 +120,27 @@ export function createSession({ blueprint, packIds, questionIds, mode, now, id, 
   };
 
   if (mode === 'mock') {
-    if (!blueprint.blocks[0] || typeof blueprint.blocks[0].durationSeconds !== 'number') fail('blueprint block timing missing');
+    if (!blueprint.blocks[0] || typeof blueprint.blocks[0].durationSeconds !== 'number') fail('Blueprint block timing missing');
     base.blockDeadlineAt = now + blueprint.blocks[0].durationSeconds * 1000;
+    base.integrity = { violations: [] };
     sessionBlocks(base);
     if (sessionBlocks(base).length !== blueprint.blocks.length) fail('Mock question ids do not cover the blueprint blocks');
   }
   return base;
+}
+
+export function recordViolation(session, type, now) {
+  if (!isObj(session)) fail('session is required');
+  validateDate(now);
+  if (session.status !== 'active') fail('Session is not active');
+  if (session.mode !== 'mock') fail('Integrity rules apply to tryout sessions only');
+  if (!isIntegrityType(type)) fail('Unknown integrity violation type');
+  const integrity = appendViolation(session.integrity, type, now);
+  return cloneSession(session, {
+    integrity,
+    lastSeenAt: now,
+    revision: session.revision + 1
+  });
 }
 
 export function applyAnswer(session, questionId, response, now) {
@@ -382,7 +398,7 @@ export function summarizeAttempt(session, questions, now) {
 
   const total = session.questionIds.length;
   const accuracy = total > 0 ? (correct / total) * 100 : 0;
-  return {
+  const result = {
     id: session.id,
     examKey: session.examKey,
     contentVersion: session.contentVersion,
@@ -405,4 +421,12 @@ export function summarizeAttempt(session, questions, now) {
       bySubtest: subtestOrder.map((id) => bySubtest.get(id))
     }
   };
+  if (Object.prototype.hasOwnProperty.call(session, 'integrity')) {
+    let integrity = session.integrity;
+    if (session.mode === 'mock' && hasTooFastAnswers(elapsedByQuestion, answers, session.questionIds)) {
+      integrity = appendViolation(integrity, 'too-fast', now);
+    }
+    result.integrity = evaluateIntegrity(integrity);
+  }
+  return result;
 }

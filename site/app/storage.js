@@ -30,7 +30,8 @@ const DEFAULT_SETTINGS = {
   theme: 'light',
   textSize: 'normal',
   listView: 'cards',
-  selectedExamKey: 'id/utbk-snbt'
+  selectedExamKey: 'id/utbk-snbt',
+  countryCode: ''
 };
 
 // ---------------------------------------------------------------------------

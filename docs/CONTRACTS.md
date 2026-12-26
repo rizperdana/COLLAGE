@@ -249,13 +249,13 @@ IndexedDB database `collage-progress`, version 1. Object stores (keyPath):
 | `session` | `slot` | none, at most `{slot:"active", value:Session}` |
 
 Committed records:
-- `meta`: `{id:"profile", username}`; `{id:"settings", theme, textSize, listView, selectedExamKey}`; `{id:"revision", value:<integer>}`.
+- `meta`: `{id:"profile", username}`; `{id:"settings", theme, textSize, listView, selectedExamKey, countryCode}`; `{id:"revision", value:<integer>}`.
 - `lessons`: `{id, examKey, contentVersion, completedAt:<epoch ms>}`; remove record when marked incomplete.
 - `bookmarks`: `{id, kind:"lesson"|"question", examKey, contentVersion, createdAt:<epoch ms>}`.
 - `attempts`: `{id, examKey, contentVersion, packIds:string[], mode:"practice"|"mock", questionIds:string[], answers, flaggedIds:string[], checkedIds:string[], elapsedByQuestion, startedAt, submittedAt, totalElapsedMs, summary:{correct,wrong,unanswered,total,accuracy,bySubtest:[{subtestId,correct,wrong,unanswered,total,elapsedMs}]}}`.
 - `session`: singleton `{slot:"active", value:Session}` or absent.
 
-Defaults: profile `{username:"pelajar"}`; settings `{theme:"light", textSize:"normal", listView:"cards", selectedExamKey:"id/utbk-snbt"}`. Username regex `^[a-z0-9_]{3,24}$`; local label only.
+Defaults: profile `{username:"pelajar"}`; settings `{theme:"light", textSize:"normal", listView:"cards", selectedExamKey:"id/utbk-snbt", countryCode:""}`. Username regex `^[a-z0-9_]{3,24}$`; local label only.
 - Epoch/date integers 0 through 8640000000000000 (`createdAt` in snapshots is epoch ms).
 - IDs/exam keys/content versions ≤ 200 chars; numeric input ≤ 64 chars; other progress strings ≤ 256 chars.
 - At most 100,000 lessons, 100,000 bookmarks, 20,000 attempts, 2,000 questions/answers/timings per attempt, 100 packIds/blocks/subtests per attempt; finite nonnegative integers; nesting depth ≤ 12; whole snapshot ≤ 16 MiB.
@@ -385,7 +385,7 @@ As §5 plus:
 
 ## 8. UI, theme, and accessibility contract
 
-- Editorial Bento: warm paper/ink light, deep forest/ink dark; exact paired CSS custom properties in `site/styles.css` from plan. No inline hex outside `styles.css` and `site/icon.svg`. No gradients, glass blur, decorative charts, animation loops, external images/fonts.
+- Editorial Bento (v5 blue focus): cool paper/ink light `#F2F5FB` bg / deep navy dark `#0B1322`, blue `--primary #1D57B0/#7CB4FF` (focus, trust, calm), warm gold `--lime #FBE6B0/#3A2E16` accent for encouragement; exact paired CSS custom properties in `site/styles.css`. No inline hex outside `styles.css` and `site/icon.svg`. Gradients/soft depth allowed as built in v3–v5; no glass blur, decorative charts outside authored figures, external images/fonts.
 - Typography stack: `ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`; reading 16px/1.6, max 68ch; headers 28/36 responsive; lesson h2 22/28; card title 18/24; supporting 14/20; tabular numerals for score/timer. Spacing 4/8/12/16/24/32/48; radii 12 content, 18 card, 999 pill; 1px border; subtle two-layer shadow only raised surfaces. No `transition: all`.
 - Layout: >=960px 224px sidebar + centered max 1200px main (dashboard 12-col, 24px gap, 2–3 items/row); <960px top bar + fixed four-item bottom nav (Beranda, Belajar, Tryout, Progres), safe-area inset, 52px tab controls; <480px single column, 16px page padding, stacked filters. All pointer targets >=44px; no horizontal overflow at 360px; labelled data tables/question maps may scroll within region; sticky nav below content and never occlude focus.
 - Theme: default `light` (html[data-theme="light"] in index.html, storage default). Explicit `light`/`dark`/`system` override via `html[data-theme]` set synchronously in `main.js` before rendering UI; `system` follows CSS `prefers-color-scheme` through `:root[data-theme="system"]`. Nonce-free external prepaint stylesheet with static roles + blocking local module bootstrap permitted by `script-src 'self'`. Brief OS-matched shell accepted while IndexedDB bootstraps; never store preference in localStorage/cookie. Failed/blocked IndexedDB stays system + storage warning. `main.js` creates/updates `meta[name=theme-color]` from the computed resolved `--bg` value; no inline hex in HTML; changes apply immediately in UI and persist async to IndexedDB.
@@ -398,7 +398,7 @@ As §5 plus:
 
 ## 9. Offline, security, and performance contract
 
-- CSP meta: `default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'`; `referrer` no-referrer. No inline handlers/styles/eval. Do not claim HTTP-only headers (frame-ancestors/HSTS) on Pages.
+- CSP meta: `default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' https://get.geojs.io; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'`; geo lookup is optional, one GET on landing only, cached in memory, no cookies/localStorage, fails closed to manual picker; `referrer` no-referrer. No inline handlers/styles/eval. Do not claim HTTP-only headers (frame-ancestors/HSTS) on Pages.
 - Service worker register `./sw.js` scoped to `/COLLAGE/` only. Manifest `id`, `start_url`, `scope` use `./`, `display:"standalone"`, local `icon.svg`. Never register at `/`, unregister unrelated workers, clear origin-wide storage, or delete other caches.
 - Shell cache `collage-shell-<release>`; content cache `collage-content-<contentVersion>`. Precache shell/modules/catalog/blueprint/icon only, not all banks. `Simpan offline` on exam page downloads every manifest-listed lesson/drill/mock for that exam version with progress/size and ready only when all validate/cache. Visited content cached; untouched uncached honest offline state. Cache only successful same-origin GETs in app path; missing JSON/JS never receive index.html fallback.
 - Update cohort: new SW installs full shell cache and waits; show `Pembaruan tersedia` outside active sessions; activation/reload user initiated and disabled during active runner. Never unconditional skipWaiting/clients.claim. Read shell assets from active release cache; retain immutable content revisions used by history; delete only old `collage-shell-*` caches during safe activation. Settings cache clearing affects only COLLAGE content caches, not progress.
@@ -411,4 +411,4 @@ As §5 plus:
 - Results label: `Hasil latihan — bukan skor resmi UTBK`
 - Empty history: `Belum ada riwayat`; unattempted topic: `Belum dilatih`; offline missing: `Materi belum tersedia offline`.
 - Imported unavailable content session: `Konten versi ini belum tersedia — progres tersimpan, hasil belum dinilai`.
-- Never claim official SNPMB, admission probability, fake 0–1000 score, leaderboard, or calibrated IRT. Do not promise cryptographic secrecy of the bundled public answer keys; the app is self-study.
+- Never claim official SNPMB, admission probability, fake 0–1000 score, national leaderboard, or calibrated IRT. Local device-only tryout ranking is allowed only as `Peringkat tryout (lokal)` over clean-integrity mock attempts on this device, and results with integrity points are excluded. Anti-cheat checks are client-side deterrents with public rules, not tamper-proof proctoring. Do not promise cryptographic secrecy of the bundled public answer keys; the app is self-study.

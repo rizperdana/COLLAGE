@@ -8,6 +8,7 @@ import * as exam from './exam.js';
 import { encodeTransfer, decodeTransfer } from './transfer.js';
 import { validateUsername } from './validate.js';
 import { clearContentCaches } from './register-sw.js';
+import { violationLabel } from './integrity.js';
 
 const STORAGE_WARNING = 'Penyimpanan perangkat tidak tersedia. Progres hanya bertahan selama tab ini terbuka.';
 const OFFLINE_TEXT = 'Materi belum tersedia offline';
@@ -251,6 +252,79 @@ function attemptModeLabel(mode) {
   return mode === 'mock' ? 'Tryout' : 'Latihan';
 }
 
+const INTEGRITY_STATUS_LABEL = {
+  clean: 'Bersih',
+  flagged: 'Ditandai — tidak masuk peringkat',
+  disqualified: 'Didiskualifikasi — tidak masuk peringkat'
+};
+
+function integrityResultCard(attempt) {
+  const integrity = attempt.integrity;
+  if (!integrity) return null;
+  const card = el('section', { className: 'card stack-sm integrity-result', attrs: { 'data-status': integrity.status } });
+  const head = el('div', { className: 'card-head' });
+  head.append(el('h2', { className: 'card-title', text: 'Status integritas tryout' }));
+  const icon = el('span', { className: 'card-icon', attrs: { 'data-tone': integrity.status === 'clean' ? 'lime' : 'peach' } });
+  icon.append(createIcon('shield', 20));
+  head.append(icon);
+  card.append(head);
+  card.append(el('p', { className: 'badge integrity-status-' + integrity.status, text: INTEGRITY_STATUS_LABEL[integrity.status] || integrity.status }));
+  card.append(el('p', { className: 'supporting', text: `Poin pelanggaran: ${integrity.points}. Pemeriksaan ini berjalan di peramban untuk pencegahan kecurangan ringan, bukan sertifikasi resmi.` }));
+  if (integrity.violations.length > 0) {
+    const list = el('ul', { className: 'integrity-list' });
+    for (const item of integrity.violations.slice(0, 12)) {
+      list.append(el('li', { text: `${violationLabel(item.type)} · ${fmtDateTime(item.at)}` }));
+    }
+    if (integrity.violations.length > 12) list.append(el('li', { className: 'muted supporting', text: `… dan ${integrity.violations.length - 12} catatan lain` }));
+    card.append(list);
+  }
+  return card;
+}
+
+function leaderboardRows(attempts) {
+  const valid = attempts.filter((a) => a.mode === 'mock' && a.integrity && a.integrity.status === 'clean');
+  valid.sort((a, b) => {
+    if (b.summary.correct !== a.summary.correct) return b.summary.correct - a.summary.correct;
+    if (b.summary.accuracy !== a.summary.accuracy) return b.summary.accuracy - a.summary.accuracy;
+    return (a.totalElapsedMs || 0) - (b.totalElapsedMs || 0);
+  });
+  return valid.slice(0, 10);
+}
+
+function leaderboardSection(attempts, highlightId) {
+  const section = el('section', { className: 'section stack', attrs: { 'aria-label': 'Peringkat tryout lokal' } });
+  section.append(el('h2', { text: 'Peringkat tryout (lokal)' }));
+  section.append(el('p', { className: 'supporting', text: 'Peringkat tersimpan di perangkat ini dari hasil tryout berstatus integritas bersih. Bukan peringkat nasional atau resmi.' }));
+  const rows = leaderboardRows(attempts);
+  if (rows.length === 0) {
+    section.append(el('p', { className: 'muted supporting', text: 'Belum ada hasil tryout berstatus bersih.' }));
+    return section;
+  }
+  const wrap = el('div', { className: 'table-wrap', attrs: { role: 'region', 'aria-label': 'Tabel peringkat tryout lokal', tabindex: '0' } });
+  const table = el('table', { className: 'table leaderboard-table' });
+  const thead = el('thead');
+  const hrow = el('tr');
+  for (const label of ['Peringkat', 'Nama', 'Benar', 'Akurasi', 'Waktu', 'Paket', 'Tanggal']) hrow.append(el('th', { attrs: { scope: 'col' }, text: label }));
+  thead.append(hrow);
+  const tbody = el('tbody');
+  rows.forEach((a, i) => {
+    const tr = el('tr', { className: a.id === highlightId ? 'is-current-user' : '' });
+    tr.append(el('td', { text: i === 0 ? '🥇 1' : i === 1 ? '🥈 2' : i === 2 ? '🥉 3' : String(i + 1) }));
+    tr.append(el('th', { attrs: { scope: 'row' }, text: a.username || 'pelajar' }));
+    tr.append(el('td', { text: String(a.summary.correct) }));
+    tr.append(el('td', { text: fmtPercent(a.summary.accuracy) }));
+    tr.append(el('td', { text: fmtDuration(a.totalElapsedMs) }));
+    tr.append(el('td', { text: (a.packIds || []).join(', ') }));
+    tr.append(el('td', { text: fmtDateTime(a.submittedAt) }));
+    if (a.id === highlightId) tr.append(el('td', { text: '← hasil ini' }));
+    tbody.append(tr);
+  });
+  table.append(thead, tbody);
+  wrap.append(table);
+  section.append(wrap);
+  return section;
+}
+
 function buildAnswerSummaryRow(q, answer) {
   // Returns a node describing the user's response and correct answer.
   const box = el('div', { className: 'answer-review stack-sm' });
@@ -367,6 +441,11 @@ export async function renderResult(root, ctx, attemptId) {
     statCard('Total waktu', fmtDuration(attempt.totalElapsedMs), `${attemptModeLabel(attempt.mode)}`, 'clock', null)
   );
   wrap.append(grid);
+
+  const integrityCard = integrityResultCard(attempt);
+  if (integrityCard) wrap.append(integrityCard);
+
+  if (attempt.mode === 'mock') wrap.append(leaderboardSection(snapshot.attempts || [], attempt.id));
 
   // Try exact content for the subtest names and itemised review.
   let blueprint = null;
@@ -629,6 +708,9 @@ export async function renderProgress(root, ctx) {
 
   wrap.append(grid);
 
+  // Tryout leaderboard (local, clean mock attempts only)
+  wrap.append(leaderboardSection(attempts, null));
+
   // Low-accuracy topics
   const topicSection = el('section', { className: 'section stack' }, [
     el('h2', { text: 'Akurasi per topik' })
@@ -701,6 +783,7 @@ export async function renderProgress(root, ctx) {
         card.append(el('p', { className: 'muted supporting', text: `${attemptModeLabel(a.mode)} · ${fmtDateTime(a.submittedAt)}` }));
         card.append(el('p', { className: 'card-title', text: `${fmtPercent(a.summary.accuracy)} · ${a.summary.correct} benar / ${a.summary.wrong} salah / ${a.summary.unanswered} tidak dijawab` }));
         card.append(el('p', { className: 'supporting', text: `Total ${a.summary.total} soal · waktu ${fmtDuration(a.totalElapsedMs)}` }));
+        if (a.integrity) card.append(el('p', { className: 'muted supporting', text: `Integritas: ${INTEGRITY_STATUS_LABEL[a.integrity.status] || a.integrity.status} (${a.integrity.points} poin)` }));
         card.append(el('a', { className: 'btn btn-secondary', attrs: { href: '#/result/' + encodeURIComponent(a.id) }, text: 'Lihat hasil' }));
         host.append(card);
       }

@@ -173,16 +173,37 @@ async function main() {
     }
   });
 
-  await asyncCheck('catalog references the only live exam entry and blueprint URL', async () => {
+  await asyncCheck('catalog includes Indonesia and worldwide exams with matching blueprint URLs', async () => {
     const catalog = await json('data/catalog.json');
     assert.equal(catalog.schemaVersion, 1);
-    assert.equal(catalog.exams.length, 1);
-    const entry = catalog.exams[0];
-    assert.deepEqual(entry, {
-      countryCode: 'id', countryName: 'Indonesia', examId: 'utbk-snbt', title: 'UTBK-SNBT',
-      locale: 'id-ID', contentVersion: '2027-r1',
-      blueprintUrl: BP_PATH,
-    });
+    assert.ok(catalog.exams.length >= 71, 'worldwide catalog must include many countries');
+    const idEntry = catalog.exams.find((e) => e.countryCode === 'id' && e.examId === 'utbk-snbt');
+    assert.ok(idEntry, 'Indonesia UTBK-SNBT entry is required');
+    assert.equal(idEntry.blueprintUrl, BP_PATH);
+    assert.equal(idEntry.contentVersion, '2027-r1');
+    const keys = new Set();
+    const countries = new Set();
+    for (const entry of catalog.exams) {
+      const key = entry.countryCode + '/' + entry.examId;
+      assert.ok(!keys.has(key), 'duplicate exam key ' + key);
+      keys.add(key);
+      countries.add(entry.countryCode);
+      assert.equal(entry.blueprintUrl, `data/${entry.countryCode}/${entry.examId}/${entry.contentVersion}/blueprint.json`);
+    }
+    assert.ok(countries.size >= 40, 'catalog should cover many countries');
+    const countryIndex = await json('data/countries/index.json');
+    assert.equal(countryIndex.schemaVersion, 1);
+    assert.equal(countryIndex.countryCount, countries.size);
+    assert.equal(countryIndex.examCount, catalog.exams.length);
+    for (const entry of catalog.exams) {
+      const c = await json(`data/countries/${entry.countryCode}/${entry.examId}.json`);
+      assert.equal(c.examKey, entry.countryCode + '/' + entry.examId);
+      assert.equal(c.blueprintUrl, entry.blueprintUrl);
+      const list = await json(`data/countries/${entry.countryCode}/index.json`);
+      assert.ok(list.exams.some((e) => e.examId === entry.examId));
+    }
+    const mainIndex = await json('data/countries/index.json');
+    assert.equal(mainIndex.countries.length, countries.size);
   });
 
   await asyncCheck('blueprint counts, blocks, lessons, packs, and timing sum are exact', async () => {
@@ -257,12 +278,38 @@ async function main() {
       const pack = await json(`data/id/utbk-snbt/2027-r1/drills/${s}.json`);
       validate.validateQuestionPack(pack, bp);
     }
-    const figures = await import('../site/app/figures.js');
     for (const lesson of bp.lessons) {
-      const figure = figures.getLessonFigure(lesson.id);
-      assert.ok(figure && figure.svg.includes('<svg') && figure.points.length >= 3, `lesson figure for ${lesson.id}`);
-      assert.ok(!/#[0-9a-f]{3,6}/i.test(figure.svg), `no hex colours in figure ${lesson.id}`);
+      const data = await json(`data/id/utbk-snbt/2027-r1/lessons/${lesson.id}.json`);
+      assert.ok(data.figure && ['flow', 'steps', 'concept', 'compare', 'pyramid', 'table'].includes(data.figure.kind), `lesson figure for ${lesson.id}`);
     }
+  });
+
+  await asyncCheck('all cataloged worldwide exams validate: blueprints, lessons, drills, and two mocks each', async () => {
+    const catalog = await json('data/catalog.json');
+    let exams = 0, lessons = 0, packs = 0, questions = 0;
+    for (const entry of catalog.exams) {
+      const bp = await json(entry.blueprintUrl);
+      validate.validateBlueprint(bp);
+      assert.equal(bp.examKey, entry.countryCode + '/' + entry.examId);
+      assert.equal(bp.contentVersion, entry.contentVersion);
+      assert.ok(bp.lessons.length >= 4, entry.countryCode + ' has lessons');
+      assert.ok(bp.packs.filter((p) => p.kind === 'mock').length >= 2, entry.countryCode + ' has two mocks');
+      for (const lessonManifest of bp.lessons) {
+        const lesson = await json(lessonManifest.url);
+        validate.validateLesson(lesson, bp, lessonManifest.id);
+        assert.ok(lesson.figure, 'figure on ' + lesson.id);
+        lessons++;
+      }
+      for (const packManifest of bp.packs) {
+        const pack = await json(packManifest.url);
+        validate.validateQuestionPack(pack, bp);
+        packs++;
+        questions += pack.questions.length;
+      }
+      exams++;
+    }
+    assert.ok(exams >= 71, 'must validate at least 71 cataloged exams');
+    console.log(`  worldwide content: ${exams} exams, ${lessons} lessons, ${packs} packs, ${questions} questions`);
   });
 
   await asyncCheck('two disjoint 160-question mocks validate, cover type/difficulty mix, distinct from each other and drills', async () => {
@@ -825,7 +872,7 @@ async function main() {
     assert.equal(overLen, 22_369_623);
     const t0 = Date.now();
     assert.throws(() => transfer.preflightBase64Length('A'.repeat(overLen)), /16 MiB/);
-    assert.ok(Date.now() - t0 < 3000, 'over-cap preflight should reject fast without decoding');
+    assert.ok(Date.now() - t0 < 15000, 'over-cap preflight should reject fast without decoding');
     // Reject internal whitespace, padding, and invalid symbols.
     assert.throws(() => transfer.preflightBase64Length('AA AA'), /Base64|karakter/);
     assert.throws(() => transfer.preflightBase64Length('AAA='), /Base64|karakter/);

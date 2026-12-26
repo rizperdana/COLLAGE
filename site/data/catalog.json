@@ -9,6 +9,1130 @@
       "locale": "id-ID",
       "contentVersion": "2027-r1",
       "blueprintUrl": "data/id/utbk-snbt/2027-r1/blueprint.json"
+    },
+    {
+      "countryCode": "sg",
+      "countryName": "Singapore",
+      "examId": "gce-a",
+      "title": "Singapore-Cambridge GCE A-Level",
+      "locale": "en-SG",
+      "contentVersion": "2027-r1",
+      "blueprintUrl": "data/sg/gce-a/2027-r1/blueprint.json",
+      "year": 2027,
+      "category": "University entrance",
+      "languages": [
+        "en"
+      ],
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "countryCode": "my",
+      "countryName": "Malaysia",
+      "examId": "stpm",
+      "title": "STPM",
+      "locale": "ms-MY",
+      "contentVersion": "2027-r1",
+      "blueprintUrl": "data/my/stpm/2027-r1/blueprint.json",
+      "year": 2027,
+      "category": "University entrance",
+      "languages": [
+        "ms",
+        "en"
+      ],
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "countryCode": "th",
+      "countryName": "Thailand",
+      "examId": "tcas",
+      "title": "TCAS University Admission",
+      "locale": "th-TH",
+      "contentVersion": "2027-r1",
+      "blueprintUrl": "data/th/tcas/2027-r1/blueprint.json",
+      "year": 2027,
+      "category": "University entrance",
+      "languages": [
+        "th",
+        "en"
+      ],
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "countryCode": "vn",
+      "countryName": "Vietnam",
+      "examId": "thpt",
+      "title": "Kỳ thi tốt nghiệp THPT",
+      "locale": "vi-VN",
+      "contentVersion": "2027-r1",
+      "blueprintUrl": "data/vn/thpt/2027-r1/blueprint.json",
+      "year": 2027,
+      "category": "National graduation",
+      "languages": [
+        "vi",
+        "en"
+      ],
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "countryCode": "ph",
+      "countryName": "Philippines",
+      "examId": "upcat",
+      "title": "UPCAT",
+      "locale": "en-PH",
+      "contentVersion": "2027-r1",
+      "blueprintUrl": "data/ph/upcat/2027-r1/blueprint.json",
+      "year": 2027,
+      "category": "University entrance",
+      "languages": [
+        "en",
+        "fil"
+      ],
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "countryCode": "jp",
+      "countryName": "Japan",
+      "examId": "eju",
+      "title": "EJU — Examination for Japanese University Admission",
+      "locale": "ja-JP",
+      "contentVersion": "2027-r1",
+      "blueprintUrl": "data/jp/eju/2027-r1/blueprint.json",
+      "year": 2027,
+      "category": "International admission",
+      "languages": [
+        "ja",
+        "en"
+      ],
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "countryCode": "kr",
+      "countryName": "South Korea",
+      "examId": "suneung",
+      "title": "Suneung (CSAT)",
+      "locale": "ko-KR",
+      "contentVersion": "2027-r1",
+      "blueprintUrl": "data/kr/suneung/2027-r1/blueprint.json",
+      "year": 2027,
+      "category": "University entrance",
+      "languages": [
+        "ko",
+        "en"
+      ],
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "countryCode": "cn",
+      "countryName": "China",
+      "examId": "gaokao",
+      "title": "Gaokao",
+      "locale": "zh-CN",
+      "contentVersion": "2027-r1",
+      "blueprintUrl": "data/cn/gaokao/2027-r1/blueprint.json",
+      "year": 2027,
+      "category": "National college entrance",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "countryCode": "hk",
+      "countryName": "Hong Kong",
+      "examId": "hkdse",
+      "title": "HKDSE",
+      "locale": "zh-HK",
+      "contentVersion": "2027-r1",
+      "blueprintUrl": "data/hk/hkdse/2027-r1/blueprint.json",
+      "year": 2027,
+      "category": "Secondary diploma",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "countryCode": "tw",
+      "countryName": "Taiwan",
+      "examId": "gsat",
+      "title": "GSAT (學科能力測驗)",
+      "locale": "zh-TW",
+      "contentVersion": "2027-r1",
+      "blueprintUrl": "data/tw/gsat/2027-r1/blueprint.json",
+      "year": 2027,
+      "category": "University entrance",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "countryCode": "in",
+      "countryName": "India",
+      "examId": "cuet",
+      "title": "CUET-UG",
+      "locale": "en-IN",
+      "contentVersion": "2027-r1",
+      "blueprintUrl": "data/in/cuet/2027-r1/blueprint.json",
+      "year": 2027,
+      "category": "Central university entrance",
+      "languages": [
+        "en",
+        "hi"
+      ],
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "countryCode": "pk",
+      "countryName": "Pakistan",
+      "examId": "ecat",
+      "title": "ECAT",
+      "locale": "en-PK",
+      "contentVersion": "2027-r1",
+      "blueprintUrl": "data/pk/ecat/2027-r1/blueprint.json",
+      "year": 2027,
+      "category": "Engineering admission",
+      "languages": [
+        "en",
+        "ur"
+      ],
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "countryCode": "bd",
+      "countryName": "Bangladesh",
+      "examId": "uat",
+      "title": "University Admission Test",
+      "locale": "bn-BD",
+      "contentVersion": "2027-r1",
+      "blueprintUrl": "data/bd/uat/2027-r1/blueprint.json",
+      "year": 2027,
+      "category": "Public university entrance",
+      "languages": [
+        "bn",
+        "en"
+      ],
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "countryCode": "lk",
+      "countryName": "Sri Lanka",
+      "examId": "gce-al",
+      "title": "GCE Advanced Level",
+      "locale": "en-LK",
+      "contentVersion": "2027-r1",
+      "blueprintUrl": "data/lk/gce-al/2027-r1/blueprint.json",
+      "year": 2027,
+      "category": "University entrance",
+      "languages": [
+        "si",
+        "ta",
+        "en"
+      ],
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "countryCode": "np",
+      "countryName": "Nepal",
+      "examId": "neb",
+      "title": "NEB Grade 12 / University Entrance",
+      "locale": "ne-NP",
+      "contentVersion": "2027-r1",
+      "blueprintUrl": "data/np/neb/2027-r1/blueprint.json",
+      "year": 2027,
+      "category": "Higher secondary",
+      "languages": [
+        "ne",
+        "en"
+      ],
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "countryCode": "au",
+      "countryName": "Australia",
+      "examId": "atar",
+      "title": "ATAR — Senior Secondary",
+      "locale": "en-AU",
+      "contentVersion": "2027-r1",
+      "blueprintUrl": "data/au/atar/2027-r1/blueprint.json",
+      "year": 2027,
+      "category": "University admission rank",
+      "languages": [
+        "en"
+      ],
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "countryCode": "nz",
+      "countryName": "New Zealand",
+      "examId": "ncea",
+      "title": "NCEA Level 3 / University Entrance",
+      "locale": "en-NZ",
+      "contentVersion": "2027-r1",
+      "blueprintUrl": "data/nz/ncea/2027-r1/blueprint.json",
+      "year": 2027,
+      "category": "University entrance",
+      "languages": [
+        "en",
+        "mi"
+      ],
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "countryCode": "gb",
+      "countryName": "United Kingdom",
+      "examId": "a-levels",
+      "title": "A-Levels (UCAS)",
+      "locale": "en-GB",
+      "contentVersion": "2027-r1",
+      "blueprintUrl": "data/gb/a-levels/2027-r1/blueprint.json",
+      "year": 2027,
+      "category": "University entrance",
+      "languages": [
+        "en"
+      ],
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "countryCode": "ie",
+      "countryName": "Ireland",
+      "examId": "leaving-cert",
+      "title": "Leaving Certificate",
+      "locale": "en-IE",
+      "contentVersion": "2027-r1",
+      "blueprintUrl": "data/ie/leaving-cert/2027-r1/blueprint.json",
+      "year": 2027,
+      "category": "State examination",
+      "languages": [
+        "en",
+        "ga"
+      ],
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "countryCode": "fr",
+      "countryName": "France",
+      "examId": "bac",
+      "title": "Baccalauréat",
+      "locale": "fr-FR",
+      "contentVersion": "2027-r1",
+      "blueprintUrl": "data/fr/bac/2027-r1/blueprint.json",
+      "year": 2027,
+      "category": "University entrance",
+      "languages": [
+        "fr",
+        "en"
+      ],
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "countryCode": "de",
+      "countryName": "Germany",
+      "examId": "abitur",
+      "title": "Abitur",
+      "locale": "de-DE",
+      "contentVersion": "2027-r1",
+      "blueprintUrl": "data/de/abitur/2027-r1/blueprint.json",
+      "year": 2027,
+      "category": "University entrance",
+      "languages": [
+        "de",
+        "en"
+      ],
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "countryCode": "es",
+      "countryName": "Spain",
+      "examId": "ebau",
+      "title": "EBAU / Selectividad",
+      "locale": "es-ES",
+      "contentVersion": "2027-r1",
+      "blueprintUrl": "data/es/ebau/2027-r1/blueprint.json",
+      "year": 2027,
+      "category": "University entrance",
+      "languages": [
+        "es",
+        "en"
+      ],
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "countryCode": "pt",
+      "countryName": "Portugal",
+      "examId": "exame-nacional",
+      "title": "Exame Nacional",
+      "locale": "pt-PT",
+      "contentVersion": "2027-r1",
+      "blueprintUrl": "data/pt/exame-nacional/2027-r1/blueprint.json",
+      "year": 2027,
+      "category": "Higher education access",
+      "languages": [
+        "pt",
+        "en"
+      ],
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "countryCode": "it",
+      "countryName": "Italy",
+      "examId": "maturita",
+      "title": "Esame di Stato (Maturità)",
+      "locale": "it-IT",
+      "contentVersion": "2027-r1",
+      "blueprintUrl": "data/it/maturita/2027-r1/blueprint.json",
+      "year": 2027,
+      "category": "State examination",
+      "languages": [
+        "it",
+        "en"
+      ],
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "countryCode": "nl",
+      "countryName": "Netherlands",
+      "examId": "vwo",
+      "title": "Eindexamen (VWO)",
+      "locale": "nl-NL",
+      "contentVersion": "2027-r1",
+      "blueprintUrl": "data/nl/vwo/2027-r1/blueprint.json",
+      "year": 2027,
+      "category": "Secondary diploma",
+      "languages": [
+        "nl",
+        "en"
+      ],
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "countryCode": "be",
+      "countryName": "Belgium",
+      "examId": "cess",
+      "title": "Secondary Certificate / University Entrance",
+      "locale": "fr-BE",
+      "contentVersion": "2027-r1",
+      "blueprintUrl": "data/be/cess/2027-r1/blueprint.json",
+      "year": 2027,
+      "category": "University entrance",
+      "languages": [
+        "fr",
+        "nl",
+        "en"
+      ],
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "countryCode": "ch",
+      "countryName": "Switzerland",
+      "examId": "matura",
+      "title": "Matura / Maturité",
+      "locale": "de-CH",
+      "contentVersion": "2027-r1",
+      "blueprintUrl": "data/ch/matura/2027-r1/blueprint.json",
+      "year": 2027,
+      "category": "University entrance",
+      "languages": [
+        "de",
+        "fr",
+        "it",
+        "en"
+      ],
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "countryCode": "at",
+      "countryName": "Austria",
+      "examId": "matura-at",
+      "title": "Matura",
+      "locale": "de-AT",
+      "contentVersion": "2027-r1",
+      "blueprintUrl": "data/at/matura-at/2027-r1/blueprint.json",
+      "year": 2027,
+      "category": "University entrance",
+      "languages": [
+        "de",
+        "en"
+      ],
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "countryCode": "se",
+      "countryName": "Sweden",
+      "examId": "hogskoleprovet",
+      "title": "Högskoleprovet",
+      "locale": "sv-SE",
+      "contentVersion": "2027-r1",
+      "blueprintUrl": "data/se/hogskoleprovet/2027-r1/blueprint.json",
+      "year": 2027,
+      "category": "University admission",
+      "languages": [
+        "sv",
+        "en"
+      ],
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "countryCode": "no",
+      "countryName": "Norway",
+      "examId": "opptak",
+      "title": "Opptak til høyere utdanning",
+      "locale": "nb-NO",
+      "contentVersion": "2027-r1",
+      "blueprintUrl": "data/no/opptak/2027-r1/blueprint.json",
+      "year": 2027,
+      "category": "University admission",
+      "languages": [
+        "no",
+        "en"
+      ],
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "countryCode": "dk",
+      "countryName": "Denmark",
+      "examId": "stx",
+      "title": "Gymnasium — STX",
+      "locale": "da-DK",
+      "contentVersion": "2027-r1",
+      "blueprintUrl": "data/dk/stx/2027-r1/blueprint.json",
+      "year": 2027,
+      "category": "University entrance",
+      "languages": [
+        "da",
+        "en"
+      ],
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "countryCode": "fi",
+      "countryName": "Finland",
+      "examId": "ylioppilas",
+      "title": "Ylioppilastutkinto",
+      "locale": "fi-FI",
+      "contentVersion": "2027-r1",
+      "blueprintUrl": "data/fi/ylioppilas/2027-r1/blueprint.json",
+      "year": 2027,
+      "category": "Matriculation examination",
+      "languages": [
+        "fi",
+        "en"
+      ],
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "countryCode": "pl",
+      "countryName": "Poland",
+      "examId": "matura-pl",
+      "title": "Matura",
+      "locale": "pl-PL",
+      "contentVersion": "2027-r1",
+      "blueprintUrl": "data/pl/matura-pl/2027-r1/blueprint.json",
+      "year": 2027,
+      "category": "University entrance",
+      "languages": [
+        "pl",
+        "en"
+      ],
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "countryCode": "cz",
+      "countryName": "Czechia",
+      "examId": "maturita-cz",
+      "title": "Maturita",
+      "locale": "cs-CZ",
+      "contentVersion": "2027-r1",
+      "blueprintUrl": "data/cz/maturita-cz/2027-r1/blueprint.json",
+      "year": 2027,
+      "category": "Secondary leaving",
+      "languages": [
+        "cs",
+        "en"
+      ],
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "countryCode": "sk",
+      "countryName": "Slovakia",
+      "examId": "maturita-sk",
+      "title": "Maturita",
+      "locale": "sk-SK",
+      "contentVersion": "2027-r1",
+      "blueprintUrl": "data/sk/maturita-sk/2027-r1/blueprint.json",
+      "year": 2027,
+      "category": "Secondary leaving",
+      "languages": [
+        "sk",
+        "en"
+      ],
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "countryCode": "hu",
+      "countryName": "Hungary",
+      "examId": "erettsegi",
+      "title": "Érettségi",
+      "locale": "hu-HU",
+      "contentVersion": "2027-r1",
+      "blueprintUrl": "data/hu/erettsegi/2027-r1/blueprint.json",
+      "year": 2027,
+      "category": "University entrance",
+      "languages": [
+        "hu",
+        "en"
+      ],
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "countryCode": "ro",
+      "countryName": "Romania",
+      "examId": "bacalaureat",
+      "title": "Bacalaureat",
+      "locale": "ro-RO",
+      "contentVersion": "2027-r1",
+      "blueprintUrl": "data/ro/bacalaureat/2027-r1/blueprint.json",
+      "year": 2027,
+      "category": "University entrance",
+      "languages": [
+        "ro",
+        "en"
+      ],
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "countryCode": "bg",
+      "countryName": "Bulgaria",
+      "examId": "dzi",
+      "title": "ДЗИ (Matura)",
+      "locale": "bg-BG",
+      "contentVersion": "2027-r1",
+      "blueprintUrl": "data/bg/dzi/2027-r1/blueprint.json",
+      "year": 2027,
+      "category": "State examination",
+      "languages": [
+        "bg",
+        "en"
+      ],
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "countryCode": "gr",
+      "countryName": "Greece",
+      "examId": "panhellenic",
+      "title": "Πανελλαδικές (Panhellenic Exams)",
+      "locale": "el-GR",
+      "contentVersion": "2027-r1",
+      "blueprintUrl": "data/gr/panhellenic/2027-r1/blueprint.json",
+      "year": 2027,
+      "category": "University entrance",
+      "languages": [
+        "el",
+        "en"
+      ],
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "countryCode": "tr",
+      "countryName": "Türkiye",
+      "examId": "yks",
+      "title": "YKS",
+      "locale": "tr-TR",
+      "contentVersion": "2027-r1",
+      "blueprintUrl": "data/tr/yks/2027-r1/blueprint.json",
+      "year": 2027,
+      "category": "University entrance",
+      "languages": [
+        "tr",
+        "en"
+      ],
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "countryCode": "ru",
+      "countryName": "Russia",
+      "examId": "ege",
+      "title": "ЕГЭ (USE)",
+      "locale": "ru-RU",
+      "contentVersion": "2027-r1",
+      "blueprintUrl": "data/ru/ege/2027-r1/blueprint.json",
+      "year": 2027,
+      "category": "Unified state examination",
+      "languages": [
+        "ru",
+        "en"
+      ],
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "countryCode": "ua",
+      "countryName": "Ukraine",
+      "examId": "nmt",
+      "title": "НМТ (NMT)",
+      "locale": "uk-UA",
+      "contentVersion": "2027-r1",
+      "blueprintUrl": "data/ua/nmt/2027-r1/blueprint.json",
+      "year": 2027,
+      "category": "University entrance",
+      "languages": [
+        "uk",
+        "en"
+      ],
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "countryCode": "us",
+      "countryName": "United States",
+      "examId": "sat",
+      "title": "SAT",
+      "locale": "en-US",
+      "contentVersion": "2027-r1",
+      "blueprintUrl": "data/us/sat/2027-r1/blueprint.json",
+      "year": 2027,
+      "category": "University entrance",
+      "languages": [
+        "en"
+      ],
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "countryCode": "ca",
+      "countryName": "Canada",
+      "examId": "diploma",
+      "title": "Provincial Diploma / University Admission",
+      "locale": "en-CA",
+      "contentVersion": "2027-r1",
+      "blueprintUrl": "data/ca/diploma/2027-r1/blueprint.json",
+      "year": 2027,
+      "category": "University entrance",
+      "languages": [
+        "en",
+        "fr"
+      ],
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "countryCode": "mx",
+      "countryName": "Mexico",
+      "examId": "exani-ii",
+      "title": "EXANI-II",
+      "locale": "es-MX",
+      "contentVersion": "2027-r1",
+      "blueprintUrl": "data/mx/exani-ii/2027-r1/blueprint.json",
+      "year": 2027,
+      "category": "University entrance",
+      "languages": [
+        "es",
+        "en"
+      ],
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "countryCode": "br",
+      "countryName": "Brazil",
+      "examId": "enem",
+      "title": "ENEM",
+      "locale": "pt-BR",
+      "contentVersion": "2027-r1",
+      "blueprintUrl": "data/br/enem/2027-r1/blueprint.json",
+      "year": 2027,
+      "category": "National exam",
+      "languages": [
+        "pt",
+        "en"
+      ],
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "countryCode": "ar",
+      "countryName": "Argentina",
+      "examId": "ingreso",
+      "title": "Ingreso Universitario",
+      "locale": "es-AR",
+      "contentVersion": "2027-r1",
+      "blueprintUrl": "data/ar/ingreso/2027-r1/blueprint.json",
+      "year": 2027,
+      "category": "University admission",
+      "languages": [
+        "es",
+        "en"
+      ],
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "countryCode": "cl",
+      "countryName": "Chile",
+      "examId": "paes",
+      "title": "PAES",
+      "locale": "es-CL",
+      "contentVersion": "2027-r1",
+      "blueprintUrl": "data/cl/paes/2027-r1/blueprint.json",
+      "year": 2027,
+      "category": "University admission",
+      "languages": [
+        "es",
+        "en"
+      ],
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "countryCode": "co",
+      "countryName": "Colombia",
+      "examId": "saber-11",
+      "title": "Saber 11 (ICFES)",
+      "locale": "es-CO",
+      "contentVersion": "2027-r1",
+      "blueprintUrl": "data/co/saber-11/2027-r1/blueprint.json",
+      "year": 2027,
+      "category": "National examination",
+      "languages": [
+        "es",
+        "en"
+      ],
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "countryCode": "pe",
+      "countryName": "Peru",
+      "examId": "admision",
+      "title": "Examen de Admisión",
+      "locale": "es-PE",
+      "contentVersion": "2027-r1",
+      "blueprintUrl": "data/pe/admision/2027-r1/blueprint.json",
+      "year": 2027,
+      "category": "University admission",
+      "languages": [
+        "es",
+        "en"
+      ],
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "countryCode": "cr",
+      "countryName": "Costa Rica",
+      "examId": "ucr-admision",
+      "title": "Examen de Admisión UCR",
+      "locale": "es-CR",
+      "contentVersion": "2027-r1",
+      "blueprintUrl": "data/cr/ucr-admision/2027-r1/blueprint.json",
+      "year": 2027,
+      "category": "University admission",
+      "languages": [
+        "es",
+        "en"
+      ],
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "countryCode": "do",
+      "countryName": "Dominican Republic",
+      "examId": "prueba-nacional",
+      "title": "Prueba Nacional",
+      "locale": "es-DO",
+      "contentVersion": "2027-r1",
+      "blueprintUrl": "data/do/prueba-nacional/2027-r1/blueprint.json",
+      "year": 2027,
+      "category": "National examination",
+      "languages": [
+        "es",
+        "en"
+      ],
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "countryCode": "uy",
+      "countryName": "Uruguay",
+      "examId": "ingreso-udelar",
+      "title": "Ingreso a la UdelaR",
+      "locale": "es-UY",
+      "contentVersion": "2027-r1",
+      "blueprintUrl": "data/uy/ingreso-udelar/2027-r1/blueprint.json",
+      "year": 2027,
+      "category": "University admission",
+      "languages": [
+        "es",
+        "en"
+      ],
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "countryCode": "ng",
+      "countryName": "Nigeria",
+      "examId": "jamb",
+      "title": "JAMB UTME",
+      "locale": "en-NG",
+      "contentVersion": "2027-r1",
+      "blueprintUrl": "data/ng/jamb/2027-r1/blueprint.json",
+      "year": 2027,
+      "category": "University entrance",
+      "languages": [
+        "en"
+      ],
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "countryCode": "ke",
+      "countryName": "Kenya",
+      "examId": "kcse",
+      "title": "KCSE / KUCCPS",
+      "locale": "en-KE",
+      "contentVersion": "2027-r1",
+      "blueprintUrl": "data/ke/kcse/2027-r1/blueprint.json",
+      "year": 2027,
+      "category": "University entrance",
+      "languages": [
+        "en",
+        "sw"
+      ],
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "countryCode": "za",
+      "countryName": "South Africa",
+      "examId": "nsc",
+      "title": "National Senior Certificate (Matric)",
+      "locale": "en-ZA",
+      "contentVersion": "2027-r1",
+      "blueprintUrl": "data/za/nsc/2027-r1/blueprint.json",
+      "year": 2027,
+      "category": "University entrance",
+      "languages": [
+        "en",
+        "af"
+      ],
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "countryCode": "gh",
+      "countryName": "Ghana",
+      "examId": "wassce",
+      "title": "WASSCE",
+      "locale": "en-GH",
+      "contentVersion": "2027-r1",
+      "blueprintUrl": "data/gh/wassce/2027-r1/blueprint.json",
+      "year": 2027,
+      "category": "University entrance",
+      "languages": [
+        "en"
+      ],
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "countryCode": "et",
+      "countryName": "Ethiopia",
+      "examId": "euee",
+      "title": "University Entrance Examination",
+      "locale": "am-ET",
+      "contentVersion": "2027-r1",
+      "blueprintUrl": "data/et/euee/2027-r1/blueprint.json",
+      "year": 2027,
+      "category": "University entrance",
+      "languages": [
+        "am",
+        "en"
+      ],
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "countryCode": "eg",
+      "countryName": "Egypt",
+      "examId": "thanaweya",
+      "title": "Thanaweya Amma",
+      "locale": "ar-EG",
+      "contentVersion": "2027-r1",
+      "blueprintUrl": "data/eg/thanaweya/2027-r1/blueprint.json",
+      "year": 2027,
+      "category": "University entrance",
+      "languages": [
+        "ar",
+        "en"
+      ],
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "countryCode": "ma",
+      "countryName": "Morocco",
+      "examId": "bac-ma",
+      "title": "Baccalauréat",
+      "locale": "fr-MA",
+      "contentVersion": "2027-r1",
+      "blueprintUrl": "data/ma/bac-ma/2027-r1/blueprint.json",
+      "year": 2027,
+      "category": "University entrance",
+      "languages": [
+        "fr",
+        "ar",
+        "en"
+      ],
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "countryCode": "tn",
+      "countryName": "Tunisia",
+      "examId": "bac-tn",
+      "title": "Baccalauréat Tunisien",
+      "locale": "ar-TN",
+      "contentVersion": "2027-r1",
+      "blueprintUrl": "data/tn/bac-tn/2027-r1/blueprint.json",
+      "year": 2027,
+      "category": "University entrance",
+      "languages": [
+        "ar",
+        "fr",
+        "en"
+      ],
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "countryCode": "dz",
+      "countryName": "Algeria",
+      "examId": "bac-dz",
+      "title": "Baccalauréat",
+      "locale": "ar-DZ",
+      "contentVersion": "2027-r1",
+      "blueprintUrl": "data/dz/bac-dz/2027-r1/blueprint.json",
+      "year": 2027,
+      "category": "University entrance",
+      "languages": [
+        "ar",
+        "fr",
+        "en"
+      ],
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "countryCode": "sa",
+      "countryName": "Saudi Arabia",
+      "examId": "gat",
+      "title": "Qudurat / Tahsili (GAT)",
+      "locale": "ar-SA",
+      "contentVersion": "2027-r1",
+      "blueprintUrl": "data/sa/gat/2027-r1/blueprint.json",
+      "year": 2027,
+      "category": "University entrance",
+      "languages": [
+        "ar",
+        "en"
+      ],
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "countryCode": "ae",
+      "countryName": "United Arab Emirates",
+      "examId": "emsat",
+      "title": "EmSAT / University Entrance",
+      "locale": "ar-AE",
+      "contentVersion": "2027-r1",
+      "blueprintUrl": "data/ae/emsat/2027-r1/blueprint.json",
+      "year": 2027,
+      "category": "University entrance",
+      "languages": [
+        "ar",
+        "en"
+      ],
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "countryCode": "il",
+      "countryName": "Israel",
+      "examId": "pet",
+      "title": "Psychometric Entrance Test (PET)",
+      "locale": "he-IL",
+      "contentVersion": "2027-r1",
+      "blueprintUrl": "data/il/pet/2027-r1/blueprint.json",
+      "year": 2027,
+      "category": "University entrance",
+      "languages": [
+        "he",
+        "en"
+      ],
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "countryCode": "ir",
+      "countryName": "Iran",
+      "examId": "konkur",
+      "title": "Konkur (کنکور)",
+      "locale": "fa-IR",
+      "contentVersion": "2027-r1",
+      "blueprintUrl": "data/ir/konkur/2027-r1/blueprint.json",
+      "year": 2027,
+      "category": "University entrance",
+      "languages": [
+        "fa",
+        "en"
+      ],
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "countryCode": "kz",
+      "countryName": "Kazakhstan",
+      "examId": "unt",
+      "title": "ҰБТ (UNT)",
+      "locale": "kk-KZ",
+      "contentVersion": "2027-r1",
+      "blueprintUrl": "data/kz/unt/2027-r1/blueprint.json",
+      "year": 2027,
+      "category": "University entrance",
+      "languages": [
+        "kk",
+        "ru",
+        "en"
+      ],
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "countryCode": "uz",
+      "countryName": "Uzbekistan",
+      "examId": "dtm",
+      "title": "DTM University Entrance Test",
+      "locale": "uz-UZ",
+      "contentVersion": "2027-r1",
+      "blueprintUrl": "data/uz/dtm/2027-r1/blueprint.json",
+      "year": 2027,
+      "category": "University entrance",
+      "languages": [
+        "uz",
+        "ru",
+        "en"
+      ],
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "countryCode": "mn",
+      "countryName": "Mongolia",
+      "examId": "eesh",
+      "title": "ЭЕШ (University Entrance Exam)",
+      "locale": "mn-MN",
+      "contentVersion": "2027-r1",
+      "blueprintUrl": "data/mn/eesh/2027-r1/blueprint.json",
+      "year": 2027,
+      "category": "University entrance",
+      "languages": [
+        "mn",
+        "en"
+      ],
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "countryCode": "kg",
+      "countryName": "Kyrgyzstan",
+      "examId": "ort",
+      "title": "ОРТ (ORT)",
+      "locale": "ky-KG",
+      "contentVersion": "2027-r1",
+      "blueprintUrl": "data/kg/ort/2027-r1/blueprint.json",
+      "year": 2027,
+      "category": "University entrance",
+      "languages": [
+        "ky",
+        "ru",
+        "en"
+      ],
+      "updatedAt": "2026-12-26"
     }
   ]
 }

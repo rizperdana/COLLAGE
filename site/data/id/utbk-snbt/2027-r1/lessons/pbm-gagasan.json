@@ -104,5 +104,15 @@
       "title": "Sipers Peluncuran SNPMB Tahun 2027",
       "url": "https://files.snpmb.id/web2027/Sipers%20Peluncuran%20SNPMB%20Tahun%202027.pdf"
     }
-  ]
+  ],
+  "figure": {
+    "kind": "pyramid",
+    "title": "Piramida gagasan",
+    "items": [
+      "Gagasan utama",
+      "Alasan pendukung",
+      "Contoh dan rincian"
+    ],
+    "caption": "Gagasan utama menaungi detail; detail tidak boleh menggantikan gagasan utama."
+  }
 }

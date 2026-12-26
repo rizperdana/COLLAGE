@@ -1,19 +1,16 @@
-// COLLAGE — progress, result review, settings, and transfer dialogs.
-// All imported/user text is rendered with textContent. Transfer codes are
-// kept only in closure memory during a dialog and never logged or persisted.
 import * as storage from './storage.js';
 import { createIcon } from './ui.js';
 import * as content from './content.js';
 import * as exam from './exam.js';
 import { encodeTransfer, decodeTransfer } from './transfer.js';
-import { validateUsername } from './validate.js';
+import { validateUsername, timingLabelFor, resultLabelFor, DEFAULT_EXAM_KEY } from './validate.js';
 import { clearContentCaches } from './register-sw.js';
 import { violationLabel } from './integrity.js';
 
 const STORAGE_WARNING = 'Penyimpanan perangkat tidak tersedia. Progres hanya bertahan selama tab ini terbuka.';
 const OFFLINE_TEXT = 'Materi belum tersedia offline';
 const UNAVAILABLE_TEXT = 'Konten versi ini belum tersedia — progres tersimpan, hasil belum dinilai';
-const RESULT_LABEL = 'Hasil latihan — bukan skor resmi UTBK';
+const RESULT_LABEL = 'Hasil latihan — bukan skor resmi ujian';
 const TRANSFER_WARNING = 'Siapa pun yang memiliki kode ini dapat membuka progresmu. Simpan pribadi. Kode tidak kedaluwarsa dan panjangnya bertambah sesuai riwayat.';
 const DIFFICULTY_LABEL = { easy: 'Mudah', medium: 'Sedang', hard: 'Sulit' };
 const TYPE_LABEL = { single: 'Pilihan tunggal', complex: 'Pernyataan Benar/Salah', numeric: 'Isian angka' };
@@ -21,9 +18,6 @@ const LETTERS = ['A', 'B', 'C', 'D', 'E'];
 const HISTORY_PAGE = 20;
 const ITEM_REVIEW_PAGE = 20;
 
-// ---------------------------------------------------------------------------
-// DOM helpers
-// ---------------------------------------------------------------------------
 
 function el(tag, options = {}, children = []) {
   const node = document.createElement(tag);
@@ -159,9 +153,6 @@ async function copyText(text) {
   }
 }
 
-// ---------------------------------------------------------------------------
-// Shared: active session conflict dialog (used by retry flows)
-// ---------------------------------------------------------------------------
 
 function startNewPracticeFromIds(ctx, blueprint, questions, snapshot, onDone) {
   const opener = document.activeElement;
@@ -188,7 +179,6 @@ function startNewPracticeFromIds(ctx, blueprint, questions, snapshot, onDone) {
     };
     if (latest.session && latest.session.status === 'active') {
       const active = latest.session;
-      // Offer continue or confirmed discard of the active session.
       const { panel, close } = dialogShell('Sesi yang belum selesai', opener);
       panel.append(el('p', { text: 'Masih ada sesi aktif. Lanjutkan sesi itu atau buang sesi tersebut sebelum memulai latihan baru.' }));
       const row = el('div', { className: 'row' });
@@ -238,9 +228,6 @@ function packIdForQuestion(blueprint, questionId) {
   return null;
 }
 
-// ---------------------------------------------------------------------------
-// renderResult
-// ---------------------------------------------------------------------------
 
 function subtestName(blueprint, id) {
   if (!blueprint) return id;
@@ -326,7 +313,6 @@ function leaderboardSection(attempts, highlightId) {
 }
 
 function buildAnswerSummaryRow(q, answer) {
-  // Returns a node describing the user's response and correct answer.
   const box = el('div', { className: 'answer-review stack-sm' });
   if (q.type === 'single') {
     for (let i = 0; i < q.options.length; i++) {
@@ -368,7 +354,6 @@ function buildAnswerSummaryRow(q, answer) {
     }
     return box;
   }
-  // numeric
   const raw = answer && answer.type === 'numeric' ? answer.value : '';
   box.append(el('p', { text: raw.trim() === '' ? 'Tidak dijawab.' : `Jawabanmu: ${raw}` }));
   box.append(el('p', { className: 'supporting', text: `Jawaban diterima: ${q.acceptedAnswers.join(' atau ')}` }));
@@ -418,9 +403,9 @@ export async function renderResult(root, ctx, attemptId) {
   const summary = attempt.summary;
   const bookmarkSet = new Set((snapshot.bookmarks || []).filter((b) => b.kind === 'question').map((b) => b.id));
   header.append(el('p', { className: 'muted', text: `${attemptModeLabel(attempt.mode)} · ${fmtDateTime(attempt.submittedAt)} · ${attempt.examKey}` }));
-  header.append(el('p', { className: 'lede', text: RESULT_LABEL }));
+  const resultLede = el('p', { className: 'lede', text: RESULT_LABEL });
+  header.append(resultLede);
 
-  // Summary bento
   const grid = el('div', { className: 'bento' });
   const statCard = (label, value, extra, icon, tone) => {
     const card = el('div', { className: 'card stat bento-card bento-4', attrs: tone ? { 'data-tone': tone } : {} });
@@ -447,12 +432,12 @@ export async function renderResult(root, ctx, attemptId) {
 
   if (attempt.mode === 'mock') wrap.append(leaderboardSection(snapshot.attempts || [], attempt.id));
 
-  // Try exact content for the subtest names and itemised review.
   let blueprint = null;
   let questionsById = null;
   let contentUnavailable = false;
   try {
     blueprint = await content.loadBlueprint(attempt.examKey, attempt.contentVersion);
+    resultLede.textContent = resultLabelFor(blueprint);
     questionsById = new Map();
     for (const packId of attempt.packIds) {
       const pack = await content.loadQuestionPack(blueprint, packId);
@@ -466,7 +451,6 @@ export async function renderResult(root, ctx, attemptId) {
   }
   if (!root.isConnected) return;
 
-  // Per-subtest table
   const tableWrap = el('div', { className: 'table-wrap', attrs: { role: 'region', 'aria-label': 'Rekap per subtes', tabindex: '0' } });
   const table = el('table', { className: 'table' });
   const thead = el('thead');
@@ -498,7 +482,6 @@ export async function renderResult(root, ctx, attemptId) {
     reviewSection.append(el('p', { className: 'banner banner-warn', text: UNAVAILABLE_TEXT }));
     reviewSection.append(el('p', { className: 'muted supporting', text: 'Rincian per soal dan pembahasan tidak dapat ditampilkan tanpa konten versi ini. Ringkasan di atas adalah data latihan tersimpan.' }));
   } else {
-    // paging control for 160 items
     let shown = 0;
     const listHost = el('div', { className: 'stack' });
     const moreRow = el('div', { className: 'row' });
@@ -566,14 +549,12 @@ export async function renderResult(root, ctx, attemptId) {
         moreBtn.textContent = `Tampilkan ${Math.min(ITEM_REVIEW_PAGE, attempt.questionIds.length - shown)} soal berikutnya`;
       }
     }
-    // Track bookmark state via a helper that reads the live snapshot only for initial paint.
     moreBtn.addEventListener('click', showMore);
     showMore();
     reviewSection.append(listHost, countLabel, moreRow);
     if (shown < attempt.questionIds.length) moreRow.append(moreBtn);
     else moreRow.remove();
 
-    // Retry wrong/flagged as a new practice attempt.
     const retryIds = [];
     attempt.questionIds.forEach((qid) => {
       const q = questionsById.get(qid);
@@ -607,9 +588,6 @@ export async function renderResult(root, ctx, attemptId) {
   root.append(wrap);
 }
 
-// ---------------------------------------------------------------------------
-// renderProgress
-// ---------------------------------------------------------------------------
 
 export async function renderProgress(root, ctx) {
   loadingView(root);
@@ -624,9 +602,11 @@ export async function renderProgress(root, ctx) {
   if (!root.isConnected) return;
 
   let blueprint = null;
+  let catalogEntries = [];
   try {
-    const examKey = (snapshot.settings && snapshot.settings.selectedExamKey) || 'id/utbk-snbt';
+    const examKey = (snapshot.settings && snapshot.settings.selectedExamKey) || DEFAULT_EXAM_KEY;
     const catalog = await content.loadCatalog();
+    catalogEntries = catalog;
     const parsed = examKey.split('/');
     const entry = parsed.length === 2 ? catalog.find((e) => e.countryCode === parsed[0] && e.examId === parsed[1]) : null;
     if (entry) blueprint = await content.loadBlueprint(examKey, entry.contentVersion);
@@ -645,7 +625,6 @@ export async function renderProgress(root, ctx) {
 
   const attempts = (snapshot.attempts || []).slice().sort((a, b) => (b.submittedAt || 0) - (a.submittedAt || 0));
 
-  // Top summary
   const grid = el('div', { className: 'bento' });
   const attemptsCount = attempts.length;
   const latestAttempt = attempts[0] || null;
@@ -670,17 +649,17 @@ export async function renderProgress(root, ctx) {
     );
     scoreRow.append(ring, meta);
     summaryCard.append(scoreRow);
-    summaryCard.append(el('p', { className: 'muted supporting', text: RESULT_LABEL }));
+    summaryCard.append(el('p', { className: 'muted supporting', text: blueprint ? resultLabelFor(blueprint) : RESULT_LABEL }));
   } else {
     summaryCard.append(el('p', { text: 'Belum ada riwayat' }));
-    const startBtn = el('a', { className: 'btn btn-primary', attrs: { href: '#/exam/' + ((snapshot.settings && snapshot.settings.selectedExamKey) || 'id/utbk-snbt') } });
+    const startBtn = el('a', { className: 'btn btn-primary', attrs: { href: '#/exam/' + ((snapshot.settings && snapshot.settings.selectedExamKey) || DEFAULT_EXAM_KEY) } });
     startBtn.append(createIcon('play', 18), el('span', { text: 'Mulai dari materi' }));
     summaryCard.append(startBtn);
   }
   grid.append(summaryCard);
 
-  // Completed lessons card
-  const lessonCount = (snapshot.lessons || []).length;
+  const currentLessonIds = blueprint ? new Set(blueprint.lessons.map((l) => `${blueprint.examKey}/${blueprint.contentVersion}/${l.id}`)) : null;
+  const lessonCount = (snapshot.lessons || []).filter((row) => !currentLessonIds || currentLessonIds.has(row.id)).length;
   const totalLessons = blueprint ? blueprint.lessons.length : null;
   const lessonCard = el('section', { className: 'card bento-card bento-6' });
   const lessonHead = el('div', { className: 'card-head' });
@@ -708,10 +687,9 @@ export async function renderProgress(root, ctx) {
 
   wrap.append(grid);
 
-  // Tryout leaderboard (local, clean mock attempts only)
-  wrap.append(leaderboardSection(attempts, null));
+  const leaderboardAttempts = blueprint ? attempts.filter((a) => a.examKey === blueprint.examKey) : attempts;
+  wrap.append(leaderboardSection(leaderboardAttempts, null));
 
-  // Low-accuracy topics
   const topicSection = el('section', { className: 'section stack' }, [
     el('h2', { text: 'Akurasi per topik' })
   ]);
@@ -766,7 +744,6 @@ export async function renderProgress(root, ctx) {
   }
   wrap.append(topicSection);
 
-  // Recent attempts with paging
   const historySection = el('section', { className: 'section stack' }, [el('h2', { text: 'Riwayat terbaru' })]);
   if (attempts.length === 0) {
     historySection.append(el('p', { text: 'Belum ada riwayat' }));
@@ -801,7 +778,6 @@ export async function renderProgress(root, ctx) {
   }
   wrap.append(historySection);
 
-  // Completed lessons list
   const completedSection = el('section', { className: 'section stack' }, [el('h2', { text: 'Materi selesai' })]);
   if ((snapshot.lessons || []).length === 0) {
     completedSection.append(el('p', { text: 'Belum ada materi yang ditandai selesai.' }));
@@ -823,7 +799,6 @@ export async function renderProgress(root, ctx) {
   }
   wrap.append(completedSection);
 
-  // Bookmarks
   const bookmarkSection = el('section', { className: 'section stack' }, [el('h2', { text: 'Bookmark' })]);
   const bookmarks = snapshot.bookmarks || [];
   if (bookmarks.length === 0) {
@@ -848,7 +823,6 @@ export async function renderProgress(root, ctx) {
   }
   wrap.append(bookmarkSection);
 
-  // Wrong-question review list (latest wrong per question)
   const wrongSection = el('section', { className: 'section stack' }, [el('h2', { text: 'Tinjauan soal salah' })]);
   const questionMap = new Map();
   try {
@@ -921,9 +895,6 @@ export async function renderProgress(root, ctx) {
   root.append(wrap);
 }
 
-// ---------------------------------------------------------------------------
-// renderSettings + transfer dialogs
-// ---------------------------------------------------------------------------
 
 export async function renderSettings(root, ctx) {
   loadingView(root);
@@ -945,7 +916,6 @@ export async function renderSettings(root, ctx) {
   const warning = storageWarningNode();
   if (warning) wrap.append(warning);
 
-  // --- Profile ---
   const profileSection = el('section', { className: 'card stack' });
   profileSection.append(el('h2', { className: 'card-title', text: 'Profil lokal' }));
   const profileField = el('div', { className: 'field' });
@@ -990,7 +960,6 @@ export async function renderSettings(root, ctx) {
   profileSection.append(profileField, profileRow);
   wrap.append(profileSection);
 
-  // --- Appearance ---
   const appearance = el('section', { className: 'card stack' });
   appearance.append(el('h2', { className: 'card-title', text: 'Tampilan' }));
   const appearanceStatus = el('p', { className: 'muted supporting', attrs: { role: 'status', 'aria-live': 'polite' } });
@@ -1055,7 +1024,6 @@ export async function renderSettings(root, ctx) {
   appearance.append(appearanceStatus);
   wrap.append(appearance);
 
-  // --- Transfer ---
   const transferSection = el('section', { className: 'card stack' });
   transferSection.append(el('h2', { className: 'card-title', text: 'Pindahkan progres' }));
   transferSection.append(el('p', { className: 'supporting', text: 'Buat kode dari progres di perangkat ini lalu tempel di perangkat lain untuk memulihkannya. Tidak ada akun, kata sandi, atau server; kode memuat kunci enkripsinya sendiri.' }));
@@ -1070,7 +1038,6 @@ export async function renderSettings(root, ctx) {
   exportBtn.addEventListener('click', () => openExportDialog(ctx));
   importBtn.addEventListener('click', () => openImportDialog(ctx));
 
-  // --- Offline content ---
   const offlineSection = el('section', { className: 'card stack' });
   offlineSection.append(el('h2', { className: 'card-title', text: 'Konten offline' }));
   offlineSection.append(el('p', { className: 'supporting', text: 'Materi yang pernah dibuka tersimpan otomatis di cache. Menghapus konten offline hanya menghapus cache materi COLLAGE, bukan progres.' }));
@@ -1103,13 +1070,12 @@ export async function renderSettings(root, ctx) {
   offlineSection.append(clearRow);
   wrap.append(offlineSection);
 
-  // --- About ---
   const about = el('section', { className: 'card stack' });
   about.append(el('h2', { className: 'card-title', text: 'Tentang dan batasan' }));
   const aboutList = el('ul');
   for (const line of [
-    'COLLAGE adalah aplikasi belajar mandiri, bukan aplikasi resmi SNPMB/UTBK. Hasil latihan bukan skor resmi UTBK.',
-    'Jumlah soal dan nama subtes mengikuti SNPMB 2027; alokasi waktu per bagian adalah acuan latihan 2026 sampai rincian resmi 2027 tersedia.',
+    'COLLAGE adalah aplikasi belajar mandiri, bukan aplikasi resmi penyelenggara ujian mana pun. Hasil latihan bukan skor resmi.',
+    'Jumlah soal, nama bagian, dan alokasi waktu mengikuti blueprint tiap ujian di katalog. Keterangan versi dan sumber ada di halaman ujian masing-masing.',
     'Progres tersimpan di penyimpanan peramban perangkat ini dan dapat terhapus jika data situs dibersihkan, mode privat ditutup, atau perangkat kehabisan ruang. Ini bukan vault terenkripsi: aplikasi lain di origin yang sama secara teknis dapat mengakses penyimpanan ini.',
     'Tidak ada sinkronisasi otomatis antarperangkat. Gunakan kode transfer untuk cadangan manual.',
     'Kunci jawaban ikut terkirim ke peramban untuk belajar mandiri; kunci dapat dilihat pengguna yang bertekad. Aplikasi ini tidak menjanjikan kerahasiaan ujian.',
@@ -1118,7 +1084,6 @@ export async function renderSettings(root, ctx) {
   about.append(aboutList);
   wrap.append(about);
 
-  // --- Danger: delete progress ---
   const danger = el('section', { className: 'card stack' });
   danger.append(el('h2', { className: 'card-title', text: 'Hapus progres' }));
   danger.append(el('p', { className: 'supporting', text: 'Menghapus progres hanya menghapus data COLLAGE di perangkat ini: pengaturan, materi selesai, bookmark, riwayat, dan sesi aktif. Salin cadangan kode terlebih dahulu bila perlu.' }));
@@ -1128,16 +1093,12 @@ export async function renderSettings(root, ctx) {
   deleteBtn.addEventListener('click', () => openDeleteDialog(ctx));
   wrap.append(danger);
 
-  // Apply saved text size attribute on entry.
   document.documentElement.setAttribute('data-text-size', settings.textSize === 'large' ? 'large' : 'normal');
 
   clear(root);
   root.append(wrap);
 }
 
-// ---------------------------------------------------------------------------
-// Export dialog
-// ---------------------------------------------------------------------------
 
 function openExportDialog(ctx) {
   const opener = document.activeElement;
@@ -1278,9 +1239,6 @@ function openExportDialog(ctx) {
   generate();
 }
 
-// ---------------------------------------------------------------------------
-// Import dialog
-// ---------------------------------------------------------------------------
 
 function openImportDialog(ctx) {
   const opener = document.activeElement;
@@ -1292,7 +1250,6 @@ function openImportDialog(ctx) {
   const body = el('div', { className: 'stack' });
   panel.append(body);
 
-  // --- input stage ---
   function showInput(message) {
     clear(body);
     const field = el('div', { className: 'field' });
@@ -1332,7 +1289,6 @@ function openImportDialog(ctx) {
     });
   }
 
-  // --- preview stage ---
   async function showPreview(imported) {
     clear(body);
     const current = await storage.readProgressSnapshot();
@@ -1363,7 +1319,6 @@ function openImportDialog(ctx) {
       el('li', { text: imported.session ? `Sesi aktif: ${imported.session.mode === 'mock' ? 'tryout' : 'latihan'}, ${imported.session.questionIds.length} soal, konten ${imported.session.examKey} ${imported.session.contentVersion}` : 'Tidak ada sesi aktif.' })
     ]));
 
-    // Check availability of imported active session content without altering deadlines.
     if (imported.session) {
       try {
         const bp = await content.loadBlueprint(imported.session.examKey, imported.session.contentVersion);
@@ -1376,7 +1331,6 @@ function openImportDialog(ctx) {
 
     body.append(preview);
 
-    // Backup before destructive confirmation
     const backupBox = el('details', { className: 'card stack-sm' });
     backupBox.append(el('summary', { text: 'Salin cadangan progres saat ini' }));
     const backupStatus = el('p', { className: 'muted supporting', attrs: { role: 'status', 'aria-live': 'polite' } });
@@ -1446,9 +1400,6 @@ function openImportDialog(ctx) {
   showInput(null);
 }
 
-// ---------------------------------------------------------------------------
-// Delete-progress dialog
-// ---------------------------------------------------------------------------
 
 function openDeleteDialog(ctx) {
   const opener = document.activeElement;
@@ -1477,7 +1428,7 @@ function openDeleteDialog(ctx) {
         schemaVersion: 1,
         createdAt: Date.now(),
         profile: { username: 'pelajar' },
-        settings: { theme: 'light', textSize: 'normal', listView: 'cards', selectedExamKey: 'id/utbk-snbt' },
+        settings: { theme: 'light', textSize: 'normal', listView: 'cards', selectedExamKey: DEFAULT_EXAM_KEY, countryCode: '' },
         lessons: [],
         bookmarks: [],
         attempts: [],

@@ -22,6 +22,7 @@ const APP_BASE = new URL('../', import.meta.url);
 
 let catalogCache = null;
 const blueprintCache = new Map();
+const BLUEPRINT_CACHE_LIMIT = 4;
 const packCache = new Map();
 const packOrder = [];
 const LESSON_CACHE_LIMIT = 4;
@@ -113,7 +114,13 @@ export async function loadBlueprint(examKey, contentVersion) {
   const derived = `data/${country}/${exam}/${contentVersion}/blueprint.json`;
   const payload = await fetchJson(derived);
   const blueprint = validateOrThrow(() => validateBlueprint(payload), 'Blueprint');
+  if (payload.examKey !== examKey) throw new ContentError('invalid', 'Blueprint examKey tidak sesuai.');
+  if (payload.contentVersion !== contentVersion) throw new ContentError('invalid', 'Blueprint contentVersion tidak sesuai.');
   blueprintCache.set(key, deepFreeze(blueprint));
+  if (blueprintCache.size > BLUEPRINT_CACHE_LIMIT) {
+    const oldest = blueprintCache.keys().next().value;
+    blueprintCache.delete(oldest);
+  }
   return blueprintCache.get(key);
 }
 

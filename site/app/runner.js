@@ -1,11 +1,9 @@
-// COLLAGE — shared timed/untimed question runner.
-// One active visible countdown interval only for an active owned mock; all
-// remaining time is derived from the stored absolute deadline.
 import * as storage from './storage.js';
 import * as content from './content.js';
 import * as exam from './exam.js';
 import { createIcon } from './ui.js';
 import { evaluateIntegrity, violationLabel } from './integrity.js';
+import { timingLabelFor, resultLabelFor } from './validate.js';
 
 const STORAGE_WARNING = 'Penyimpanan perangkat tidak tersedia. Progres hanya bertahan selama tab ini terbuka.';
 const OFFLINE_TEXT = 'Materi belum tersedia offline';
@@ -16,9 +14,6 @@ const TYPE_LABEL = { single: 'Pilihan tunggal', complex: 'Pernyataan Benar/Salah
 const LETTERS = ['A', 'B', 'C', 'D', 'E'];
 const NUMERIC_DEBOUNCE_MS = 250;
 
-// ---------------------------------------------------------------------------
-// DOM helpers
-// ---------------------------------------------------------------------------
 
 function el(tag, options = {}, children = []) {
   const node = document.createElement(tag);
@@ -98,9 +93,6 @@ function buildDialog(titleText) {
   return { dialog, panel };
 }
 
-// ---------------------------------------------------------------------------
-// Pure-ish helpers for read-only / unavailable views
-// ---------------------------------------------------------------------------
 
 async function discardWithConfirm(ctx, session) {
   const opener = document.activeElement;
@@ -133,9 +125,6 @@ async function discardWithConfirm(ctx, session) {
   panel.append(row);
 }
 
-// ---------------------------------------------------------------------------
-// reconcileActiveSession — used by main.js on bootstrap/focus/visibility
-// ---------------------------------------------------------------------------
 
 export async function reconcileActiveSession() {
   let snapshot;
@@ -185,9 +174,6 @@ export async function reconcileActiveSession() {
     await storage.saveSession(next);
   } catch (err) {
     if (err && err.code === 'ownership' && session.ownerTabId === null) {
-      // An imported unclaimed session cannot be written without an owner. The
-      // block advance is deterministic from the stored deadline, so leaving the
-      // stored record untouched grants no fresh time.
       return { session: next, finalized: false };
     }
     if (err && (err.code === 'ownership' || err.code === 'stale')) {
@@ -205,9 +191,6 @@ async function finalizeSession(session, questionsById, now) {
   return { session: null, finalized: true, completedId: result.id };
 }
 
-// ---------------------------------------------------------------------------
-// renderRun
-// ---------------------------------------------------------------------------
 
 export async function renderRun(root, ctx, attemptId) {
   const state = {
@@ -242,12 +225,8 @@ export async function renderRun(root, ctx, attemptId) {
     return state.logicalNow;
   }
 
-  // Local mutable reference for the render closure.
   let session = null;
 
-  // -------------------------------------------------------------------------
-  // Save lifecycle
-  // -------------------------------------------------------------------------
   let saveChain = Promise.resolve();
   let saveIndicatorEl = null;
 
@@ -300,9 +279,6 @@ export async function renderRun(root, ctx, attemptId) {
     return saveChain;
   }
 
-  // -------------------------------------------------------------------------
-  // Root layout elements (persistent across in-view updates)
-  // -------------------------------------------------------------------------
   const wrap = el('div', { className: 'view runner stack' });
   const header = el('header', { className: 'runner-header' });
   const titleBox = el('div', { className: 'stack-sm' });
@@ -336,7 +312,6 @@ export async function renderRun(root, ctx, attemptId) {
   }
 
   function showReadOnlyBanner(reason) {
-    // Rebuild the read-only banner in place.
     const existing = bannerBox.querySelector('.readonly-banner');
     if (existing) existing.remove();
     const banner = el('div', { className: 'banner banner-warn readonly-banner stack' });
@@ -352,9 +327,6 @@ export async function renderRun(root, ctx, attemptId) {
     bannerBox.append(banner);
   }
 
-  // -------------------------------------------------------------------------
-  // Timer
-  // -------------------------------------------------------------------------
   function paintTimer() {
     if (!session || session.mode !== 'mock' || session.status !== 'active') {
       timerEl.hidden = true;
@@ -396,8 +368,6 @@ export async function renderRun(root, ctx, attemptId) {
     integrityBadge.append(createIcon('shield', 16), el('span', { text }));
   }
 
-  // Record a client-side integrity violation. Advisory only: this deters casual
-  // cheating, but the local app cannot stop a determined user (rules are public).
   function recordIntegrity(type) {
     if (!session || session.mode !== 'mock' || session.status !== 'active') return false;
     if (state.readOnly || state.finalizing || state.finalized || state.destroyed) return false;
@@ -452,9 +422,6 @@ export async function renderRun(root, ctx, attemptId) {
     }, 250);
   }
 
-  // -------------------------------------------------------------------------
-  // Reconcile
-  // -------------------------------------------------------------------------
   async function reconcileNow() {
     if (!session || session.mode !== 'mock' || session.status !== 'active') return;
     const now = readLogicalNow();
@@ -464,7 +431,6 @@ export async function renderRun(root, ctx, attemptId) {
       session = next;
       state.session = next;
       if (state.readOnly) {
-        // Read-only tabs show the advanced block but never write or finalize.
         if (session.status === 'completed') { stopTimer(); paintTimer(); return; }
         renderAll();
         return;
@@ -483,9 +449,6 @@ export async function renderRun(root, ctx, attemptId) {
     paintTimer();
   }
 
-  // -------------------------------------------------------------------------
-  // Finalize
-  // -------------------------------------------------------------------------
   async function finalizeCurrent() {
     if (state.finalizing || state.finalized) return;
     state.finalizing = true;
@@ -494,7 +457,6 @@ export async function renderRun(root, ctx, attemptId) {
     try {
       const latest = session;
       const result = exam.summarizeAttempt(latest, Array.from(state.questionsById.values()), now);
-      // Stamp the local profile name so the local tryout ranking can show a name.
       try {
         const snap = await storage.readProgressSnapshot();
         if (snap && snap.profile && typeof snap.profile.username === 'string') result.username = snap.profile.username;
@@ -514,9 +476,6 @@ export async function renderRun(root, ctx, attemptId) {
     }
   }
 
-  // -------------------------------------------------------------------------
-  // Question rendering
-  // -------------------------------------------------------------------------
   function currentQuestion() {
     return state.questionsById.get(session.questionIds[session.questionIndex]) || null;
   }
@@ -677,7 +636,6 @@ export async function renderRun(root, ctx, attemptId) {
       }
       return list;
     }
-    // numeric
     const field = el('div', { className: 'field' });
     const hintId = 'numeric-hint-' + question.id.split('/').pop();
     field.append(el('label', { attrs: { for: 'numeric-input' }, text: 'Jawaban angka' }));
@@ -824,9 +782,6 @@ export async function renderRun(root, ctx, attemptId) {
     }
   }
 
-  // -------------------------------------------------------------------------
-  // Nav panel
-  // -------------------------------------------------------------------------
   let navGridEl = null;
   let prevBtn = null;
   let nextBtn = null;
@@ -928,9 +883,6 @@ export async function renderRun(root, ctx, attemptId) {
     if (finishPracticeBtn) finishPracticeBtn.disabled = state.finalizing;
   }
 
-  // -------------------------------------------------------------------------
-  // Navigation and actions
-  // -------------------------------------------------------------------------
   async function goTo(index) {
     if (state.readOnly || state.finalizing) return;
     flushNumericDraft();
@@ -1124,9 +1076,6 @@ export async function renderRun(root, ctx, attemptId) {
     panel.append(row);
   }
 
-  // -------------------------------------------------------------------------
-  // Claim flow
-  // -------------------------------------------------------------------------
   async function claimFlow(opener) {
     const { dialog, panel } = buildDialog('Ambil alih sesi?');
     const close = openNativeDialog(dialog, opener);
@@ -1165,9 +1114,6 @@ export async function renderRun(root, ctx, attemptId) {
     panel.append(row);
   }
 
-  // -------------------------------------------------------------------------
-  // Full in-view render
-  // -------------------------------------------------------------------------
   function renderAll() {
     if (!session) return;
     const isMock = session.mode === 'mock';
@@ -1188,9 +1134,6 @@ export async function renderRun(root, ctx, attemptId) {
     paintNav();
   }
 
-  // -------------------------------------------------------------------------
-  // Load data
-  // -------------------------------------------------------------------------
   async function loadAll() {
     let snapshot;
     try {
@@ -1228,8 +1171,6 @@ export async function renderRun(root, ctx, attemptId) {
     state.unclaimed = active.ownerTabId === null;
     state.otherOwner = active.ownerTabId !== null && active.ownerTabId !== state.tabId;
     if (active.mode === 'mock' && active.status === 'active' && !state.readOnly) {
-      // Reconcile expired blocks against the stored schedule before first paint.
-      // Read-only tabs only display; main's reconcileActiveSession handles expiry.
       const now = readLogicalNow();
       const beforeBlock = session.blockIndex;
       const next = exam.advanceExpiredBlocks(session, blueprint, now);
@@ -1300,9 +1241,6 @@ export async function renderRun(root, ctx, attemptId) {
     root.append(box);
   }
 
-  // -------------------------------------------------------------------------
-  // Lifecycle listeners
-  // -------------------------------------------------------------------------
   const onVisibility = () => {
     if (state.destroyed) return;
     if (document.visibilityState === 'hidden') {
@@ -1344,7 +1282,6 @@ export async function renderRun(root, ctx, attemptId) {
   document.addEventListener('visibilitychange', onVisibility);
   window.addEventListener('focus', onFocus);
 
-  // ---- Integrity listeners (mock sessions only) -----------------------------
   const activeMock = () => !!(session && session.mode === 'mock' && session.status === 'active' && !state.readOnly && !state.finalized && !state.destroyed);
 
   fullscreenBtn.addEventListener('click', async () => {
@@ -1362,8 +1299,6 @@ export async function renderRun(root, ctx, attemptId) {
 
   const onIntegrityVisibility = () => {
     if (document.visibilityState === 'hidden' && activeMock()) {
-      // If fullscreen was requested, leaving the tab also leaves fullscreen; count one
-      // violation, not two for the same switch.
       state.allowFullscreenExit = !!document.fullscreenElement;
       recordIntegrity('tab-hidden');
     }
@@ -1373,7 +1308,6 @@ export async function renderRun(root, ctx, attemptId) {
   const onFullscreenChange = () => {
     if (!document.fullscreenElement) {
       if (state.allowFullscreenExit || document.visibilityState === 'hidden') {
-        // Tab switch already handles one violation; do not double-count.
         state.allowFullscreenExit = false;
       } else if (state.fullscreenEngaged && activeMock()) {
         recordIntegrity('fullscreen-exit');
@@ -1474,9 +1408,6 @@ export async function renderRun(root, ctx, attemptId) {
     } catch (_) {}
   }
 
-  // -------------------------------------------------------------------------
-  // Boot
-  // -------------------------------------------------------------------------
   clear(root);
   root.append(wrap);
   renderBoot();
@@ -1490,5 +1421,4 @@ export async function renderRun(root, ctx, attemptId) {
 }
 
 function renderBoot() {
-  // Placeholder while content loads; caller replaces root on completion.
 }

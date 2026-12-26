@@ -1,28 +1,16 @@
-// COLLAGE — study views: dashboard, exam catalog, exam detail, lesson, and
-// practice setup. All text is rendered through DOM textContent; nothing here
-// interprets content as HTML.
 import * as content from './content.js';
 import * as storage from './storage.js';
 import * as exam from './exam.js';
-import { safeUrl, validateExternalUrl, TIMING_LABEL } from './validate.js';
+import { safeUrl, validateExternalUrl, timingLabelFor, resultLabelFor, DEFAULT_EXAM_KEY } from './validate.js';
 import { requestPrecache, checkPrecache } from './register-sw.js';
 import { createIcon, subtestChip, subtestMeta } from './ui.js';
-import { getLessonFigure } from './figures.js';
+import { createContentFigure, createMindMap } from './figures.js';
 import { detectLocation } from './geo.js';
 
-const DEFAULT_EXAM_KEY = 'id/utbk-snbt';
 const STORAGE_WARNING = 'Penyimpanan perangkat tidak tersedia. Progres hanya bertahan selama tab ini terbuka.';
 const OFFLINE_TEXT = 'Materi belum tersedia offline';
-const EXTERNAL_RESOURCES = [
-  { title: 'Materi UTBK-SNBT — acuan latihan 2026 (situs eksternal)', url: 'https://ambis.id/blog/materi-utbk-snbt' },
-  { title: 'Bank soal Target Lulus (situs eksternal, mungkin perlu daftar/berbayar)', url: 'https://targetlulus.com/bank-soal' },
-  { title: 'Analitica — layanan UTBK-SNBT (situs eksternal, mungkin perlu daftar/berbayar)', url: 'https://analitica.id/layanan/utbk-snbt' }
-];
 const DIFFICULTY_LABEL = { easy: 'Mudah', medium: 'Sedang', hard: 'Sulit' };
 
-// ---------------------------------------------------------------------------
-// Small DOM helpers
-// ---------------------------------------------------------------------------
 
 function el(tag, options = {}, children = []) {
   const node = document.createElement(tag);
@@ -47,8 +35,6 @@ function clear(node) {
   node.replaceChildren();
 }
 
-// Explanations sometimes carry mechanical "Langkah 1:" prefixes; drop them so
-// steps read like plain sentences (numbers already come from the <ol>).
 function stripStepPrefix(text) {
   return typeof text === 'string' ? text.replace(/^\s*Langkah\s*\d+\s*[:.]\s*/i, '') : text;
 }
@@ -221,39 +207,17 @@ function activeSessionDialog(ctx, session, onDiscardConfirmed) {
   return close;
 }
 
-function timingNoticeNodes() {
+function timingNoticeNodes(blueprint) {
   return [
-    el('p', { className: 'supporting', text: TIMING_LABEL }),
-    el('p', { className: 'muted supporting', text: 'COLLAGE adalah aplikasi belajar mandiri; hasilnya bukan skor resmi SNPMB/UTBK.' })
+    el('p', { className: 'supporting', text: timingLabelFor(blueprint) }),
+    el('p', { className: 'muted supporting', text: resultLabelFor(blueprint) + '. COLLAGE adalah aplikasi belajar mandiri.' })
   ];
 }
 
-function lessonFigureBlock(lessonId) {
-  const figure = getLessonFigure(lessonId);
-  if (!figure) return null;
-  const box = el('section', { className: 'lesson-figure card', attrs: { 'aria-label': 'Ilustrasi materi' } });
-  const art = el('div', { className: 'fg-art' });
-  // Static authored SVG from figures.js (no user or content input).
-  art.innerHTML = figure.svg;
-  box.append(art);
-  box.append(el('p', { className: 'fg-caption muted supporting', text: figure.caption }));
-  return box;
+function lessonFigureBlock(lesson) {
+  if (!lesson || !lesson.figure) return null;
+  return createContentFigure(lesson.figure);
 }
-
-function lessonTldrBlock(points) {
-  const box = el('section', { className: 'lesson-tldr card stack-sm', attrs: { 'aria-label': 'Intinya' } });
-  const head = el('h2', { className: 'card-title' });
-  head.append(createIcon('spark', 18), el('span', { text: 'Intinya' }));
-  box.append(head);
-  const list = el('ul', { className: 'tldr-list' });
-  for (const point of points) list.append(el('li', { text: point }));
-  box.append(list);
-  return box;
-}
-
-// ---------------------------------------------------------------------------
-// Dashboard
-// ---------------------------------------------------------------------------
 
 function flagEmoji(code) {
   const cc = String(code || '').toUpperCase();
@@ -261,14 +225,14 @@ function flagEmoji(code) {
   return String.fromCodePoint(...[...cc].map((ch) => 127397 + ch.charCodeAt(0)));
 }
 
-function countrySection(catalog, snapshot, ctx) {
+function countrySection(catalog, snapshot, ctx, countryName) {
   const selectedExamKey = snapshot.settings.selectedExamKey || DEFAULT_EXAM_KEY;
-  const section = el('section', { className: 'country-panel card stack', attrs: { 'aria-label': 'Negara tujuan belajar' } });
+  const section = el('section', { className: 'country-panel card stack', attrs: { 'aria-label': 'Pilih ujian' } });
   const head = el('div', { className: 'country-head' });
   const titleBox = el('div', { className: 'stack-sm' });
   titleBox.append(
-    el('h2', { className: 'card-title', text: 'Negara tujuan belajar' }),
-    el('p', { className: 'supporting', text: 'Pilih negara yang ingin kamu siapkan. Materi dan tryout akan mengikuti ujian negara itu.' })
+    el('h2', { className: 'card-title', text: 'Pilih ujian masuk' }),
+    el('p', { className: 'supporting', text: 'Cari dan pilih ujian dari semua negara yang tersedia. Sistem merekomendasikan ujian berdasarkan lokasi IP-mu; materi dan tryout mengikuti ujian yang dipilih.' })
   );
   const detectIcon = el('span', { className: 'card-icon', attrs: { 'data-tone': 'sky' } });
   detectIcon.append(createIcon('globe', 20));
@@ -279,6 +243,14 @@ function countrySection(catalog, snapshot, ctx) {
   detectChip.append(createIcon('compass', 16), el('span', { text: 'Mendeteksi lokasi dari IP…' }));
   section.append(detectChip);
 
+  const searchField = el('div', { className: 'field' });
+  const searchInput = el('input', {
+    className: 'input',
+    attrs: { id: 'country-exam-search', type: 'search', autocomplete: 'off', placeholder: 'Ketik nama ujian atau negara, lalu pilih dari daftar' }
+  });
+  searchField.append(el('label', { attrs: { for: 'country-exam-search' }, text: 'Cari ujian' }), searchInput);
+  section.append(searchField);
+
   const grid = el('div', { className: 'country-grid' });
   const cards = [];
   for (const entry of catalog) {
@@ -286,13 +258,14 @@ function countrySection(catalog, snapshot, ctx) {
     const active = key === selectedExamKey;
     const card = el('button', {
       className: 'country-card',
-      attrs: { type: 'button', 'aria-pressed': active ? 'true' : 'false' }
+      attrs: { type: 'button', 'aria-pressed': active ? 'true' : 'false', 'data-country': entry.countryCode }
     });
     const flag = el('span', { className: 'flag-badge', attrs: { 'aria-hidden': 'true' }, text: flagEmoji(entry.countryCode) });
     const body = el('span', { className: 'country-card-body' });
+    const meta = [entry.countryName, entry.year || entry.contentVersion, entry.category].filter(Boolean).join(' · ');
     body.append(
-      el('b', { text: entry.countryName }),
-      el('span', { className: 'muted supporting', text: `${entry.title} · ${entry.contentVersion}` })
+      el('b', { text: entry.title }),
+      el('span', { className: 'muted supporting', text: meta })
     );
     const mark = el('span', { className: 'country-mark', attrs: { 'aria-hidden': 'true' }, text: active ? '✓' : '→' });
     card.append(flag, body, mark);
@@ -301,7 +274,7 @@ function countrySection(catalog, snapshot, ctx) {
       card.disabled = true;
       try {
         await storage.saveSettings({ countryCode: entry.countryCode, selectedExamKey: key });
-        notify(ctx, `Negara dipilih: ${entry.countryName}`, 'success');
+        notify(ctx, `Ujian dipilih: ${entry.title} (${entry.countryName})`, 'success');
         if (ctx && typeof ctx.requestRefresh === 'function') ctx.requestRefresh();
       } catch (err) {
         card.disabled = false;
@@ -313,44 +286,65 @@ function countrySection(catalog, snapshot, ctx) {
   }
   section.append(grid);
 
+  const listStatus = el('p', { className: 'muted supporting', attrs: { role: 'status', 'aria-live': 'polite' } });
   const rec = el('div', { className: 'detect-rec stack-sm', hidden: true });
-  section.append(rec);
+  section.append(listStatus, rec);
+
+  function applyFilter() {
+    const query = searchInput.value.trim().toLowerCase();
+    let shown = 0;
+    for (const row of cards) {
+      const hay = `${row.entry.title} ${row.entry.countryName} ${row.entry.examId} ${row.entry.countryCode} ${row.entry.category || ''}`.toLowerCase();
+      const visible = !query || hay.includes(query);
+      row.card.hidden = !visible;
+      if (visible) shown++;
+    }
+    listStatus.textContent = `${shown} ujian tersedia${query ? ` untuk pencarian "${searchInput.value.trim()}"` : ''}`;
+  }
+  searchInput.addEventListener('input', applyFilter);
+  applyFilter();
 
   detectLocation().then((loc) => {
     if (!section.isConnected) return;
     detectChip.replaceChildren();
     if (!loc) {
-      detectChip.append(createIcon('compass', 16), el('span', { text: 'Lokasi IP tidak dapat dideteksi — pilih negara secara manual.' }));
+      detectChip.append(createIcon('compass', 16), el('span', { text: 'Lokasi IP tidak dapat dideteksi — pilih ujian secara manual.' }));
       return;
     }
     detectChip.append(
       createIcon('compass', 16),
       el('span', { text: `Terdeteksi dari IP: ${loc.countryName} (${loc.countryCode.toUpperCase()})` })
     );
-    const match = cards.find((row) => row.entry.countryCode === loc.countryCode);
+    const matches = cards.filter((row) => row.entry.countryCode === loc.countryCode);
     rec.hidden = false;
     rec.replaceChildren();
-    if (match) {
-      rec.append(el('p', { className: 'supporting', text: `Rekomendasi untukmu: ${match.entry.countryName} — ${match.entry.title}.` }));
-      if (match.key === selectedExamKey) {
-        rec.append(el('p', { className: 'badge', text: '✓ Ujian terpilih sesuai lokasimu' }));
-      } else {
-        const pick = el('button', { className: 'btn btn-primary', attrs: { type: 'button' }, text: `Pilih ${match.entry.title} (${match.entry.countryName})` });
-        pick.addEventListener('click', () => match.card.click());
-        rec.append(pick);
+    if (matches.length > 0) {
+      rec.append(el('p', { className: 'supporting', text: `Rekomendasi berdasarkan IP: ${loc.countryName} — pilih salah satu ujian berikut.` }));
+      for (const match of matches) {
+        if (match.key === selectedExamKey) {
+          rec.append(el('p', { className: 'badge', text: `✓ ${match.entry.title} sedang dipilih` }));
+        } else {
+          const pick = el('button', { className: 'btn btn-primary', attrs: { type: 'button' }, text: `Pilih ${match.entry.title} (${match.entry.countryName})` });
+          pick.addEventListener('click', () => match.card.click());
+          rec.append(pick);
+        }
+      }
+      const firstVisible = matches.find((row) => !row.card.hidden);
+      if (firstVisible && firstVisible.entry.countryCode !== countryName) {
       }
     } else {
       const available = catalog.map((e) => `${e.countryName} — ${e.title}`).join(', ');
-      rec.append(el('p', { className: 'banner banner-warn', text: `Kamu terdeteksi di ${loc.countryName}, tetapi materi untuk negara itu belum tersedia. Pilihan tersedia: ${available}.` }));
+      rec.append(el('p', { className: 'banner banner-warn', text: `Kamu terdeteksi di ${loc.countryName}, tetapi belum ada materi negara itu. Yang tersedia: ${available}.` }));
     }
   });
 
   return section;
 }
 
-function aggregateSubtests(snapshot) {
+function aggregateSubtests(snapshot, examKey) {
   const map = new Map();
   for (const attempt of snapshot.attempts || []) {
+    if (examKey && attempt.examKey !== examKey) continue;
     if (!attempt.summary || !Array.isArray(attempt.summary.bySubtest)) continue;
     for (const row of attempt.summary.bySubtest) {
       const current = map.get(row.subtestId) || { subtestId: row.subtestId, correct: 0, total: 0 };
@@ -370,9 +364,10 @@ export async function renderDashboard(root, ctx) {
   try {
     snapshot = await storage.readProgressSnapshot();
     catalog = await content.loadCatalog();
-    const examKey = snapshot.settings.selectedExamKey || DEFAULT_EXAM_KEY;
+    const fallbackKey = catalog[0] ? `${catalog[0].countryCode}/${catalog[0].examId}` : DEFAULT_EXAM_KEY;
+    const examKey = snapshot.settings.selectedExamKey || fallbackKey;
     blueprint = await loadPublishedBlueprint(examKey).catch(async (err) => {
-      if (err && err.code === 'not-found') return loadPublishedBlueprint(DEFAULT_EXAM_KEY);
+      if (err && err.code === 'not-found') return loadPublishedBlueprint(fallbackKey);
       throw err;
     });
   } catch (err) {
@@ -390,8 +385,8 @@ export async function renderDashboard(root, ctx) {
   const completedCount = blueprint.lessons.filter((l) => completedIds.has(`${blueprint.examKey}/${blueprint.contentVersion}/${l.id}`)).length;
 
   const attempts = (snapshot.attempts || []).slice().sort((a, b) => (b.submittedAt || 0) - (a.submittedAt || 0));
-  const latest = attempts[0] || null;
-  const subtestTotals = aggregateSubtests(snapshot);
+  const latest = attempts.find((a) => a.examKey === blueprint.examKey) || null;
+  const subtestTotals = aggregateSubtests(snapshot, blueprint.examKey);
   let weak = null;
   for (const subtest of blueprint.subtests) {
     const row = subtestTotals.get(subtest.id);
@@ -400,12 +395,13 @@ export async function renderDashboard(root, ctx) {
     if (!weak || accuracy < weak.accuracy) weak = { subtest, accuracy };
   }
 
-  // Hero banner
   const hero = el('section', { className: 'hero stack-sm', attrs: { 'aria-label': 'Ringkasan belajar' } });
   hero.append(el('span', { className: 'hero-eyebrow' }));
-  hero.lastChild.append(createIcon('spark', 14), el('span', { text: `${blueprint.title} ${blueprint.year}` }));
-  hero.append(el('h1', { className: 'hero-title', text: 'Belajar UTBK-SNBT, satu soal demi satu soal.' }));
-  hero.append(el('p', { className: 'hero-sub', text: `Ruang belajar mandiri untuk ${blueprint.title} — materi ringkas, latihan langsung, dan dua tryout lengkap. Progres tersimpan di perangkat ini.` }));
+  const entryForHero = catalog.find((e) => `${e.countryCode}/${e.examId}` === blueprint.examKey) || null;
+  hero.lastChild.append(createIcon('spark', 14), el('span', { text: `${blueprint.title}${blueprint.year ? ' ' + blueprint.year : ''}${entryForHero && entryForHero.category ? ' · ' + entryForHero.category : ''}` }));
+  hero.append(el('h1', { className: 'hero-title', text: `Belajar ${blueprint.title}, satu soal demi satu soal.` }));
+  const mockCount = blueprint.packs.filter((p) => p.kind === 'mock').length;
+  hero.append(el('p', { className: 'hero-sub', text: `Ruang belajar mandiri untuk ${blueprint.title} — materi ringkas, latihan langsung, dan ${mockCount} paket tryout. Progres tersimpan di perangkat ini.` }));
   const heroActions = el('div', { className: 'hero-actions' });
   if (snapshot.session && snapshot.session.status === 'active') {
     const label = snapshot.session.mode === 'mock' ? 'Lanjutkan tryout' : 'Lanjutkan latihan';
@@ -438,13 +434,12 @@ export async function renderDashboard(root, ctx) {
   );
   hero.append(heroStats);
   wrap.append(hero);
-  wrap.append(countrySection(catalog, snapshot, ctx));
+  wrap.append(countrySection(catalog, snapshot, ctx, entryForHero ? entryForHero.countryName : ''));
   const warning = storageWarningNode();
   if (warning) wrap.append(warning);
 
   const grid = el('div', { className: 'bento' });
 
-  // Continue / quick start card
   const continueCard = el('section', { className: 'card bento-card bento-4', attrs: { 'data-accent': 'primary' } });
   const continueHead = el('div', { className: 'card-head' });
   continueHead.append(el('h2', { className: 'card-title', text: snapshot.session && snapshot.session.status === 'active' ? 'Lanjutkan' : 'Mulai sekarang' }));
@@ -471,7 +466,6 @@ export async function renderDashboard(root, ctx) {
   }
   grid.append(continueCard);
 
-  // Lesson completion card
   const pct = totalLessons ? Math.round((completedCount / totalLessons) * 100) : 0;
   const progressCard = el('section', { className: 'card bento-card bento-4' });
   const progressHead = el('div', { className: 'card-head' });
@@ -496,7 +490,6 @@ export async function renderDashboard(root, ctx) {
   progressCard.append(catalogBtn);
   grid.append(progressCard);
 
-  // Weak topic card
   const weakCard = el('section', { className: 'card bento-card bento-4' });
   const weakHead = el('div', { className: 'card-head' });
   weakHead.append(el('h2', { className: 'card-title', text: 'Topik terlemah' }));
@@ -518,7 +511,6 @@ export async function renderDashboard(root, ctx) {
   }
   grid.append(weakCard);
 
-  // Exam summary card with subtest chips
   const examCard = el('section', { className: 'card bento-card bento-6' });
   const examHead = el('div', { className: 'card-head' });
   examHead.append(el('h2', { className: 'card-title', text: 'Ujian terpilih' }));
@@ -526,7 +518,7 @@ export async function renderDashboard(root, ctx) {
   examIcon.append(createIcon('clipboard', 20));
   examHead.append(examIcon);
   examCard.append(examHead);
-  examCard.append(el('p', { text: `${blueprint.title} — Indonesia (${blueprint.locale})` }));
+  examCard.append(el('p', { text: `${blueprint.title}${entryForHero ? ' — ' + entryForHero.countryName : ''}${blueprint.locale ? ' (' + blueprint.locale + ')' : ''}` }));
   const summaryPills = el('div', { className: 'exam-summary-card' });
   const pill = (icon, text) => {
     const p = el('span', { className: 'summary-pill' });
@@ -535,7 +527,7 @@ export async function renderDashboard(root, ctx) {
   };
   summaryPills.append(pill('layers', `${blueprint.totalQuestions} soal`), pill('clock', formatDuration(blueprint.totalSeconds)), pill('book', `${totalLessons} materi`));
   examCard.append(summaryPills);
-  examCard.append(el('p', { className: 'muted supporting', text: TIMING_LABEL }));
+  examCard.append(el('p', { className: 'muted supporting', text: timingLabelFor(blueprint) }));
   const subtestList = el('ul', { className: 'subtest-chips' });
   for (const subtest of blueprint.subtests) {
     const li = el('li');
@@ -548,7 +540,6 @@ export async function renderDashboard(root, ctx) {
   examCard.append(examLink);
   grid.append(examCard);
 
-  // Recent accuracy card
   const accuracyCard = el('section', { className: 'card bento-card bento-6' });
   const accuracyHead = el('div', { className: 'card-head' });
   accuracyHead.append(el('h2', { className: 'card-title', text: 'Akurasi terakhir' }));
@@ -559,7 +550,7 @@ export async function renderDashboard(root, ctx) {
   if (latest) {
     accuracyCard.append(el('p', { className: 'score big-score', text: formatPercent(latest.summary.accuracy) }));
     accuracyCard.append(el('p', { className: 'supporting', text: `${latest.summary.correct} benar, ${latest.summary.wrong} salah, ${latest.summary.unanswered} tidak dijawab dari ${latest.summary.total} soal.` }));
-    accuracyCard.append(el('p', { className: 'muted supporting', text: `Hasil latihan — bukan skor resmi UTBK. ${formatDateTime(latest.submittedAt)}` }));
+    accuracyCard.append(el('p', { className: 'muted supporting', text: `${resultLabelFor(blueprint)}. ${formatDateTime(latest.submittedAt)}` }));
     const resultBtn = el('a', { className: 'btn btn-secondary', attrs: { href: '#/result/' + encodeURIComponent(latest.id) } });
     resultBtn.append(createIcon('chart', 18), el('span', { text: 'Lihat hasil terakhir' }));
     accuracyCard.append(resultBtn);
@@ -576,9 +567,6 @@ export async function renderDashboard(root, ctx) {
   root.append(wrap);
 }
 
-// ---------------------------------------------------------------------------
-// Exam catalog (countries)
-// ---------------------------------------------------------------------------
 
 export async function renderExams(root, ctx) {
   loadingView(root);
@@ -595,7 +583,7 @@ export async function renderExams(root, ctx) {
   const wrap = el('div', { className: 'view stack' });
   wrap.append(el('header', { className: 'view-header stack' }, [
     el('h1', { className: 'page-title', text: 'Belajar' }),
-    el('p', { className: 'lede', text: 'Pilih negara dan ujian yang tersedia. COLLAGE dimulai untuk Indonesia; ujian lain ditambahkan hanya jika materinya sudah lengkap.' })
+    el('p', { className: 'lede', text: 'Pilih negara dan ujian yang tersedia. Semua ujian di katalog sudah memiliki materi, latihan bab, dan paket tryout sendiri.' })
   ]));
 
   const form = el('form', { className: 'filters', attrs: { role: 'search', 'aria-label': 'Cari ujian' } });
@@ -627,7 +615,7 @@ export async function renderExams(root, ctx) {
     const filtered = catalog.filter((entry) => {
       if (country && entry.countryName !== country) return false;
       if (!query) return true;
-      return `${entry.title} ${entry.countryName} ${entry.examId} ${entry.language || ''}`.toLowerCase().includes(query);
+      return `${entry.title} ${entry.countryName} ${entry.examId} ${entry.category || ''} ${(entry.languages || []).join(' ')}`.toLowerCase().includes(query);
     });
     status.textContent = `${filtered.length} ujian ditemukan`;
     if (filtered.length === 0) {
@@ -658,8 +646,8 @@ export async function renderExams(root, ctx) {
         const examKey = `${entry.countryCode}/${entry.examId}`;
         const card = el('article', { className: 'card bento-card' }, [
           el('h3', { className: 'card-title', text: entry.title }),
-          el('p', { className: 'supporting', text: `${entry.countryName} — ${entry.locale}` }),
-          el('p', { className: 'supporting', text: `Versi ${entry.contentVersion}, 160 soal, 195 menit (acuan latihan).` })
+          el('p', { className: 'supporting', text: `${entry.countryName} — ${entry.locale}${entry.year ? ' · ' + entry.year : ''}` }),
+          el('p', { className: 'supporting', text: `Versi ${entry.contentVersion}${entry.category ? ' · ' + entry.category : ''}${entry.languages ? ' · Bahasa: ' + entry.languages.join(', ') : ''}.` })
         ]);
         card.append(el('a', { className: 'btn btn-primary', attrs: { href: '#/exam/' + examKey }, text: 'Buka ujian' }));
         grid.append(card);
@@ -677,9 +665,6 @@ export async function renderExams(root, ctx) {
   root.append(wrap);
 }
 
-// ---------------------------------------------------------------------------
-// Exam detail: blueprint, subtests, lesson catalog, mock start, offline, sources
-// ---------------------------------------------------------------------------
 
 function splitExamKey(examKey) {
   if (typeof examKey !== 'string') return null;
@@ -695,7 +680,6 @@ function findCatalogEntry(catalog, examKey) {
   return catalog.find((entry) => entry.countryCode === parsed.country && entry.examId === parsed.exam) || null;
 }
 
-// Resolve the published content version for an exam from the catalog.
 async function loadPublishedBlueprint(examKey) {
   const catalog = await content.loadCatalog();
   const parsed = splitExamKey(examKey);
@@ -713,9 +697,9 @@ function mockStartFlow(root, ctx, blueprint, mockPack, snapshot, onStarted, dial
     const close = openNativeDialog(dialog, opener);
     panel.append(
       el('p', { text: `${blueprint.title} — ${mockPack.title}` }),
-      el('p', { text: '160 soal, 195 menit, 9 bagian berurutan.' }),
-      el('p', { className: 'supporting', text: TIMING_LABEL }),
-      el('p', { className: 'supporting', text: 'Aturan aplikasi: soal dibagi menjadi 9 bagian berurutan. Kamu dapat berpindah soal dan mengubah jawaban hanya di bagian yang sedang aktif; bagian sebelumnya dan berikutnya terkunci. Waktu setiap bagian berjalan terus dan tidak dapat dijeda.' }),
+      el('p', { text: `${blueprint.totalQuestions} soal, ${formatDuration(blueprint.totalSeconds)}, ${blueprint.blocks.length} bagian berurutan.` }),
+      el('p', { className: 'supporting', text: timingLabelFor(blueprint) }),
+      el('p', { className: 'supporting', text: `Aturan aplikasi: soal dibagi menjadi ${blueprint.blocks.length} bagian berurutan. Kamu dapat berpindah soal dan mengubah jawaban hanya di bagian yang sedang aktif; bagian sebelumnya dan berikutnya terkunci. Waktu setiap bagian berjalan terus dan tidak dapat dijeda.` }),
       el('p', { className: 'banner banner-warn', text: 'Mode integritas aktif: keluar dari tab, keluar layar penuh, menyalin/menempel teks soal, menu klik kanan, dan pintasan inspeksi dicatat. Pelanggaran berpoin membuat hasil ditandai dan tidak masuk peringkat.' })
     );
     const errorBox = el('div', { className: 'banner banner-error', hidden: true });
@@ -792,9 +776,9 @@ export async function renderExam(root, ctx, examKey) {
   const entry = findCatalogEntry(catalog, examKey);
   const wrap = el('div', { className: 'view stack' });
   wrap.append(el('header', { className: 'view-header stack' }, [
-    el('p', { className: 'muted', text: `${entry.countryName} — ${entry.locale}` }),
+    el('p', { className: 'muted', text: `${entry.countryName} — ${entry.locale}${entry.updatedAt ? ' · diperbarui ' + entry.updatedAt : ''}${entry.languages ? ' · bahasa: ' + entry.languages.join(', ') : ''}` }),
     el('h1', { className: 'page-title', text: `${blueprint.title} ${blueprint.year}` }),
-    el('p', { className: 'lede', text: `Versi konten ${blueprint.contentVersion}. Materi dan tryout latihan untuk persiapan masuk perguruan tinggi.` })
+    el('p', { className: 'lede', text: `Versi konten ${blueprint.contentVersion}${blueprint.year ? ' (' + blueprint.year + ')' : ''}. Materi dan tryout latihan untuk persiapan masuk perguruan tinggi.` })
   ]));
   const warning = storageWarningNode();
   if (warning) wrap.append(warning);
@@ -813,10 +797,9 @@ export async function renderExam(root, ctx, examKey) {
   };
   pills.append(pill('layers', `${blueprint.totalQuestions} soal`), pill('clock', formatDuration(blueprint.totalSeconds)), pill('book', `${blueprint.lessons.length} materi`), pill('trophy', `${blueprint.packs.filter((p) => p.kind === 'mock').length} paket tryout`));
   overview.append(pills);
-  overview.append(...timingNoticeNodes());
+  overview.append(...timingNoticeNodes(blueprint));
   wrap.append(overview);
 
-  // Subtest cards
   const subtestGrid = el('div', { className: 'subtest-grid' });
   for (const subtest of blueprint.subtests) {
     const blocks = blueprint.blocks.filter((b) => b.subtestId === subtest.id);
@@ -833,10 +816,9 @@ export async function renderExam(root, ctx, examKey) {
   }
   wrap.append(subtestGrid);
 
-  // Mock packs
   const mockSection = el('section', { className: 'section stack' }, [
     el('h2', { text: 'Tryout' }),
-    el('p', { className: 'supporting', text: 'Dua paket tryout lengkap yang berbeda. Soal dan nasibmu bukan ujian resmi; kunci jawaban tersedia setelah selesai.' }),
+    el('p', { className: 'supporting', text: `${blueprint.packs.filter((p) => p.kind === 'mock').length} paket tryout lengkap. Soal latihan mandiri, bukan ujian resmi; kunci jawaban tersedia setelah selesai.` }),
     el('p', { className: 'banner banner-warn', text: 'Mode integritas tryout: keluar tab, keluar layar penuh, menyalin atau menempel teks, menu klik kanan, dan pintasan inspeksi dicatat. Hasil dengan pelanggaran ditandai dan dikeluarkan dari peringkat lokal.' })
   ]);
   const mockGrid = el('div', { className: 'bento' });
@@ -855,9 +837,9 @@ export async function renderExam(root, ctx, examKey) {
       s.append(createIcon(icon, 15), el('span', { text }));
       return s;
     };
-    packMeta.append(metaItem('layers', '160 soal'), metaItem('clock', '195 menit'), metaItem('list', '9 bagian berurutan'));
+    packMeta.append(metaItem('layers', `${blueprint.totalQuestions} soal`), metaItem('clock', formatDuration(blueprint.totalSeconds)), metaItem('list', `${blueprint.blocks.length} bagian berurutan`));
     card.append(packMeta);
-    card.append(el('p', { className: 'muted supporting', text: TIMING_LABEL }));
+    card.append(el('p', { className: 'muted supporting', text: timingLabelFor(blueprint) }));
     if (isActiveSession) card.append(el('p', { className: 'supporting', text: 'Ada sesi tryout yang belum selesai untuk paket ini.' }));
     const btn = el('button', { className: 'btn btn-primary', attrs: { type: 'button' } });
     btn.append(createIcon('play', 18), el('span', { text: 'Mulai tryout' }));
@@ -872,7 +854,6 @@ export async function renderExam(root, ctx, examKey) {
   mockSection.append(mockGrid);
   wrap.append(mockSection);
 
-  // Offline save
   const offlineSection = el('section', { className: 'card stack' });
   offlineSection.append(el('h2', { className: 'card-title', text: 'Simpan offline' }));
   const offlineText = el('p', { className: 'supporting', text: 'Unduh semua materi, latihan, dan dua paket tryout untuk versi konten ini agar dapat dibuka tanpa jaringan.' });
@@ -897,7 +878,6 @@ export async function renderExam(root, ctx, examKey) {
     offlineBtn.disabled = true;
     offlineText.textContent = 'Menyiapkan materi…';
     try {
-      // Validate everything before caching: only a complete, valid set counts as ready.
       for (const lesson of blueprint.lessons) await content.loadLesson(blueprint, lesson.id);
       for (const pack of blueprint.packs) await content.loadQuestionPack(blueprint, pack.id);
       offlineText.textContent = 'Menyimpan ke cache offline…';
@@ -928,7 +908,6 @@ export async function renderExam(root, ctx, examKey) {
   wrap.append(offlineSection);
   refreshOfflineState();
 
-  // Lesson catalog
   const lessonSection = el('section', { className: 'section stack' });
   lessonSection.append(el('h2', { text: 'Materi' }));
   const completedIds = new Set((snapshot.lessons || []).map((row) => row.id));
@@ -1083,7 +1062,6 @@ export async function renderExam(root, ctx, examKey) {
           lesson.complete = !lesson.complete;
           if (lesson.complete) completedIds.add(lesson.fullId);
           else completedIds.delete(lesson.fullId);
-          // Re-render card class + progress bar in place.
           card.classList.toggle('is-completed', lesson.complete);
           statusPill.replaceChildren(createIcon(lesson.complete ? 'check' : 'book', 13), el('span', { text: lesson.complete ? 'Selesai' : 'Belum selesai' }));
           checkBtn.replaceChildren(createIcon('check', 17), el('span', { text: lesson.complete ? 'Batalkan centang' : 'Tandai selesai' }));
@@ -1111,13 +1089,11 @@ export async function renderExam(root, ctx, examKey) {
   drawLessons();
   wrap.append(lessonSection);
 
-  // Sources panel
   const sourceSection = el('section', { className: 'card stack' });
   sourceSection.append(el('h2', { className: 'card-title', text: 'Sumber & format' }));
   sourceSection.append(el('p', { className: 'supporting', text: 'Tautan berikut membuka situs eksternal hanya ketika kamu mengeklik. COLLAGE tidak mengambil soal dari situs tersebut.' }));
   const sourceList = el('ul');
   externalLinks(sourceList, blueprint.sources.map((s) => ({ title: `${s.title} (diakses ${s.verifiedAt})`, url: s.url })));
-  externalLinks(sourceList, EXTERNAL_RESOURCES);
   sourceSection.append(sourceList);
   wrap.append(sourceSection);
 
@@ -1125,9 +1101,6 @@ export async function renderExam(root, ctx, examKey) {
   root.append(wrap);
 }
 
-// ---------------------------------------------------------------------------
-// Lesson
-// ---------------------------------------------------------------------------
 
 export async function renderLesson(root, ctx, examKey, lessonLocalId) {
   loadingView(root);
@@ -1171,10 +1144,10 @@ export async function renderLesson(root, ctx, examKey, lessonLocalId) {
   paintPageProgress((snapshot.lessons || []).filter((row) => row.examKey === blueprint.examKey && row.contentVersion === blueprint.contentVersion).length);
   wrap.append(header);
 
-  const figure = getLessonFigure(lessonLocalId);
-  const figureBlock = lessonFigureBlock(lessonLocalId);
+  const figureBlock = lessonFigureBlock(lesson);
   if (figureBlock) wrap.append(figureBlock);
-  if (figure) wrap.append(lessonTldrBlock(figure.points));
+  const mindMap = createMindMap(lesson);
+  if (mindMap) wrap.append(mindMap);
 
   let isComplete = (snapshot.lessons || []).some((row) => row.id === fullId);
   let isBookmarked = (snapshot.bookmarks || []).some((row) => row.id === fullId);
@@ -1183,7 +1156,6 @@ export async function renderLesson(root, ctx, examKey, lessonLocalId) {
   }
   paintState();
 
-  // Table of contents
   const toc = el('nav', { className: 'card toc', attrs: { 'aria-label': 'Daftar isi materi' } });
   toc.append(el('h2', { className: 'card-title', text: 'Daftar isi' }));
   const tocList = el('ol');
@@ -1191,7 +1163,6 @@ export async function renderLesson(root, ctx, examKey, lessonLocalId) {
     const li = el('li');
     const link = el('a', { attrs: { href: `#section-${index + 1}` }, text: section.heading });
     link.addEventListener('click', (event) => {
-      // In-app hash routing owns location.hash; scroll instead of navigating to the anchor.
       event.preventDefault();
       const target = document.getElementById(`section-${index + 1}`);
       if (target) target.scrollIntoView({ block: 'start' });
@@ -1202,7 +1173,6 @@ export async function renderLesson(root, ctx, examKey, lessonLocalId) {
   toc.append(tocList);
   wrap.append(toc);
 
-  // Objectives
   const objectives = el('section', { className: 'section stack' }, [
     el('h2', { text: 'Tujuan pembelajaran' })
   ]);
@@ -1211,16 +1181,18 @@ export async function renderLesson(root, ctx, examKey, lessonLocalId) {
   objectives.append(objList);
   wrap.append(objectives);
 
-  // Sections
   lesson.sections.forEach((section, index) => {
     const sec = el('section', { className: 'section reading stack reveal-up', attrs: { id: `section-${index + 1}` } });
     sec.style.setProperty('--reveal-delay', `${index * 60}ms`);
     sec.append(el('h2', { text: section.heading }));
     for (const paragraph of section.paragraphs) sec.append(el('p', { text: paragraph }));
+    if (section.figure) {
+      const inlineFigure = createContentFigure(section.figure);
+      if (inlineFigure) sec.append(inlineFigure);
+    }
     wrap.append(sec);
   });
 
-  // Worked examples
   const examples = el('section', { className: 'section stack reveal-up' });
   examples.append(el('h2', { text: 'Contoh soal dan pembahasan' }));
   lesson.workedExamples.forEach((example, index) => {
@@ -1235,21 +1207,18 @@ export async function renderLesson(root, ctx, examKey, lessonLocalId) {
   });
   wrap.append(examples);
 
-  // Common mistakes
   const mistakes = el('section', { className: 'section stack' }, [el('h2', { text: 'Kesalahan yang sering terjadi' })]);
   const mistakeList = el('ul');
   for (const item of lesson.commonMistakes) mistakeList.append(el('li', { text: item }));
   mistakes.append(mistakeList);
   wrap.append(mistakes);
 
-  // Recap
   const recap = el('section', { className: 'section stack' }, [el('h2', { text: 'Rangkuman' })]);
   const recapList = el('ul');
   for (const item of lesson.recap) recapList.append(el('li', { text: item }));
   recap.append(recapList);
   wrap.append(recap);
 
-  // Actions: completion, bookmark, practice, prev/next
   const actions = el('section', { className: 'card stack' });
   const actionRow = el('div', { className: 'row' });
   const completeBtn = el('button', { className: 'btn btn-primary', attrs: { type: 'button' }, text: '' });
@@ -1316,7 +1285,6 @@ export async function renderLesson(root, ctx, examKey, lessonLocalId) {
   actions.append(navRow);
   wrap.append(actions);
 
-  // Sources
   const sourceSection = el('section', { className: 'card stack' });
   sourceSection.append(el('h2', { className: 'card-title', text: 'Sumber & format' }));
   const sourceList = el('ul');
@@ -1326,7 +1294,6 @@ export async function renderLesson(root, ctx, examKey, lessonLocalId) {
 
   clear(root);
   root.append(wrap);
-  // Keep local completion/bookmark state honest after focus or another tab.
   const syncFromStorage = async () => {
     try {
       const snap = await storage.readProgressSnapshot();
@@ -1341,9 +1308,6 @@ export async function renderLesson(root, ctx, examKey, lessonLocalId) {
   root.addEventListener('collage-view-destroy', () => window.removeEventListener('focus', onFocus), { once: true });
 }
 
-// ---------------------------------------------------------------------------
-// Practice setup
-// ---------------------------------------------------------------------------
 
 function shuffle(list) {
   const out = list.slice();
@@ -1437,7 +1401,6 @@ export async function renderPracticeSetup(root, ctx, examKey) {
   clear(root);
   root.append(wrap);
 
-  // Fill subtest options
   subtestSelect.append(el('option', { attrs: { value: '' }, text: 'Semua subtes' }));
   for (const subtest of blueprint.subtests) subtestSelect.append(el('option', { attrs: { value: subtest.id }, text: subtest.title }));
   if (chapterMode) {
@@ -1482,7 +1445,6 @@ export async function renderPracticeSetup(root, ctx, examKey) {
   }
 
   function collectQuestions() {
-    // Flatten in blueprint subtest order, then lesson order, then pack order.
     const all = [];
     const seen = new Set();
     const subtestId = subtestSelect.value;

@@ -3,12 +3,15 @@
   "private": true,
   "type": "module",
   "version": "1.0.0",
-  "description": "Local-first college entrance study and mock exams — Indonesia first",
+  "description": "Local-first multi-country college entrance study and mock exams",
   "engines": {
     "node": ">=24"
   },
   "scripts": {
     "dev": "node scripts/dev-server.mjs",
-    "check": "node scripts/self-check.mjs"
+    "check": "node scripts/self-check.mjs",
+    "build:countries": "node scripts/build-country-data.mjs",
+    "generate:world": "node scripts/generate-world-content.mjs",
+    "build:data": "node scripts/generate-world-content.mjs && node scripts/build-country-data.mjs"
   }
 }

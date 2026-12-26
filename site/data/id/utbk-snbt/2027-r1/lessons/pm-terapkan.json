@@ -102,5 +102,19 @@
       "title": "Sipers Peluncuran SNPMB Tahun 2027",
       "url": "https://files.snpmb.id/web2027/Sipers%20Peluncuran%20SNPMB%20Tahun%202027.pdf"
     }
-  ]
+  ],
+  "figure": {
+    "kind": "concept",
+    "title": "Terapkan konsep",
+    "labels": [
+      "Penerapan"
+    ],
+    "items": [
+      "proporsi",
+      "aljabar",
+      "geometri",
+      "data"
+    ],
+    "caption": "Pilih alat matematika yang cocok dengan situasi."
+  }
 }

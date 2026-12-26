@@ -104,5 +104,18 @@
       "title": "Sipers Peluncuran SNPMB Tahun 2027",
       "url": "https://files.snpmb.id/web2027/Sipers%20Peluncuran%20SNPMB%20Tahun%202027.pdf"
     }
-  ]
+  ],
+  "figure": {
+    "kind": "concept",
+    "title": "Uji simpulan",
+    "labels": [
+      "Simpulan sah"
+    ],
+    "items": [
+      "didukung teks",
+      "tanpa tambahan luar",
+      "tidak berlebihan"
+    ],
+    "caption": "Simpulan sah harus benar untuk semua kemungkinan yang sesuai teks."
+  }
 }

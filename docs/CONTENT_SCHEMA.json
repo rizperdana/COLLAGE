@@ -1,0 +1,346 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "COLLAGE Global Prep Data Schemas",
+  "definitions": {
+    "Exam": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "country",
+        "flag",
+        "region",
+        "shortCode",
+        "scoring",
+        "duration",
+        "difficulty",
+        "acceptance",
+        "sections",
+        "scoringMechanics",
+        "strategyPlaybook",
+        "recommendedLessons"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "country": {
+          "type": "string"
+        },
+        "flag": {
+          "type": "string"
+        },
+        "region": {
+          "enum": [
+            "Global",
+            "Americas",
+            "Asia-Pacific",
+            "Europe",
+            "Africa & Middle East"
+          ]
+        },
+        "shortCode": {
+          "type": "string"
+        },
+        "scoring": {
+          "type": "string"
+        },
+        "duration": {
+          "type": "string"
+        },
+        "difficulty": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "acceptance": {
+          "type": "string"
+        },
+        "sections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "details"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "details": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "scoringMechanics": {
+          "type": "string"
+        },
+        "strategyPlaybook": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 3
+        },
+        "recommendedLessons": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "Lesson": {
+      "type": "object",
+      "required": [
+        "id",
+        "pillar",
+        "title",
+        "level",
+        "readTime",
+        "exams",
+        "summary",
+        "mentalModel",
+        "howToSteps",
+        "formulas",
+        "workedExample",
+        "proTips",
+        "quickCheck"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "pillar": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "level": {
+          "type": "string"
+        },
+        "readTime": {
+          "type": "string"
+        },
+        "exams": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "summary": {
+          "type": "string"
+        },
+        "mentalModel": {
+          "type": "string"
+        },
+        "howToSteps": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "title",
+              "body"
+            ],
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "body": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "formulas": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "expr",
+              "note"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "expr": {
+                "type": "string"
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "workedExample": {
+          "type": "object",
+          "required": [
+            "problem",
+            "steps",
+            "trap",
+            "answer"
+          ],
+          "properties": {
+            "problem": {
+              "type": "string"
+            },
+            "steps": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "trap": {
+              "type": "string"
+            },
+            "answer": {
+              "type": "string"
+            }
+          }
+        },
+        "proTips": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "quickCheck": {
+          "type": "object",
+          "required": [
+            "question",
+            "options",
+            "correctIndex",
+            "explanation"
+          ],
+          "properties": {
+            "question": {
+              "type": "string"
+            },
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 4,
+              "maxItems": 4
+            },
+            "correctIndex": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3
+            },
+            "explanation": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "Question": {
+      "type": "object",
+      "required": [
+        "id",
+        "exam",
+        "subject",
+        "difficulty",
+        "timeTargetSec",
+        "stem",
+        "options",
+        "correctIndex",
+        "stepByStep",
+        "distractorAnalysis",
+        "keyTakeaway"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "exam": {
+          "type": "string"
+        },
+        "subject": {
+          "type": "string"
+        },
+        "difficulty": {
+          "enum": [
+            "Foundation",
+            "Standard",
+            "Advanced"
+          ]
+        },
+        "timeTargetSec": {
+          "type": "integer",
+          "minimum": 20
+        },
+        "passage": {
+          "type": "string"
+        },
+        "stem": {
+          "type": "string"
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "correctIndex": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "stepByStep": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 2
+        },
+        "distractorAnalysis": {
+          "type": "string"
+        },
+        "keyTakeaway": {
+          "type": "string"
+        }
+      }
+    },
+    "Flashcard": {
+      "type": "object",
+      "required": [
+        "id",
+        "category",
+        "front",
+        "back",
+        "whenToUse"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string"
+        },
+        "front": {
+          "type": "string"
+        },
+        "back": {
+          "type": "string"
+        },
+        "whenToUse": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

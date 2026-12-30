@@ -143,7 +143,7 @@ export const store = {
     }
     const intervals = [1, 3, 7, 14];
     sched.box = box;
-    sched.due = new Date(Date.now() + intervals[box] * 86400000).toISOString().slice(0, 10);
+    sched.due = new Date(Date.now() + intervals[Math.max(box - 1, 0)] * 86400000).toISOString().slice(0, 10);
     this.save();
   },
   getDueReviews() {

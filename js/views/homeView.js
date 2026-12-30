@@ -79,6 +79,8 @@ export function renderHomeView(container, ctx) {
         <button class="btn btn-primary btn-sm" data-jump="study">📘 Lanjut modul</button>
         <button class="btn btn-secondary btn-sm" data-jump="practice">⚡ Latihan soal</button>
       </div>
+    </section>
+
     ${dueReviews.length > 0
       ? `<section class="card" style="margin-bottom:18px;">
         <span class="tag tag-coral">REVIEW HARI INI</span>
@@ -93,6 +95,9 @@ export function renderHomeView(container, ctx) {
       </section>`
       : ""}
 
+    <div class="section-heading">
+      <div>
+        <h2>Pilih Fokus Jalur Seleksi</h2>
         <p style="color:var(--text-secondary); margin:4px 0 0; font-size:13.5px;">
           Klik kartu untuk membedah kisi-kisi, ambang batas nilai, dan strategi lolos, atau jadikan fokus utama belajarmu.
         </p>

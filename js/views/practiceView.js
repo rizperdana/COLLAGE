@@ -339,7 +339,7 @@ async function renderLobby(container, ctx) {
         <div>
           <span class="tag tag-coral">ULANG SOAL SALAH</span>
           <h3 style="margin:6px 0 4px;">${due.length > 0 ? `${due.length} soal salah siap diulang` : `${total} soal salah terjadwal`}</h3>
-          <p style="margin:0; font-size:13px; color:var(--text-secondary);">Soal salah dijadwalkan ulang dengan pengulangan berjarak (1→3→7→14 hari). Benar 4x berurutan = hafal.${schedCount > 0 ? ` ${schedCount} soal menunggu giliran.` : ""}</p>
+          <p style="margin:0; font-size:13px; color:var(--text-secondary);">Soal salah dijadwalkan ulang dengan pengulangan berjarak (1→3→7 hari). Benar 4x berurutan = hafal.${schedCount > 0 ? ` ${schedCount} soal menunggu giliran.` : ""}</p>
         </div>
       </div>
       <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:14px;">
